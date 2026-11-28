@@ -19,5 +19,8 @@ export default function AdminActions({
 }: AdminActionsProps) {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
-    
+
+    function handleAction(action: () => Promise<void>) {
+        
+    }
 }
