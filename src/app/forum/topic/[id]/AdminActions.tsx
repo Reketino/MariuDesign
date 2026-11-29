@@ -21,6 +21,6 @@ export default function AdminActions({
     const [error, setError] = useState<string | null>(null);
 
     function handleAction(action: () => Promise<void>) {
-        
+        setError(null);
     }
 }
