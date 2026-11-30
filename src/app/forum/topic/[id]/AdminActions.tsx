@@ -22,5 +22,9 @@ export default function AdminActions({
 
     function handleAction(action: () => Promise<void>) {
         setError(null);
+
+        startTransition (async () => {
+            
+        })
     }
 }
