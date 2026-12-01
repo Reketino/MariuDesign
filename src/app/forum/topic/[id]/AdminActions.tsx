@@ -24,7 +24,19 @@ export default function AdminActions({
         setError(null);
 
         startTransition (async () => {
-            
+            try {
+                await action();
+            } catch (error) {
+                setError(
+                    error instanceof Error
+                        ? error.message
+                        : "Something went wrong.",
+                );
+            }
         })
     }
+
+    return (
+        
+    )
 }
