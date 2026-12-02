@@ -45,9 +45,7 @@ export default async function ForumTopicPage({
 
     const topic = await getForumTopicById(id);
 
-    if (!topic) {
-        notFound();
-    }
+    if (!topic) { notFound(); }
 
     const formattedTopicDate = dateFormatter.format(
         new Date(topic.created_at)
