@@ -81,6 +81,16 @@ export default async function ForumTopicPage({
                 </p>
             </header>
 
+            {isAdmin && (
+                <div className="mb-6">
+                    <AdminActions
+                        topicId={topic.id}
+                        isPinned={topic.is_pinned}
+                        isLocked={topic.is_locked}
+                    />
+                </div>
+            )}
+
             <article className="rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
                     {topic.is_pinned && (
