@@ -49,7 +49,7 @@ export default function AdminActions({
                 type="button"
                 disabled={isPending}
                 onClick={() => handleAction(() =>
-                toggleTopicLockAction(topicId),
+                toggleTopicPinAction(topicId),
                 )}
                 className="
                     rounded-lg border border-neutral-700
@@ -63,8 +63,26 @@ export default function AdminActions({
                 {isPinned ? "Unpin topic" : "Pin topic"}
             </button>
 
-            
+            <button
+                type="button"
+                disabled={isPending}
+                onClick={() => handleAction(() => 
+                toggleTopicLockAction(topicId)
+                )}
+                className="
+                    rounded-lg border border-neutral-700
+                    px-4 py-2 text-sm font-medium
+                    text-neutral-300 transition-colors
+                    hover:bg-neutral-800
+                    disabled:cursor-not-allowed
+                    disabled:opacity-50
+                "
+            >
+                {isLocked ? "Unlock topic" : "Lock topic"}
+            </button>
             </div>
+
+            
         </section>
     )
 }
