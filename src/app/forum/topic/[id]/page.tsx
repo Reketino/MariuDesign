@@ -59,6 +59,15 @@ export default async function ForumTopicPage({
         data: { user },
     } = await supabase.auth.getUser();
 
+    const { data: currentProfile } = user
+        ? await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single()
+        : { data: null };
+
+
     return (
         <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
             <header className="mb-10">
