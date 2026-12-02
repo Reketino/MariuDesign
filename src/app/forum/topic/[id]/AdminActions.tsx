@@ -40,7 +40,9 @@ export default function AdminActions({
         <section 
         aria-label="Topic moderation"
         className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
-            
+            <h2 className="mb-3 text-sm font-semibold text-amber-400">
+                Admin controls
+            </h2>
         </section>
     )
 }
