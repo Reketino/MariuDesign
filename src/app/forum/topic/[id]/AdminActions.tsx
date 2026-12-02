@@ -82,7 +82,7 @@ export default function AdminActions({
             </button>
             </div>
 
-            { error && (
+            {error && (
                 <p role="alert"
                     className="mt-3 text-sm text-red-400"
                     >
