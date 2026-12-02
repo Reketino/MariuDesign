@@ -33,10 +33,14 @@ export default function AdminActions({
                         : "Something went wrong.",
                 );
             }
-        })
+        });
     }
 
     return (
-        
+        <section 
+        aria-label="Topic moderation"
+        className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+            
+        </section>
     )
 }
