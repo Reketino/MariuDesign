@@ -96,5 +96,5 @@ export default function AdminActions({
                 </p>
             )}
         </section>
-    )
+    );
 }
