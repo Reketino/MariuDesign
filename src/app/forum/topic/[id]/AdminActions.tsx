@@ -89,6 +89,12 @@ export default function AdminActions({
                         {error}
                     </p>
             )}
+
+            {isPending && (
+                <p className="mt-3 text-sm text-neutral-500">
+                    Updating topic...
+                </p>
+            )}
         </section>
     )
 }
