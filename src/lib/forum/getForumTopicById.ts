@@ -75,7 +75,12 @@ export async function getForumTopicById(
       .in("id", uniqueUserIds);
 
     if (profileError) {
-      console.error("Failed to fetch forum usernames:", profileError);
+      console.error("Failed to fetch forum usernames:", {
+        message: profileError.message,
+        code: profileError.code,
+        details: profileError.details,
+        hint: profileError.hint,
+      });
     } else {
       profiles?.forEach((profile) => {
         profileMap.set(profile.id, {

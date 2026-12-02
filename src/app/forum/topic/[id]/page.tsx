@@ -1,8 +1,8 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import ReplyForm from "./ReplyForm";
+import AdminActions from "./AdminActions";
 
 import { getForumTopicById } from "@/lib/forum/getForumTopicById";
 import { createClient } from "@/lib/supabase/server";
@@ -45,9 +45,7 @@ export default async function ForumTopicPage({
 
     const topic = await getForumTopicById(id);
 
-    if (!topic) {
-        notFound();
-    }
+    if (!topic) { notFound(); }
 
     const formattedTopicDate = dateFormatter.format(
         new Date(topic.created_at)
@@ -55,9 +53,17 @@ export default async function ForumTopicPage({
 
     const supabase = await createClient();
 
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    const { data: currentProfile } = user
+        ? await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single()
+        : { data: null };
+
+    const isAdmin = currentProfile?.role === "admin";
 
     return (
         <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
@@ -74,6 +80,16 @@ export default async function ForumTopicPage({
                     MariuDesign Community
                 </p>
             </header>
+
+            {isAdmin && (
+                <div className="mb-6">
+                    <AdminActions
+                        topicId={topic.id}
+                        isPinned={topic.is_pinned}
+                        isLocked={topic.is_locked}
+                    />
+                </div>
+            )}
 
             <article className="rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
