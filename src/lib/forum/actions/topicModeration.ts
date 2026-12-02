@@ -88,3 +88,7 @@ export async function toggleTopicLockAction(topicId: string) {
 
   return;
 }
+
+export async function toggleTopicVisibbilityAction(topicId: string) {
+  
+}
