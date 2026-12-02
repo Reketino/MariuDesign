@@ -79,7 +79,7 @@ export async function getForumTopicById(
         message: profileError.message,
         code: profileError.code,
         details: profileError.details,
-        hint: profileError.hint
+        hint: profileError.hint,
       });
     } else {
       profiles?.forEach((profile) => {
