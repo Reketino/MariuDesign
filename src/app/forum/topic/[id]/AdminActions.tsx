@@ -10,6 +10,7 @@ type AdminActionsProps = {
     topicId: string;
     isPinned: boolean;
     isLocked: boolean;
+    isHidden: boolean;
 };
 
 export default function AdminActions({
