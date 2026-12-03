@@ -90,5 +90,5 @@ export async function toggleTopicLockAction(topicId: string) {
 }
 
 export async function toggleTopicVisibbilityAction(topicId: string) {
-  
+  const supabase = await verifyAdmin();
 }
