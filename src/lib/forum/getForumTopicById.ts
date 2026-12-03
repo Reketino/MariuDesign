@@ -53,6 +53,10 @@ export async function getForumTopicById(
     return null;
   }
 
+  if (data.is_hidden && !inCludeHidden) {
+    return null;
+  }
+
   const visibleReplies = (data.forum_replies ?? [])
     .filter((reply) => !reply.is_hidden)
     .sort(
