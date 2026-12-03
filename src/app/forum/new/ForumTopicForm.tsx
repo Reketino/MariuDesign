@@ -45,7 +45,7 @@ export default function ForumTopicForm({
         "placeholder:text-neutral-500 transition-colors", 
         "focus-visible:border-neutral-500", 
         "focus-visible:outline-none focus-visible:ring-2", 
-        focus-visible:ring-primary"
+        "focus-visible:ring-primary"
     ].join
 
     return (
