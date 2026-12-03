@@ -89,7 +89,7 @@ export async function toggleTopicLockAction(topicId: string) {
   return;
 }
 
-export async function toggleTopicVisibbilityAction(topicId: string) {
+export async function toggleTopicVisibilityAction(topicId: string) {
   const supabase = await verifyAdmin();
 
   const { data: topic, error: fetchError } = await supabase
