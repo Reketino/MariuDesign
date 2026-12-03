@@ -46,7 +46,7 @@ export default function ForumTopicForm({
         "focus-visible:border-neutral-500", 
         "focus-visible:outline-none focus-visible:ring-2", 
         "focus-visible:ring-primary",
-    ].join
+    ].join(" ");
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
