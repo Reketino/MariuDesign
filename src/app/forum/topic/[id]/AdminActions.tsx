@@ -17,6 +17,7 @@ export default function AdminActions({
     topicId,
     isPinned,
     isLocked,
+    isHidden,
 }: AdminActionsProps) {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
