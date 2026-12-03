@@ -98,4 +98,9 @@ export async function toggleTopicVisibbilityAction(topicId: string) {
     .eq("id", topicId)
     .single();
 
+    if (fetchError || !topic) {
+      throw new Error("Could not find topic.")
+    }
+
+    
 }
