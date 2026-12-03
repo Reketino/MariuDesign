@@ -88,7 +88,7 @@ export default function AdminActions({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleAction(() =>
-                        toggleTopicVisibbilityAction(topicId)
+                        toggleTopicVisibilityAction(topicId)
                     )}
                     className="
                     rounded-lg border border-red-500/30 
