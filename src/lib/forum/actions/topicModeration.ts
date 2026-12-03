@@ -91,4 +91,11 @@ export async function toggleTopicLockAction(topicId: string) {
 
 export async function toggleTopicVisibbilityAction(topicId: string) {
   const supabase = await verifyAdmin();
+
+  const { data: topic, error: fetchError } = await supabase
+    .from("forum_topics")
+    .select("is_hidden")
+    .eq("id", topicId)
+    .single();
+
 }
