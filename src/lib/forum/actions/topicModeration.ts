@@ -98,20 +98,20 @@ export async function toggleTopicVisibbilityAction(topicId: string) {
     .eq("id", topicId)
     .single();
 
-    if (fetchError || !topic) {
-      throw new Error("Could not find topic.")
-    }
+  if (fetchError || !topic) {
+    throw new Error("Could not find topic.");
+  }
 
-    const { error: updateError } = await supabase
-      .from("forum_topics")
-      .update({ is_hidden: !topic.is_hidden })
-      .eq("id", topicId);
+  const { error: updateError } = await supabase
+    .from("forum_topics")
+    .update({ is_hidden: !topic.is_hidden })
+    .eq("id", topicId);
 
-    if (updateError) {
-      console.error("Failed to update topic visinility:", updateError);
-      throw new Error("Could not update topic visibility.");
-    }
+  if (updateError) {
+    console.error("Failed to update topic visinility:", updateError);
+    throw new Error("Could not update topic visibility.");
+  }
 
-    revalidatePath("/forum");
-    revalidatePath(`/forum/topic/${topicId}`)
+  revalidatePath("/forum");
+  revalidatePath(`/forum/topic/${topicId}`);
 }
