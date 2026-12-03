@@ -87,6 +87,7 @@ export default async function ForumTopicPage({
                         topicId={topic.id}
                         isPinned={topic.is_pinned}
                         isLocked={topic.is_locked}
+                        isHidden={topic.is_hidden}
                     />
                 </div>
             )}
