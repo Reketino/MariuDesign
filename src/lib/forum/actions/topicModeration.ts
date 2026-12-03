@@ -112,5 +112,6 @@ export async function toggleTopicVisibbilityAction(topicId: string) {
       throw new Error("Could not update topic visibility.");
     }
 
-    
+    revalidatePath("/forum");
+    revalidatePath(`/forum/topic/${topicId}`)
 }
