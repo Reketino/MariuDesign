@@ -102,5 +102,8 @@ export async function toggleTopicVisibbilityAction(topicId: string) {
       throw new Error("Could not find topic.")
     }
 
-    
+    const { error: updateError } = await supabase
+      .from("forum_topics")
+      .update({ is_hidden: !topic.is_hidden })
+      .eq("id", topicId);
 }
