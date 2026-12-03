@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import {
     toggleTopicPinAction,
     toggleTopicLockAction,
-    toggleTopicVisibbilityAction,
+    toggleTopicVisibilityAction,
 } from "@/lib/forum/actions/topicModeration";
 
 type AdminActionsProps = {
