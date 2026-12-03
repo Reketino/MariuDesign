@@ -41,7 +41,6 @@ export async function getForumTopicById(
     `,
     )
     .eq("id", topicId)
-    .eq("is_hidden", false)
     .maybeSingle();
 
   if (error) {
