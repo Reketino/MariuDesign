@@ -105,6 +105,12 @@ export default async function ForumTopicPage({
                             Locked
                         </span>
                     )}
+
+                    {topic.is_hidden && (
+                        <span className="rounded-md border border-red-500/30 bg-red-500/10 px-2 py-1 text-xs font-medium text-red-400">
+                            
+                        </span>
+                    )}
                 </div>
 
                 <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
