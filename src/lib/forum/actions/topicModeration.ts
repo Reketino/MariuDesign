@@ -89,6 +89,29 @@ export async function toggleTopicLockAction(topicId: string) {
   return;
 }
 
-export async function toggleTopicVisibbilityAction(topicId: string) {
-  
+export async function toggleTopicVisibilityAction(topicId: string) {
+  const supabase = await verifyAdmin();
+
+  const { data: topic, error: fetchError } = await supabase
+    .from("forum_topics")
+    .select("is_hidden")
+    .eq("id", topicId)
+    .single();
+
+  if (fetchError || !topic) {
+    throw new Error("Could not find topic.");
+  }
+
+  const { error: updateError } = await supabase
+    .from("forum_topics")
+    .update({ is_hidden: !topic.is_hidden })
+    .eq("id", topicId);
+
+  if (updateError) {
+    console.error("Failed to update topic visinility:", updateError);
+    throw new Error("Could not update topic visibility.");
+  }
+
+  revalidatePath("/forum");
+  revalidatePath(`/forum/topic/${topicId}`);
 }

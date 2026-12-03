@@ -43,14 +43,6 @@ export default async function ForumTopicPage({
 }: ForumTopicPageProps) {
     const { id } = await params;
 
-    const topic = await getForumTopicById(id);
-
-    if (!topic) { notFound(); }
-
-    const formattedTopicDate = dateFormatter.format(
-        new Date(topic.created_at)
-    );
-
     const supabase = await createClient();
 
     const { data: { user } } = await supabase.auth.getUser();
@@ -64,6 +56,14 @@ export default async function ForumTopicPage({
         : { data: null };
 
     const isAdmin = currentProfile?.role === "admin";
+
+    const topic = await getForumTopicById(id, isAdmin);
+
+    if (!topic) { notFound(); }
+
+    const formattedTopicDate = dateFormatter.format(
+        new Date(topic.created_at)
+    );
 
     return (
         <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
@@ -87,6 +87,7 @@ export default async function ForumTopicPage({
                         topicId={topic.id}
                         isPinned={topic.is_pinned}
                         isLocked={topic.is_locked}
+                        isHidden={topic.is_hidden}
                     />
                 </div>
             )}
@@ -102,6 +103,12 @@ export default async function ForumTopicPage({
                     {topic.is_locked && (
                         <span className="rounded-md bg-neutral-800 px-2 py-1 text-xs font-medium text-neutral-400">
                             Locked
+                        </span>
+                    )}
+
+                    {topic.is_hidden && (
+                        <span className="rounded-md border border-red-500/30 bg-red-500/10 px-2 py-1 text-xs font-medium text-red-400">
+                            Hidden
                         </span>
                     )}
                 </div>
