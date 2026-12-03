@@ -84,7 +84,7 @@ export default function AdminActions({
                     {isLocked ? "Unlock topic" : "Lock topic"}
                 </button>
 
-                <button 
+                <button
                     type="button"
                     disabled={isPending}
                     onClick={() => handleAction(() =>
@@ -98,9 +98,9 @@ export default function AdminActions({
                     disabled:cursor-not-allowed 
                     disabled:opacity-50
                     "
-                    >
-                        {isHidden ? "Unhide topic" : "Hide topic"}
-                    </button>
+                >
+                    {isHidden ? "Unhide topic" : "Hide topic"}
+                </button>
             </div>
 
             {error && (
