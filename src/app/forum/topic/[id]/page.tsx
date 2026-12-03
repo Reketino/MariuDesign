@@ -43,14 +43,6 @@ export default async function ForumTopicPage({
 }: ForumTopicPageProps) {
     const { id } = await params;
 
-    const topic = await getForumTopicById(id);
-
-    if (!topic) { notFound(); }
-
-    const formattedTopicDate = dateFormatter.format(
-        new Date(topic.created_at)
-    );
-
     const supabase = await createClient();
 
     const { data: { user } } = await supabase.auth.getUser();
