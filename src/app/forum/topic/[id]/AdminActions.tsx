@@ -99,7 +99,7 @@ export default function AdminActions({
                     disabled:opacity-50
                     "
                     >
-                        
+                        {isHidden ? "Unhide topic" : "Hide topic"}
                     </button>
             </div>
 
