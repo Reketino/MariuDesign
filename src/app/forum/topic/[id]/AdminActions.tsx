@@ -4,18 +4,21 @@ import { useState, useTransition } from "react";
 import {
     toggleTopicPinAction,
     toggleTopicLockAction,
+    toggleTopicVisibilityAction,
 } from "@/lib/forum/actions/topicModeration";
 
 type AdminActionsProps = {
     topicId: string;
     isPinned: boolean;
     isLocked: boolean;
+    isHidden: boolean;
 };
 
 export default function AdminActions({
     topicId,
     isPinned,
     isLocked,
+    isHidden,
 }: AdminActionsProps) {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -79,6 +82,24 @@ export default function AdminActions({
                 "
                 >
                     {isLocked ? "Unlock topic" : "Lock topic"}
+                </button>
+
+                <button
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => handleAction(() =>
+                        toggleTopicVisibilityAction(topicId)
+                    )}
+                    className="
+                    rounded-lg border border-red-500/30 
+                    px-4 py-2 text-sm font-medium 
+                    text-red-400 transition-colors 
+                    hover:bg-red-500/10 
+                    disabled:cursor-not-allowed 
+                    disabled:opacity-50
+                    "
+                >
+                    {isHidden ? "Unhide topic" : "Hide topic"}
                 </button>
             </div>
 
