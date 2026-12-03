@@ -128,11 +128,12 @@ export default function ForumTopicForm({
                     type="button"
                     onClick={() => router.back()}
                     disabled={isPending}
-                    className="rounded-lg border border-neutral-700 
-          px-4 py-2.5 text-sm font-medium text-neutral-300 
-          transition-colors hover:bg-neutral-900 
-          disabled:opacity-50
-          "
+                    className="
+                        rounded-lg border border-neutral-700 
+                        px-4 py-2.5 text-sm font-medium text-neutral-300 
+                        transition-colors hover:bg-neutral-900 
+                        disabled:opacity-50
+                    "
                 >
                     Cancel
                 </button>
@@ -141,11 +142,11 @@ export default function ForumTopicForm({
                     type="submit"
                     disabled={isPending || categories.length === 0}
                     className="
-          rounded-lg bg-white px-5 py-2.5 text-sm 
-          font-semibold text-neutral-950 transition-colors 
-          hover:bg-neutral-200 disabled:cursor-not-allowed 
-          disabled:opacity-50
-          "
+                        rounded-lg bg-white px-5 py-2.5 text-sm 
+                        font-semibold text-neutral-950 transition-colors 
+                        hover:bg-neutral-200 disabled:cursor-not-allowed 
+                        disabled:opacity-50
+                    "
                 >
                     {isPending ? "Creating..." : "Create Discussion"}
                 </button>
