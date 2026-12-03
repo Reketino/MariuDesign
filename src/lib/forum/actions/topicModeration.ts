@@ -106,4 +106,11 @@ export async function toggleTopicVisibbilityAction(topicId: string) {
       .from("forum_topics")
       .update({ is_hidden: !topic.is_hidden })
       .eq("id", topicId);
+
+    if (updateError) {
+      console.error("Failed to update topic visinility:", updateError);
+      throw new Error("Could not update topic visibility.");
+    }
+
+    
 }
