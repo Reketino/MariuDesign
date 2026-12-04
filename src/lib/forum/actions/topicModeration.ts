@@ -120,5 +120,5 @@ export async function toggleReplyVisibilityAction(
   replyId: string,
   topicId: string,
 ) {
-  
+  const supabase = await verifyAdmin();
 }
