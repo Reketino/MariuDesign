@@ -58,7 +58,7 @@ export default async function ForumTopicPage({
 
     const isAdmin = currentProfile?.role === "admin";
 
-    const topic = await getForumTopicById(id, isAdmin);
+    const topic = await getForumTopicById(id, isAdmin, isAdmin);
 
     if (!topic) { notFound(); }
 
