@@ -31,6 +31,6 @@ export default function ReplyAdminActions({
                     : "Something went wrong.",
                 );
             }
-        })
+        });
     }
 }
