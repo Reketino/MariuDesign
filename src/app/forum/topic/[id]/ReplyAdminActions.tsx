@@ -24,6 +24,12 @@ export default function ReplyAdminActions({
         startTransition(async () => {
             try {
                 await toggleReplyVisibilityAction(replyId, topicId);
+            } catch (error) {
+                setError(
+                    error instanceof Error
+                    ? error.message
+                    : "Something went wrong.",
+                )
             }
         })
     }
