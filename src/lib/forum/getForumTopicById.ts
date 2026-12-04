@@ -53,7 +53,7 @@ export async function getForumTopicById(
     return null;
   }
 
-  if (data.is_hidden && !includeHidden) {
+  if (data.is_hidden && !includeHiddenTopic) {
     return null;
   }
 
