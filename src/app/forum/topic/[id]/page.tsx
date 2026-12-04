@@ -199,12 +199,15 @@ export default async function ForumTopicPage({
                                                 </span>
                                             )}
                                         </div>
+
+                                        <div className="flex flex-wrap items-center gap-3">
                                         <time
                                             dateTime={reply.created_at}
                                             className="text-xs text-neutral-500"
                                         >
                                             {formattedReplyDate}
                                         </time>
+                                        </div>
                                     </div>
 
                                     <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-neutral-300">
