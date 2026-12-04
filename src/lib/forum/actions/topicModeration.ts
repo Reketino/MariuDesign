@@ -139,7 +139,6 @@ export async function toggleReplyVisibilityAction(
       .eq("id", replyId)
       .eq("topic_id", topicId);
 
-
     if (updateError) {
       console.error("Failed to update reply visibility:", updateError);
       throw new Error("Could not update reply visibility.");
