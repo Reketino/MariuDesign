@@ -15,5 +15,7 @@ export default function ReplyAdminActions({
     topicId,
     isHidden,
 }: ReplyAdminActionsProps) {
+    const [isPending, startTransition] = useTransition();
+    const [error, setError] = useState<string | null>(null);
     
 }
