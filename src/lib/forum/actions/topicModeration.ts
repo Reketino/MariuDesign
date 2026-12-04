@@ -115,3 +115,35 @@ export async function toggleTopicVisibilityAction(topicId: string) {
   revalidatePath("/forum");
   revalidatePath(`/forum/topic/${topicId}`);
 }
+
+export async function toggleReplyVisibilityAction(
+  replyId: string,
+  topicId: string,
+) {
+  const supabase = await verifyAdmin();
+
+  const { data: reply, error: fetchError } = await supabase
+    .from("forum_replies")
+    .select("is_hidden")
+    .eq("id", replyId)
+    .eq("topic_id", topicId)
+    .single();
+
+  if (fetchError || !reply) {
+    throw new Error("Could not find reply.");
+  }
+
+  const { error: updateError } = await supabase
+    .from("forum_replies")
+    .update({ is_hidden: !reply.is_hidden })
+    .eq("id", replyId)
+    .eq("topic_id", topicId);
+
+  if (updateError) {
+    console.error("Failed to update reply visibility:", updateError);
+    throw new Error("Could not update reply visibility.");
+  }
+
+  revalidatePath("/forum");
+  revalidatePath(`/forum/topic/${topicId}`);
+}

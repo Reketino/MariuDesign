@@ -9,7 +9,8 @@ type ProfileInfo = {
 
 export async function getForumTopicById(
   topicId: string,
-  includeHidden = false,
+  includeHiddenTopic = false,
+  includeHiddenReplies = false,
 ): Promise<ForumTopicWithReplies | null> {
   const supabase = await createClient();
 
@@ -52,12 +53,12 @@ export async function getForumTopicById(
     return null;
   }
 
-  if (data.is_hidden && !includeHidden) {
+  if (data.is_hidden && !includeHiddenTopic) {
     return null;
   }
 
   const visibleReplies = (data.forum_replies ?? [])
-    .filter((reply) => !reply.is_hidden)
+    .filter((reply) => includeHiddenReplies || !reply.is_hidden)
     .sort(
       (a, b) =>
         new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
