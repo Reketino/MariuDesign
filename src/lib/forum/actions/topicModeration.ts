@@ -138,4 +138,10 @@ export async function toggleReplyVisibilityAction(
       .update({ is_hidden: !reply.is_hidden })
       .eq("id", replyId)
       .eq("topic_id", topicId);
+
+
+    if (updateError) {
+      console.error("Failed to update reply visibility:", updateError);
+      throw new Error("Could not update reply visibility.");
+    }
 }
