@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import ReplyForm from "./ReplyForm";
 import AdminActions from "./AdminActions";
+import ReplyAdminActions from "./ReplyAdminActions";
 
 import { getForumTopicById } from "@/lib/forum/getForumTopicById";
 import { createClient } from "@/lib/supabase/server";
@@ -57,7 +58,7 @@ export default async function ForumTopicPage({
 
     const isAdmin = currentProfile?.role === "admin";
 
-    const topic = await getForumTopicById(id, isAdmin);
+    const topic = await getForumTopicById(id, isAdmin, isAdmin);
 
     if (!topic) { notFound(); }
 
@@ -198,12 +199,22 @@ export default async function ForumTopicPage({
                                                 </span>
                                             )}
                                         </div>
+
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            {isAdmin && (
+                                                <ReplyAdminActions
+                                                    replyId={reply.id}
+                                                    topicId={topic.id}
+                                                    isHidden={reply.is_hidden}
+                                                />
+                                            )}
                                         <time
                                             dateTime={reply.created_at}
                                             className="text-xs text-neutral-500"
                                         >
                                             {formattedReplyDate}
                                         </time>
+                                        </div>
                                     </div>
 
                                     <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-neutral-300">
