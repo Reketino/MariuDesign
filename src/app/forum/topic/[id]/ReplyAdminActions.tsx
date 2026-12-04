@@ -57,7 +57,12 @@ return (
         disabled:opacity-50
         "
         >
-            
+            {isPending
+                ?"Updating..."
+                : isHidden
+                    ? "Unhide reply"
+                    : "Hide reply"
+            }
         </button>
     </div>
 )
