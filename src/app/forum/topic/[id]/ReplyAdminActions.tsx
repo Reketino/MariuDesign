@@ -61,8 +61,7 @@ return (
                 ?"Updating..."
                 : isHidden
                     ? "Unhide reply"
-                    : "Hide reply"
-            }
+                    : "Hide reply"}
         </button>
     </div>
 )
