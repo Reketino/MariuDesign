@@ -9,7 +9,8 @@ type ProfileInfo = {
 
 export async function getForumTopicById(
   topicId: string,
-  includeHidden = false,
+  includeHiddenTopic = false,
+  
 ): Promise<ForumTopicWithReplies | null> {
   const supabase = await createClient();
 
