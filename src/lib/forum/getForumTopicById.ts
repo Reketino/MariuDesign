@@ -58,7 +58,7 @@ export async function getForumTopicById(
   }
 
   const visibleReplies = (data.forum_replies ?? [])
-    .filter((reply) => !reply.is_hidden)
+    .filter((reply) => includeHiddenReplies || !reply.is_hidden)
     .sort(
       (a, b) =>
         new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
