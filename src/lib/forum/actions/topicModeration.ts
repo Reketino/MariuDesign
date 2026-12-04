@@ -128,4 +128,8 @@ export async function toggleReplyVisibilityAction(
     .eq("id", replyId)
     .eq("topic_id", topicId)
     .single();
+
+    if (fetchError || !reply) {
+      throw new Error("Could not find reply.");
+    }
 }
