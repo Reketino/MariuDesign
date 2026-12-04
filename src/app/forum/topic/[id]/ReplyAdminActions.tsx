@@ -29,7 +29,7 @@ export default function ReplyAdminActions({
                     error instanceof Error
                     ? error.message
                     : "Something went wrong.",
-                )
+                );
             }
         })
     }
