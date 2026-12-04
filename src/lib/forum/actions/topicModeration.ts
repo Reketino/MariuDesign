@@ -145,4 +145,5 @@ export async function toggleReplyVisibilityAction(
     }
 
     revalidatePath("/forum");
+    revalidatePath(`/forum/topic/${topicId}`);
 }
