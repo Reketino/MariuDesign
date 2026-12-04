@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import ReplyForm from "./ReplyForm";
 import AdminActions from "./AdminActions";
+import ReplyAdminActions from "./ReplyAdminActions";
 
 import { getForumTopicById } from "@/lib/forum/getForumTopicById";
 import { createClient } from "@/lib/supabase/server";
