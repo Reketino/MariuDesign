@@ -132,4 +132,10 @@ export async function toggleReplyVisibilityAction(
     if (fetchError || !reply) {
       throw new Error("Could not find reply.");
     }
+
+    const { error: updateError } = await supabase
+      .from("forum_replies")
+      .update({ is_hidden: !reply.is_hidden })
+      .eq("id", replyId)
+      .eq("topic_id", topicId);
 }
