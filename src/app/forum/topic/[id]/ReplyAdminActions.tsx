@@ -17,5 +17,8 @@ export default function ReplyAdminActions({
 }: ReplyAdminActionsProps) {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
-    
+
+    function handleToggleVisibility() {
+
+    }
 }
