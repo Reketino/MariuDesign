@@ -115,3 +115,10 @@ export async function toggleTopicVisibilityAction(topicId: string) {
   revalidatePath("/forum");
   revalidatePath(`/forum/topic/${topicId}`);
 }
+
+export async function toggleReplyVisibilityAction(
+  replyId: string,
+  topicId: string,
+) {
+  
+}
