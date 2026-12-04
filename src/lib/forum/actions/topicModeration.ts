@@ -143,4 +143,6 @@ export async function toggleReplyVisibilityAction(
       console.error("Failed to update reply visibility:", updateError);
       throw new Error("Could not update reply visibility.");
     }
+
+    revalidatePath("/forum");
 }
