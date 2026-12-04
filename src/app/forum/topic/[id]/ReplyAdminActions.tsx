@@ -20,5 +20,11 @@ export default function ReplyAdminActions({
 
     function handleToggleVisibility() {
         setError(null);
+
+        startTransition(async () => {
+            try {
+                await toggleReplyVisibilityAction(replyId, topicId);
+            }
+        })
     }
 }
