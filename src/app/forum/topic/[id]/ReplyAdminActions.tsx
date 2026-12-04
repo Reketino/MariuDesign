@@ -19,6 +19,6 @@ export default function ReplyAdminActions({
     const [error, setError] = useState<string | null>(null);
 
     function handleToggleVisibility() {
-
+        setError(null);
     }
 }
