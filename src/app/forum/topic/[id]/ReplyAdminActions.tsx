@@ -9,3 +9,11 @@ type ReplyAdminActionsProps = {
     topicId: string;
     isHidden: boolean;
 };
+
+export default function ReplyAdminActions({
+    replyId,
+    topicId,
+    isHidden,
+}: ReplyAdminActionsProps) {
+    
+}
