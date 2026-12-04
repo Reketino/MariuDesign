@@ -3,3 +3,9 @@
 import { useState, useTransition } from "react";
 
 import { toggleReplyVisibilityAction } from "@/lib/forum/actions/topicModeration";
+
+type ReplyAdminActionsProps = {
+    replyId: string;
+    topicId: string;
+    isHidden: boolean;
+};
