@@ -27,48 +27,48 @@ export default function ReplyAdminActions({
             } catch (error) {
                 setError(
                     error instanceof Error
-                    ? error.message
-                    : "Something went wrong.",
+                        ? error.message
+                        : "Something went wrong.",
                 );
             }
         });
     }
 
 
-return (
-    <div className="flex flex-wrap items-center gap-2">
-        {isHidden && (
-            <span className="
+    return (
+        <div className="flex flex-wrap items-center gap-2">
+            {isHidden && (
+                <span className="
                     rounded-md border border-red-500/30 bg-red-500/10 
                     px-2 py-1 text-xs font-medium text-red-400
                 "
-            >
-                Hidden
-            </span>
-        )}
+                >
+                    Hidden
+                </span>
+            )}
 
-        <button 
-        type="button"
-        onClick={handleToggleVisibility}
-        className="
+            <button
+                type="button"
+                onClick={handleToggleVisibility}
+                className="
             rounded-lg border border-red-500/30 px-3 py-1.5 
             text-xs font-medium text-red-400 transition-colors 
             hover:bg-red-500/10 disabled:cursor-not-allowed 
             disabled:opacity-50
             "
-        >
-            {isPending
-                ?"Updating..."
-                : isHidden
-                    ? "Unhide reply"
-                    : "Hide reply"}
-        </button>
+            >
+                {isPending
+                    ? "Updating..."
+                    : isHidden
+                        ? "Unhide reply"
+                        : "Hide reply"}
+            </button>
 
-        {error && (
-            <p role="alert" className="w-full text-xs text-red-400">
-                {error}
-            </p>
-        )}
-    </div>
-);
+            {error && (
+                <p role="alert" className="w-full text-xs text-red-400">
+                    {error}
+                </p>
+            )}
+        </div>
+    );
 }
