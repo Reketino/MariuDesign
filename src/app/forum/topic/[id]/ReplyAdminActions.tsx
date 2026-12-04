@@ -63,6 +63,12 @@ return (
                     ? "Unhide reply"
                     : "Hide reply"}
         </button>
+
+        {error && (
+            <p role="alert" className="w-full text-xs text-red-400">
+                {error}
+            </p>
+        )}
     </div>
 )
 }
