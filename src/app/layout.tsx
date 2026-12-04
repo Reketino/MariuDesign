@@ -32,9 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${jimNightshade.variable} h-full antialiased`}
     >
+      <Navbar />
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
           {children}
       </body>
+      <Footer />
     </html>
   );
 }
