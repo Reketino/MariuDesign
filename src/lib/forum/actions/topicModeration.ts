@@ -121,4 +121,11 @@ export async function toggleReplyVisibilityAction(
   topicId: string,
 ) {
   const supabase = await verifyAdmin();
+
+  const { data: reply, error: fetchError } = await supabase
+    .from("forum_replies")
+    .select("is_hidden")
+    .eq("id", replyId)
+    .eq("topic_id", topicId)
+    .single();
 }
