@@ -201,6 +201,13 @@ export default async function ForumTopicPage({
                                         </div>
 
                                         <div className="flex flex-wrap items-center gap-3">
+                                            {isAdmin && (
+                                                <ReplyAdminActions
+                                                replyId={reply.id}
+                                                topicId={topic.id}
+                                                isHidden={reply.is_hidden}
+                                                />
+                                            )}
                                         <time
                                             dateTime={reply.created_at}
                                             className="text-xs text-neutral-500"
