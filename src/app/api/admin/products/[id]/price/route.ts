@@ -8,3 +8,7 @@ type RouteContext = {
         id: string;
     }>;
 };
+
+type PriceRequest = {
+    amount: unknown;
+}
