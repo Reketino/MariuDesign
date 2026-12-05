@@ -62,5 +62,9 @@ export async function POST(
         }
 
         let body: PriceRequest;
+
+        try {
+            body = await request.json();
+        }
     }
 }
