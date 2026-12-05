@@ -9,7 +9,7 @@ import type { ProductImage } from "@/types/products";
 import { getProductImageUrl } from "@/components/admin/products/utils/productImage";
 import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
 import BuyProductButton from "@/components/products/BuyProductButton";
-import PublicHeader from "@/components/layout/PublicHeader";
+
 
 type ProductPageData = {
     id: string;
