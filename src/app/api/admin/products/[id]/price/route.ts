@@ -14,3 +14,10 @@ type PriceRequest = {
 }
 
 const MAX_PRICE = 99_999_999.99;
+
+export async function POST(
+    request: Request,
+    { params }: RouteContext,
+) {
+    
+}
