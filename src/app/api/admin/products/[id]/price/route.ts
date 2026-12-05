@@ -19,5 +19,7 @@ export async function POST(
     request: Request,
     { params }: RouteContext,
 ) {
-    
+    try {
+        const { id: productId } = await params;
+    }
 }
