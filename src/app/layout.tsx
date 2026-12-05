@@ -39,9 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">
           {children}
           </main>
-          
+
+          <Footer />
       </body>
-      <Footer />
+      
     </html>
   );
 }
