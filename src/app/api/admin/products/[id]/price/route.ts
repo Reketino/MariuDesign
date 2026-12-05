@@ -47,5 +47,11 @@ export async function POST(
                 { status: 401 },
             );
         }
+
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .maybeSingle();
     }
 }
