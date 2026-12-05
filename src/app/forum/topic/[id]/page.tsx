@@ -208,12 +208,12 @@ export default async function ForumTopicPage({
                                                     isHidden={reply.is_hidden}
                                                 />
                                             )}
-                                        <time
-                                            dateTime={reply.created_at}
-                                            className="text-xs text-neutral-500"
-                                        >
-                                            {formattedReplyDate}
-                                        </time>
+                                            <time
+                                                dateTime={reply.created_at}
+                                                className="text-xs text-neutral-500"
+                                            >
+                                                {formattedReplyDate}
+                                            </time>
                                         </div>
                                     </div>
 
