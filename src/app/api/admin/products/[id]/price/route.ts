@@ -12,3 +12,5 @@ type RouteContext = {
 type PriceRequest = {
     amount: unknown;
 }
+
+const MAX_PRICE = 99_999_999.99;
