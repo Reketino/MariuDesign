@@ -53,5 +53,12 @@ export async function POST(
             .select("role")
             .eq("id", user.id)
             .maybeSingle();
+
+        if (profileError || profile?.role !== "admin") {
+            return NextResponse.json(
+                { error: "Forbidden" },
+                { status: 403 },
+            );
+        }
     }
 }
