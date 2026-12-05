@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { error } from "console";
 
 type RouteContext = {
     params: Promise<{
@@ -26,6 +27,11 @@ export async function POST(
             !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
                 productId,
             )
-        )
+        ) {
+            return NextResponse.json(
+                { error: "Inavlid product ID." },
+                { status: 400 },
+            );
+        }
     }
 }
