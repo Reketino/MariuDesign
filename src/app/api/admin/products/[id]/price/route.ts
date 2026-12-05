@@ -21,5 +21,11 @@ export async function POST(
 ) {
     try {
         const { id: productId } = await params;
+
+        if (
+            !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+                productId,
+            )
+        )
     }
 }
