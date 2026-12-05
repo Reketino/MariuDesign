@@ -60,5 +60,7 @@ export async function POST(
                 { status: 403 },
             );
         }
+
+        let body: PriceRequest;
     }
 }
