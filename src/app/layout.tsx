@@ -42,7 +42,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <Footer />
       </body>
-      
     </html>
   );
 }
