@@ -97,5 +97,9 @@ export async function POST(
                 { status: 400 },
             );
         }
+
+        const normalizedAmount = amount.toFixed(2);
+
+        
     }
 }
