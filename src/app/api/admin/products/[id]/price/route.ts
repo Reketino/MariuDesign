@@ -71,5 +71,10 @@ export async function POST(
                 { status: 400 },
             );
         }
+
+        if (
+            typeof body.amount !== "string" &&
+            typeof body.amount !== "number"
+        )
     }
 }
