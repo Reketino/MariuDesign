@@ -152,5 +152,9 @@ export async function POST(
                 })
             .select("id, amount, currency, created_at")
             .single();
+
+        if (insertError || !newPrice) {
+            console.error("Failed to save product price:", insertError);
+        }
     }
 }
