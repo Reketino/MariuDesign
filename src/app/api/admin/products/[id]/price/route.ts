@@ -168,5 +168,10 @@ export async function POST(
         });
     } catch(error) {
         console.error("Unexpected price API error:", error);
+
+        return NextResponse.json(
+            { error: "An unexpected error occurred." },
+            { status: 500 },
+        )
     }
 }
