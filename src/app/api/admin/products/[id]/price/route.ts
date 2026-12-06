@@ -124,6 +124,11 @@ export async function POST(
 
         if (priceError) {
             console.error("Failed to fetch current price:", priceError);
+
+            return NextResponse.json(
+                { error: "Could not fetch current price." },
+                { status: 500 },
+            );
         }
     }
 }
