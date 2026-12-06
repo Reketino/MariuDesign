@@ -155,6 +155,11 @@ export async function POST(
 
         if (insertError || !newPrice) {
             console.error("Failed to save product price:", insertError);
+
+            return NextResponse.json(
+                { error: "Could not save product price." },
+                { status: 500 },
+            );
         }
     }
 }
