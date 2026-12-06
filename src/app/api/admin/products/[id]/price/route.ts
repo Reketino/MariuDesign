@@ -75,6 +75,11 @@ export async function POST(
         if (
             typeof body.amount !== "string" &&
             typeof body.amount !== "number"
-        )
+        ) {
+            return NextResponse.json(
+                { error: "A valid price is required." },
+                { status: 400 },
+            );
+        }
     }
 }
