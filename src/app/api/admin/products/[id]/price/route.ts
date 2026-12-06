@@ -134,6 +134,13 @@ export async function POST(
         if (
             currentPrice &&
             Number(currentPrice.amount) === amount
-        )
+        ) {
+            return NextResponse.json({
+                success: true,
+                unchanged: true,
+                amount,
+                currency: "NOK",
+            })
+        }
     }
 }
