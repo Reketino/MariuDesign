@@ -100,6 +100,11 @@ export async function POST(
 
         const normalizedAmount = amount.toFixed(2);
 
-        
+        const { data: product, error: productError } = await supabase
+            .from("products")
+            .select("id")
+            .eq("id", productId)
+            .maybeSingle();
+
     }
 }
