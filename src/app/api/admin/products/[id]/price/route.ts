@@ -121,5 +121,9 @@ export async function POST(
             .order("created_at", { ascending: false })
             .limit(1)
             .maybeSingle();
+
+        if (priceError) {
+            console.error("Failed to fetch current price:", priceError);
+        }
     }
 }
