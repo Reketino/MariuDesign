@@ -81,5 +81,7 @@ export async function POST(
                 { status: 400 },
             );
         }
+
+        const amount = Number(body.amount);
     }
 }
