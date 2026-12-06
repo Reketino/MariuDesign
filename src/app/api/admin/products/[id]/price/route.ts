@@ -113,5 +113,13 @@ export async function POST(
                 );
             }
 
+        const { data: currentPrice, error: priceError } = await supabaseAdmin
+            .from("product_prices")
+            .select("id, amount")
+            .eq("product_id", productId)
+            .eq("currency", "NOK")
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
     }
 }
