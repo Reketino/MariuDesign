@@ -89,6 +89,13 @@ export async function POST(
             amount <= 0 ||
             amount > MAX_PRICE ||
             !/^\d+(\.\d{1,2})?$/.test(String(body.amount).trim())
-        )
+        ) {
+            return NextResponse.json(
+                {
+                    error: "Price must be greater than zero and have no more than two decimals.",
+                },
+                { status: 400 },
+            );
+        }
     }
 }
