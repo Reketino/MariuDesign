@@ -166,5 +166,7 @@ export async function POST(
             success: true,
             price: newPrice,
         });
-    } catch(error) 
+    } catch(error) {
+        console.error("Unexpected price API error:", error);
+    }
 }
