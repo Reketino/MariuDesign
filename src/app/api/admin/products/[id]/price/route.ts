@@ -106,5 +106,12 @@ export async function POST(
             .eq("id", productId)
             .maybeSingle();
 
+            if (productError || !product) {
+                return NextResponse.json(
+                    { error: "Product not found."},
+                    { status: 404 },
+                );
+            }
+
     }
 }
