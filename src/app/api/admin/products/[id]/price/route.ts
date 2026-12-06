@@ -83,5 +83,12 @@ export async function POST(
         }
 
         const amount = Number(body.amount);
+
+        if (
+            !Number.isFinite(amount) ||
+            amount <= 0 ||
+            amount > MAX_PRICE ||
+            !/^\d+(\.\d{1,2})?$/.test(String(body.amount).trim())
+        )
     }
 }
