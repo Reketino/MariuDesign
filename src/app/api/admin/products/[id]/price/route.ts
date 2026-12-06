@@ -130,5 +130,10 @@ export async function POST(
                 { status: 500 },
             );
         }
+
+        if (
+            currentPrice &&
+            Number(currentPrice.amount) === amount
+        )
     }
 }
