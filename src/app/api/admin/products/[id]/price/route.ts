@@ -140,7 +140,7 @@ export async function POST(
                 unchanged: true,
                 amount,
                 currency: "NOK",
-            })
+            });
         }
     }
 }
