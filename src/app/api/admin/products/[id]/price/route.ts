@@ -142,5 +142,15 @@ export async function POST(
                 currency: "NOK",
             });
         }
+
+        const { data: newPrice, error: insertError } = await supabaseAdmin
+            .from("product_prices")
+            .insert({
+                product_id: productId,
+                currency: "NOK",
+                amount: normalizedAmount,
+                })
+            .select("id, amount, currency, created_at")
+            .single();
     }
 }
