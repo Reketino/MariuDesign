@@ -83,7 +83,10 @@ export default function ProductPricing({
                         </span>
                     </div>
 
-                    
+                    <p className="text-xs text-zinc-500">
+                        Currency conversion will be handled automatically
+                        for visitors.
+                    </p>
                 </div>
             </div>
         </section>
