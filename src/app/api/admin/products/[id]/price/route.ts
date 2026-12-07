@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-
+import { error } from "console";
 
 type RouteContext = {
   params: Promise<{
@@ -69,7 +69,18 @@ export async function POST(request: Request, { params }: RouteContext) {
       );
     }
 
-    const amount = Number(body.amount);
+    const amountString = String(body.amount).trim();
+
+    if (!/^\d+(\.\d{1,2})?$/.test(amountString)) {
+      return NextResponse.json(
+        {
+          error: "Price must be a valid number with no more than two decimals.",
+        },
+        { status: 400 },
+      );
+    }
+
+    const amount = Number(amountString);
 
     if (
       !Number.isFinite(amount) ||
