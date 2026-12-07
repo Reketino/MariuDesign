@@ -46,6 +46,13 @@ export default async function EditProductPage({
                 storage_path,
                 version,
                 created_at
+                ),
+                product_prices (
+                    id,
+                    product_id,
+                    currency,
+                    amount,
+                    created_at,
                 )
             `)
             .eq("id", id)
