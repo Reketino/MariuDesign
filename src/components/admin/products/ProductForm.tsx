@@ -185,6 +185,10 @@ export default function ProductForm({
                 `/api/admin/products/${productId}/price`,
                 {
                     method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    
                 }
             )
 
