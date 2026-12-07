@@ -78,6 +78,9 @@ export default function ProductForm({
         product?.license ?? "",
     );
 
+    const initialPrice = product?.product_prices
+        ?.filter((price) => price.currency === "NOK")
+
     const [images, setImages] = useState<File[]>([]);
 
     const [files, setFiles] = useState<File[]>([]);
