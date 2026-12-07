@@ -19,6 +19,11 @@ export default function ProductPricing({
                 <h2 className="mt-2 text-xl font-semibold text-white">
                     Product pricing
                 </h2>
+
+                <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    Set the base price for this product. All prices are
+                    stored in Norwegian kroner.
+                </p>
             </header>
         </section>
     )
