@@ -78,7 +78,12 @@ export default function ProductPricing({
 
                     <div className="flex h-11.5 items-center rounded-lg border border-zinc-800 bg-zinc-900 px-4">
                         
+                        <span className="text-sm text-zinc-300">
+                            NOK - Norwegian krone
+                        </span>
                     </div>
+
+                    
                 </div>
             </div>
         </section>
