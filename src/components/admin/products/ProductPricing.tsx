@@ -65,6 +65,12 @@ export default function ProductPricing({
                             NOK
                         </span>
                     </div>
+
+                    <p className="text-xs text-zinc-500">
+                        Example: 99.00 NOK
+                    </p>
+
+                    
                 </div>
             </div>
         </section>
