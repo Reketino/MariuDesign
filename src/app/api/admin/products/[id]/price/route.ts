@@ -81,7 +81,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         );
     }
 
-    const amount = Number(body.amount);
+    const amount = Number(amountString);
 
     if (
       !Number.isFinite(amount) ||
