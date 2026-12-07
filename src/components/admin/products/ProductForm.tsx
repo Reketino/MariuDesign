@@ -188,9 +188,11 @@ export default function ProductForm({
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    
-                }
-            )
+                    body: JSON.stringify({
+                        amount: price,
+                    }),
+                },
+            );
 
             if (images.length > 0) {
                 await uploadProductImages({
