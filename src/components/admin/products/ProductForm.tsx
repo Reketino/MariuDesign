@@ -38,6 +38,8 @@ import {
     saveProduct,
 } from "./utils/productService";
 
+import ProductPricing from "./ProductPricing";
+
 import { validateProduct } from "./utils/validateProduct";
 
 import { createClient } from "@/lib/supabase/client";
