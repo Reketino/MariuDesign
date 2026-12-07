@@ -196,6 +196,12 @@ export default function ProductForm({
 
             const priceResult = await priceResponse.json();
 
+            if (!priceResponse.ok) {
+                throw new Error(
+                    priceResult.error ?? "Failed to save product price.",
+                )
+            }
+
             if (images.length > 0) {
                 await uploadProductImages({
                     supabase,
