@@ -15,6 +15,10 @@ export default function ProductPricing({
                 <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">
                     Store Settings
                 </p>
+
+                <h2 className="mt-2 text-xl font-semibold text-white">
+                    Product pricing
+                </h2>
             </header>
         </section>
     )
