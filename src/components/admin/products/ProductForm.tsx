@@ -78,12 +78,9 @@ export default function ProductForm({
         product?.license ?? "",
     );
 
-    const initialPrice = product?.product_prices
-        ?.filter((price) => price.currency === "NOK")
-        .sort((a, b) =>
-            new Date(b.created_at).getTime() -
-            new Date(a.created_at).getTime(),
-        )[0];
+    const initialPrice = product?.product_prices?.find(
+        (price) => price.currency === "NOK",
+    );
 
     const [price, setPrice] = useState(
         initialPrice ? Number(initialPrice.amount).toFixed(2) : "",
