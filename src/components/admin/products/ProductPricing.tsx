@@ -69,8 +69,12 @@ export default function ProductPricing({
                     <p className="text-xs text-zinc-500">
                         Example: 99.00 NOK
                     </p>
+                </div>
 
-                    
+                <div className="space-y-2">
+                    <label className="text-sm font-medium text-zinc-300">
+                        Base currency
+                    </label>
                 </div>
             </div>
         </section>
