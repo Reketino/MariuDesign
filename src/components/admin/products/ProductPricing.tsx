@@ -36,7 +36,29 @@ export default function ProductPricing({
                     </label>
 
                     <div className="relative">
-                        
+                        <input
+                            id="product-price"
+                            name="price"
+                            type="number"
+                            min="0.01"
+                            max="99999999.99"
+                            step="0.01"
+                            required
+                            value={value}
+                            onChange={(event) => 
+                                onChange(event.target.value)
+                            }
+                            disabled={disabled}
+                            placeholder="99.00"
+                            className="
+                                                             w-full rounded-lg border border-zinc-700
+                                bg-zinc-950 px-4 py-3 pr-16
+                                text-sm text-white outline-none
+                                transition placeholder:text-zinc-600
+                                focus:border-zinc-500
+                                disabled:cursor-not-allowed
+                                disabled:opacity-50
+                            "
                     </div>
                 </div>
             </div>
