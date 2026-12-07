@@ -35,7 +35,9 @@ export default function ProductPricing({
                         Product price
                     </label>
 
-                    
+                    <div className="relative">
+                        
+                    </div>
                 </div>
             </div>
         </section>
