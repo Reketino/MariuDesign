@@ -3,7 +3,6 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { error } from "console";
 
-
 type RouteContext = {
   params: Promise<{
     id: string;
@@ -73,12 +72,12 @@ export async function POST(request: Request, { params }: RouteContext) {
     const amountString = String(body.amount).trim();
 
     if (!/^\d+(\.\d{1,2})?$/.test(amountString)) {
-        return NextResponse.json(
-          {
-            error: "Price must be a valid number with no more than two decimals.",
-          },
-          { status: 400 },
-        );
+      return NextResponse.json(
+        {
+          error: "Price must be a valid number with no more than two decimals.",
+        },
+        { status: 400 },
+      );
     }
 
     const amount = Number(amountString);
