@@ -430,6 +430,11 @@ export default function ProductForm({
                 onLicenseChange={setLicense}
             />
 
+            <ProductPricing
+                value={price}
+                onChange={setPrice}
+                disabled={loading}
+            />
             <ProductImages
                 images={images}
                 existingImages={existingImages.map((image) => ({
