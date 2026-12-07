@@ -52,4 +52,8 @@ export type ProductFormData = {
 
 export type ProductPrice = {
   id: string;
-}
+  product_id: string;
+  currency: string;
+  amount: number;
+  created_at: string;
+};
