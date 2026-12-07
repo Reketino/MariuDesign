@@ -85,6 +85,10 @@ export default function ProductForm({
             new Date(a.created_at).getTime(),
         )[0];
 
+    const [price, setPrice] = useState(
+        initialPrice ? Number(initialPrice.amount).toFixed(2) : "",
+    )
+
     const [images, setImages] = useState<File[]>([]);
 
     const [files, setFiles] = useState<File[]>([]);
