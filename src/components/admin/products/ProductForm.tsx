@@ -80,6 +80,10 @@ export default function ProductForm({
 
     const initialPrice = product?.product_prices
         ?.filter((price) => price.currency === "NOK")
+        .sort((a, b) =>
+            new Date(b.created_at).getTime() -
+            new Date(a.created_at).getTime(),
+        )[0];
 
     const [images, setImages] = useState<File[]>([]);
 
