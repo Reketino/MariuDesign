@@ -199,7 +199,7 @@ export default function ProductForm({
             if (!priceResponse.ok) {
                 throw new Error(
                     priceResult.error ?? "Failed to save product price.",
-                )
+                );
             }
 
             if (images.length > 0) {
