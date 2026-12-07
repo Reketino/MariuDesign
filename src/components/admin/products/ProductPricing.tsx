@@ -9,5 +9,13 @@ export default function ProductPricing({
     onChange,
     disabled = false,
 }: ProductPricingProps) {
-    
+    return (
+        <section className="space-y-5 rounded-xl border border-white/[0.07] bg-[#111111] p-5 sm:p-6">
+            <header>
+                <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">
+                    Store Settings
+                </p>
+            </header>
+        </section>
+    )
 }
