@@ -48,4 +48,13 @@ export type ProductFormData = {
   category_id: string | null;
   product_images: ProductImage[] | null;
   product_files: ProductFile[] | null;
+  product_prices?: ProductPrice[] | null;
+};
+
+export type ProductPrice = {
+  id: string;
+  product_id: string;
+  currency: string;
+  amount: number;
+  created_at: string;
 };
