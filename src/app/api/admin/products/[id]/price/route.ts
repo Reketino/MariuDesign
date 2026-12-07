@@ -26,7 +26,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       )
     ) {
       return NextResponse.json(
-        { error: "Inavlid product ID." },
+        { error: "Invalid product ID." },
         { status: 400 },
       );
     }
