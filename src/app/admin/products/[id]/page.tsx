@@ -55,6 +55,10 @@ export default async function EditProductPage({
                     created_at
                 )
             `)
+            .order("created_at", {
+                referencedTable: "product_prices",
+                ascending: false,
+            })
             .eq("id", id)
             .single(),
 
