@@ -61,7 +61,9 @@ export default function ProductPricing({
                             "
                         />
 
-                        
+                        <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-zinc-500">
+                            NOK
+                        </span>
                     </div>
                 </div>
             </div>
