@@ -48,6 +48,7 @@ export type ProductFormData = {
   category_id: string | null;
   product_images: ProductImage[] | null;
   product_files: ProductFile[] | null;
+  product_prices?: ProductPrice[] | null;
 };
 
 export type ProductPrice = {
