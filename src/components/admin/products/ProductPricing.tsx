@@ -76,7 +76,7 @@ export default function ProductPricing({
                         Base currency
                     </label>
 
-                    <div className="flex h-[46px] items-center rounded-lg border border-zinc-800 bg-zinc-900 px-4">
+                    <div className="flex h-11.5 items-center rounded-lg border border-zinc-800 bg-zinc-900 px-4">
                         
                     </div>
                 </div>
