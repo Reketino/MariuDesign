@@ -25,6 +25,19 @@ export default function ProductPricing({
                     stored in Norwegian kroner.
                 </p>
             </header>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                    <label
+                        htmlFor="product-price"
+                        className="text-sm font-medium text-zinc-300"
+                    >
+                        Product price
+                    </label>
+
+                    
+                </div>
+            </div>
         </section>
     )
 }
