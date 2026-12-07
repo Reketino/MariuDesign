@@ -64,7 +64,9 @@ export async function POST(_request: Request, { params }: RouteContext) {
     );
   }
 
-  const price = product.product_prices?.[0];
+  const price = product.product_prices?.find(
+      (item) => item.currency === "NOK",
+  );
 
   if (!price) {
     return NextResponse.json(
