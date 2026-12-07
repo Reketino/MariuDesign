@@ -181,6 +181,13 @@ export default function ProductForm({
                 },
             });
 
+            const priceResponse = await fetch(
+                `/api/admin/products/${productId}/price`,
+                {
+                    method: "POST",
+                }
+            )
+
             if (images.length > 0) {
                 await uploadProductImages({
                     supabase,
