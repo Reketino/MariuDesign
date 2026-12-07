@@ -194,6 +194,8 @@ export default function ProductForm({
                 },
             );
 
+            const prriceResult = await priceResponse.json();
+
             if (images.length > 0) {
                 await uploadProductImages({
                     supabase,
