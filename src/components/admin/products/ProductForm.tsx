@@ -38,6 +38,8 @@ import {
     saveProduct,
 } from "./utils/productService";
 
+import ProductPricing from "./ProductPricing";
+
 import { validateProduct } from "./utils/validateProduct";
 
 import { createClient } from "@/lib/supabase/client";
@@ -74,6 +76,17 @@ export default function ProductForm({
 
     const [license, setLicense] = useState(
         product?.license ?? "",
+    );
+
+    const initialPrice = product?.product_prices
+        ?.filter((price) => price.currency === "NOK")
+        .sort((a, b) =>
+            new Date(b.created_at).getTime() -
+            new Date(a.created_at).getTime(),
+        )[0];
+
+    const [price, setPrice] = useState(
+        initialPrice ? Number(initialPrice.amount).toFixed(2) : "",
     );
 
     const [images, setImages] = useState<File[]>([]);
@@ -167,6 +180,27 @@ export default function ProductForm({
                     license,
                 },
             });
+
+            const priceResponse = await fetch(
+                `/api/admin/products/${productId}/price`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        amount: price,
+                    }),
+                },
+            );
+
+            const priceResult = await priceResponse.json();
+
+            if (!priceResponse.ok) {
+                throw new Error(
+                    priceResult.error ?? "Failed to save product price.",
+                );
+            }
 
             if (images.length > 0) {
                 await uploadProductImages({
@@ -394,6 +428,12 @@ export default function ProductForm({
                 onCategoryChange={setCategoryId}
                 onStatusChange={setStatus}
                 onLicenseChange={setLicense}
+            />
+
+            <ProductPricing
+                value={price}
+                onChange={setPrice}
+                disabled={loading}
             />
 
             <ProductImages
