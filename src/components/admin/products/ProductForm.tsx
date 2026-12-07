@@ -435,6 +435,7 @@ export default function ProductForm({
                 onChange={setPrice}
                 disabled={loading}
             />
+            
             <ProductImages
                 images={images}
                 existingImages={existingImages.map((image) => ({
