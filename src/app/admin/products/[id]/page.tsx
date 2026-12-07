@@ -39,20 +39,20 @@ export default async function EditProductPage({
                     sort_order
                 ),
                 product_files (
-                id, 
-                product_id,
-                file_type,
-                file_name,
-                storage_path,
-                version,
-                created_at
+                    id, 
+                    product_id,
+                    file_type,
+                    file_name,
+                    storage_path,
+                    version,
+                    created_at
                 ),
                 product_prices (
                     id,
                     product_id,
                     currency,
                     amount,
-                    created_at,
+                    created_at
                 )
             `)
             .eq("id", id)
