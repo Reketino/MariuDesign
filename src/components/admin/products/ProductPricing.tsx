@@ -51,7 +51,7 @@ export default function ProductPricing({
                             disabled={disabled}
                             placeholder="99.00"
                             className="
-                                                             w-full rounded-lg border border-zinc-700
+                                w-full rounded-lg border border-zinc-700
                                 bg-zinc-950 px-4 py-3 pr-16
                                 text-sm text-white outline-none
                                 transition placeholder:text-zinc-600
