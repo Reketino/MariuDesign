@@ -69,7 +69,11 @@ export async function POST(request: Request, { params }: RouteContext) {
       );
     }
 
-    const amount = String(body.amount).trim();
+    const amountString = String(body.amount).trim();
+
+    
+
+    const amount = Number(body.amount);
 
     if (
       !Number.isFinite(amount) ||
