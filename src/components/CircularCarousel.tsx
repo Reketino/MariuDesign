@@ -418,7 +418,6 @@ const CircularCarousel = ({
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const readyRef = useRef(false);
-  readyRef.current = ready;
 
   const stateRef = useRef<CarouselState>({
     angle: 0,
@@ -443,7 +442,7 @@ const CircularCarousel = ({
     last: 0
   });
 
-  const settings: Settings = {
+  const settings = useMemo<Settings>(() => ({
     count,
     step,
     radius,
@@ -466,12 +465,34 @@ const CircularCarousel = ({
     depthFade: clamp(depthFade, 0, 1),
     captions,
     reduced
-  };
+  }), [
+    count,
+    step,
+    radius,
+    layout,
+    axis,
+    tiltValue,
+    perspective,
+    cardW,
+    cardH,
+    reduced,
+    intro,
+    autoplay,
+    speed,
+    interval,
+    draggable,
+    momentum,
+    snap,
+    pauseOnHover,
+    parallax,
+    stretch,
+    depthFade,
+    captions
+  ]);
+
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
 
   const dragSign = layout.inward ? -1 : 1;
   const directionSign = (direction === 'right' ? 1 : -1) * dragSign;
@@ -482,9 +503,17 @@ const CircularCarousel = ({
   }, [directionSign]);
 
   const incomingRef = useRef(incoming);
-  incomingRef.current = incoming;
+
   const listRef = useRef(list);
-  listRef.current = list;
+
+  useLayoutEffect(() => {
+    readyRef.current = ready;
+    settingsRef.current = settings;
+    onChangeRef.current = onChange;
+    incomingRef.current = incoming;
+    listRef.current = list;
+  }, [ready, settings, onChange, incoming, list]);
+
   const sourcesKey = incoming.map(item => item.src).join('|');
 
   useEffect(() => {
@@ -1018,7 +1047,7 @@ const CircularCarousel = ({
     return (
       <div
         key={`${back ? 'b' : 'f'}${tile.index}`}
-        className="absolute [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [outline:1px_solid_transparent]"
+        className="absolute [-webkit-backface-visibility:hidden] backface-hidden [outline:1px_solid_transparent]"
         style={{ ...box, transform: tile.move + (back ? flip : '') }}
         aria-hidden="true"
       >
@@ -1026,6 +1055,9 @@ const CircularCarousel = ({
           className="absolute left-0 top-0 w-full overflow-hidden"
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
+
+          {/* Custom positioned image tiles are required for the carousel's 3D slicing effect. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none]"
             src={item.src}
@@ -1034,19 +1066,26 @@ const CircularCarousel = ({
             decoding="async"
             style={photoStyle}
           />
-          {gone && (
-            <img
-              key={`leaving-${leaving.id}`}
-              className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none] animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]"
-              src={gone.src}
-              alt=""
-              draggable={false}
-              decoding="async"
-              style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
-            />
+          {gone && leaving && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={`leaving-${leaving.id}`}
+                className="
+                pointer-events-none absolute block max-w-none 
+                select-none object-cover [-webkit-user-drag:none] 
+                animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]
+              "
+                src={gone.src}
+                alt=""
+                draggable={false}
+                decoding="async"
+                style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
+              />
+            </>
           )}
-          {back && <div className="pointer-events-none absolute inset-0 bg-black opacity-[var(--cc-inner)]" />}
-          <div className="pointer-events-none absolute inset-0 bg-[var(--cc-fade)] opacity-[var(--cc-depth,0)]" />
+          {back && <div className="pointer-events-none absolute inset-0 bg-black opacity-(--cc-inner)" />}
+          <div className="pointer-events-none absolute inset-0 bg-(--cc-fade) opacity-(--cc-depth,0)" />
         </div>
       </div>
     );
@@ -1055,7 +1094,14 @@ const CircularCarousel = ({
   return (
     <div
       ref={rootRef}
-      className={`group/cc relative h-full w-full touch-pan-y select-none overflow-hidden outline-none [-webkit-tap-highlight-color:transparent] focus-visible:shadow-[inset_0_0_0_2px_rgba(128,128,140,0.55)] data-[axis=x]:touch-pan-x data-[draggable]:cursor-grab data-[dragging]:cursor-grabbing ${className}`.trim()}
+      className={`
+          group/cc relative h-full w-full touch-pan-y 
+          select-none overflow-hidden outline-none 
+          [-webkit-tap-highlight-color:transparent] 
+          focus-visible:shadow-[inset_0_0_0_2px_rgba(128,128,140,0.55)] 
+          data-[axis=x]:touch-pan-x 
+          data-draggable:cursor-grab data-dragging:cursor-grabbing 
+        ${className}`.trim()}
       style={
         {
           ...style,
@@ -1088,17 +1134,22 @@ const CircularCarousel = ({
       >
         <div
           ref={stageRef}
-          className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-[450ms] ease-[ease] group-data-[ready]/cc:opacity-100 motion-reduce:transition-none"
+          className="
+            absolute inset-0 flex items-center justify-center 
+            opacity-0 transition-opacity duration-450 
+            ease-[ease] group-data-ready/cc:opacity-100 
+            motion-reduce:transition-none
+          "
         >
-          <div ref={cameraRef} className="relative h-0 w-0 [transform-style:preserve-3d]">
-            <div ref={ringRef} className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]">
+          <div ref={cameraRef} className="relative h-0 w-0 transform-3d">
+            <div ref={ringRef} className="absolute left-0 top-0 h-0 w-0 transform-3d">
               {list.map((item, index) => (
                 <div
                   key={index}
                   ref={element => {
                     cardRefs.current[index] = element;
                   }}
-                  className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]"
+                  className="absolute left-0 top-0 h-0 w-0 transform-3d"
                   data-cc-index={index}
                   role="group"
                   aria-roledescription="slide"
@@ -1114,17 +1165,27 @@ const CircularCarousel = ({
       </div>
       {captions && current && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-[22px] flex flex-col items-center gap-1.5 px-4 text-center animate-[circular-carousel-reveal_900ms_ease_both] motion-reduce:animate-none"
+          className="
+            pointer-events-none absolute inset-x-0 bottom-5.5 
+            flex flex-col items-center gap-1.5 px-4 
+            text-center animate-[circular-carousel-reveal_900ms_ease_both] 
+            motion-reduce:animate-none
+          "
           aria-hidden="true"
         >
           <span
             key={active}
-            className="flex max-w-full flex-col items-center text-[15px] font-medium leading-[1.35] animate-[circular-carousel-title_520ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+            className="
+              flex max-w-full flex-col items-center 
+              text-[15px] font-medium leading-[1.35] 
+              animate-[circular-carousel-title_520ms_cubic-bezier(0.22,1,0.36,1)] 
+              motion-reduce:animate-none
+            "
           >
             {current.title || current.alt}
             {current.subtitle && <span className="font-normal opacity-60">{current.subtitle}</span>}
           </span>
-          <span className="inline-flex items-center gap-[3px] text-[12px] leading-none tabular-nums opacity-50">
+          <span className="inline-flex items-center gap-0.75 text-[12px] leading-none tabular-nums opacity-50">
             <Digits value={active + 1} />
             <span className="opacity-60">/</span>
             <span>{String(count).padStart(2, '0')}</span>
