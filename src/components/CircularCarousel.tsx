@@ -481,6 +481,14 @@ const CircularCarousel = ({
   const incomingRef = useRef(incoming);
 
   const listRef = useRef(list);
+
+  useLayoutEffect(() => {
+    readyRef.current = ready;
+    settingsRef.current = settings;
+    onChangeRef.current = onChange;
+    incomingRef.current = incoming;
+    listRef.current = list;
+  })
   
   const sourcesKey = incoming.map(item => item.src).join('|');
 
