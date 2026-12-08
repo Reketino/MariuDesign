@@ -1136,7 +1136,12 @@ const CircularCarousel = ({
         >
           <span
             key={active}
-            className="flex max-w-full flex-col items-center text-[15px] font-medium leading-[1.35] animate-[circular-carousel-title_520ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+            className="
+            flex max-w-full flex-col items-center 
+            text-[15px] font-medium leading-[1.35] 
+            animate-[circular-carousel-title_520ms_cubic-bezier(0.22,1,0.36,1)] 
+            motion-reduce:animate-none
+            "
           >
             {current.title || current.alt}
             {current.subtitle && <span className="font-normal opacity-60">{current.subtitle}</span>}
