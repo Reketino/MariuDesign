@@ -64,6 +64,15 @@ export default function DocumentActions({
             >
                 {isDeleting ? "Deleting..." : "Delete"}
             </button>
+
+            {errorMessage && (
+                <p 
+                    role="alert"
+                    className="text-sm text-red-400"
+                >
+                    {errorMessage}
+                </p>
+            )}
         </div>
     )
 }
