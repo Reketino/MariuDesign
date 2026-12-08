@@ -29,7 +29,7 @@ export default function DocumentActions({
         try {
             const response = await fetch(
                 `/api/admin/documents/${documentId}`,
-                {method: "Delete"}
+                { method: "Delete" }
             );
 
             const result = await response.json();
@@ -42,8 +42,8 @@ export default function DocumentActions({
         } catch (error) {
             setErrorMessage(
                 error instanceof Error
-                ? error.message
-                : "An unexpected error occurred."
+                    ? error.message
+                    : "An unexpected error occurred."
             );
         } finally {
             setIsDeleting(false);
@@ -52,10 +52,10 @@ export default function DocumentActions({
     return (
         <div className="flex flex-col items-start gap-2">
             <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="
+                type="button"
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="
             inline-flex items-center justify-center 
             rounded-lg border border-red-900/60 
             px-3 py-2 text-sm font-medium text-red-400 
@@ -66,7 +66,7 @@ export default function DocumentActions({
             </button>
 
             {errorMessage && (
-                <p 
+                <p
                     role="alert"
                     className="text-sm text-red-400"
                 >
