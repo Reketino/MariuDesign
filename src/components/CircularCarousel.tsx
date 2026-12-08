@@ -488,7 +488,7 @@ const CircularCarousel = ({
     onChangeRef.current = onChange;
     incomingRef.current = incoming;
     listRef.current = list;
-  })
+  }, [ready, settings, onChange, incoming, list]);
   
   const sourcesKey = incoming.map(item => item.src).join('|');
 
