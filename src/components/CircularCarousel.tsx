@@ -1061,7 +1061,7 @@ const CircularCarousel = ({
         [-webkit-tap-highlight-color:transparent] 
         focus-visible:shadow-[inset_0_0_0_2px_rgba(128,128,140,0.55)] 
         data-[axis=x]:touch-pan-x 
-        data-draggable:cursor-grab data-[dragging]:cursor-grabbing 
+        data-draggable:cursor-grab data-dragging:cursor-grabbing 
         ${className}`.trim()}
       style={
         {
