@@ -442,7 +442,7 @@ const CircularCarousel = ({
     last: 0
   });
 
-  const settings: Settings = {
+  const settings = useMemo<Settings>(() = {
     count,
     step,
     radius,
@@ -465,7 +465,7 @@ const CircularCarousel = ({
     depthFade: clamp(depthFade, 0, 1),
     captions,
     reduced
-  };
+  });
   const settingsRef = useRef(settings);
 
   const onChangeRef = useRef(onChange);
