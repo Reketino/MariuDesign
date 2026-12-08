@@ -470,8 +470,26 @@ const CircularCarousel = ({
     step,
     radius,
     layout,
-    
-  ])
+    axis,
+    tiltValue,
+    perspective,
+    cardW,
+    cardH,
+    reduced,
+    intro,
+    autoplay,
+    speed,
+    interval,
+    draggable,
+    momentum,
+    snap,
+    pauseOnHover,
+    parallax,
+    stretch,
+    depthFade,
+    captions
+  ]);
+  
   const settingsRef = useRef(settings);
 
   const onChangeRef = useRef(onChange);
