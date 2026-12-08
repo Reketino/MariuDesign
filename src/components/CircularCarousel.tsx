@@ -489,7 +489,7 @@ const CircularCarousel = ({
     depthFade,
     captions
   ]);
-  
+
   const settingsRef = useRef(settings);
 
   const onChangeRef = useRef(onChange);
