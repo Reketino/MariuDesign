@@ -436,8 +436,7 @@ export default function ProductForm({
             <ProductImages
                 key={existingImages
                     .map((image) => `${image.id}:${image.storage_path}:${image.sort_order}`)
-                    .join("|")
-                }
+                    .join("|")}
                 images={images}
                 existingImages={existingImages.map((image) => ({
                     ...image,
