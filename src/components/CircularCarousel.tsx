@@ -1110,7 +1110,7 @@ const CircularCarousel = ({
                   ref={element => {
                     cardRefs.current[index] = element;
                   }}
-                  className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]"
+                  className="absolute left-0 top-0 h-0 w-0 transform-3d"
                   data-cc-index={index}
                   role="group"
                   aria-roledescription="slide"
