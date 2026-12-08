@@ -1067,22 +1067,22 @@ const CircularCarousel = ({
             style={photoStyle}
           />
           {gone && leaving && (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={`leaving-${leaving.id}`}
-              className="
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={`leaving-${leaving.id}`}
+                className="
                 pointer-events-none absolute block max-w-none 
                 select-none object-cover [-webkit-user-drag:none] 
                 animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]
               "
-              src={gone.src}
-              alt=""
-              draggable={false}
-              decoding="async"
-              style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
-            />
-          </>
+                src={gone.src}
+                alt=""
+                draggable={false}
+                decoding="async"
+                style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
+              />
+            </>
           )}
           {back && <div className="pointer-events-none absolute inset-0 bg-black opacity-(--cc-inner)" />}
           <div className="pointer-events-none absolute inset-0 bg-(--cc-fade) opacity-(--cc-depth,0)" />
