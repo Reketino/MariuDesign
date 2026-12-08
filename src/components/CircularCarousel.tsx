@@ -469,7 +469,7 @@ const CircularCarousel = ({
   const settingsRef = useRef(settings);
 
   const onChangeRef = useRef(onChange);
-  
+
   const dragSign = layout.inward ? -1 : 1;
   const directionSign = (direction === 'right' ? 1 : -1) * dragSign;
 
@@ -489,7 +489,7 @@ const CircularCarousel = ({
     incomingRef.current = incoming;
     listRef.current = list;
   }, [ready, settings, onChange, incoming, list]);
-  
+
   const sourcesKey = incoming.map(item => item.src).join('|');
 
   useEffect(() => {
