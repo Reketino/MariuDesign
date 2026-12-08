@@ -479,7 +479,7 @@ const CircularCarousel = ({
   }, [directionSign]);
 
   const incomingRef = useRef(incoming);
-  incomingRef.current = incoming;
+
   const listRef = useRef(list);
   listRef.current = list;
   const sourcesKey = incoming.map(item => item.src).join('|');
