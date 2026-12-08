@@ -1102,7 +1102,7 @@ const CircularCarousel = ({
           motion-reduce:transition-none
           "
         >
-          <div ref={cameraRef} className="relative h-0 w-0 [transform-style:preserve-3d]">
+          <div ref={cameraRef} className="relative h-0 w-0 transform-3d">
             <div ref={ringRef} className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]">
               {list.map((item, index) => (
                 <div
