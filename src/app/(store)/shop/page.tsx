@@ -5,8 +5,6 @@ import { createClient } from "@/lib/supabase/server";
 
 import type { ProductImage } from "@/types/products";
 
-import PublicHeader from "@/components/layout/PublicHeader";
-
 import {
     getProductImage,
     getProductImageUrl,
