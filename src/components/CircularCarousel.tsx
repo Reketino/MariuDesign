@@ -1097,8 +1097,8 @@ const CircularCarousel = ({
           ref={stageRef}
           className="
           absolute inset-0 flex items-center justify-center 
-          opacity-0 transition-opacity duration-[450ms] 
-          ease-[ease] group-data-[ready]/cc:opacity-100 
+          opacity-0 transition-opacity duration-450 
+          ease-[ease] group-data-ready/cc:opacity-100 
           motion-reduce:transition-none
           "
         >
