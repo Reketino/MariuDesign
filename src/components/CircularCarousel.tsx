@@ -1096,10 +1096,10 @@ const CircularCarousel = ({
         <div
           ref={stageRef}
           className="
-          absolute inset-0 flex items-center justify-center 
-          opacity-0 transition-opacity duration-450 
-          ease-[ease] group-data-ready/cc:opacity-100 
-          motion-reduce:transition-none
+            absolute inset-0 flex items-center justify-center 
+            opacity-0 transition-opacity duration-450 
+            ease-[ease] group-data-ready/cc:opacity-100 
+            motion-reduce:transition-none
           "
         >
           <div ref={cameraRef} className="relative h-0 w-0 transform-3d">
