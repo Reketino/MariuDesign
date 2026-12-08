@@ -1018,7 +1018,7 @@ const CircularCarousel = ({
     return (
       <div
         key={`${back ? 'b' : 'f'}${tile.index}`}
-        className="absolute [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [outline:1px_solid_transparent]"
+        className="absolute [-webkit-backface-visibility:hidden] backface-hidden [outline:1px_solid_transparent]"
         style={{ ...box, transform: tile.move + (back ? flip : '') }}
         aria-hidden="true"
       >
