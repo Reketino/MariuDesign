@@ -467,11 +467,9 @@ const CircularCarousel = ({
     reduced
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
-
+  
   const dragSign = layout.inward ? -1 : 1;
   const directionSign = (direction === 'right' ? 1 : -1) * dragSign;
 
