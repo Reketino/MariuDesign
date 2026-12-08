@@ -1046,7 +1046,7 @@ const CircularCarousel = ({
             />
           )}
           {back && <div className="pointer-events-none absolute inset-0 bg-black opacity-(--cc-inner)" />}
-          <div className="pointer-events-none absolute inset-0 bg-[var(--cc-fade)] opacity-[var(--cc-depth,0)]" />
+          <div className="pointer-events-none absolute inset-0 bg-(--cc-fade) opacity-[var(--cc-depth,0)]" />
         </div>
       </div>
     );
