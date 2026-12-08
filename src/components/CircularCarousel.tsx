@@ -418,7 +418,6 @@ const CircularCarousel = ({
   const [ready, setReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const readyRef = useRef(false);
-  readyRef.current = ready;
 
   const stateRef = useRef<CarouselState>({
     angle: 0,
