@@ -115,6 +115,9 @@ export default async function Navbar() {
                     <Image
                         src="/logo/MARIUDESIGN-logo.svg"
                         alt="MariuDesign"
+                        width={200}
+                        height={56}
+                        priority
                         className="h-12 w-auto sm:h-14"
                     />
                 </Link>
