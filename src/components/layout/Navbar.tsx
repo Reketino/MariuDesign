@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase/server";
@@ -111,9 +112,12 @@ export default async function Navbar() {
                     aria-label="MariuDesign home"
                     className="shrink-0"
                 >
-                    <img
+                    <Image
                         src="/logo/MARIUDESIGN-logo.svg"
                         alt="MariuDesign"
+                        width={200}
+                        height={56}
+                        priority
                         className="h-12 w-auto sm:h-14"
                     />
                 </Link>
