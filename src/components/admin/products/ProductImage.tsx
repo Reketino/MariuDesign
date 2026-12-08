@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import type { ProductImage } from "@/types/products";
 
@@ -40,10 +40,6 @@ export default function ProductImages({
     const [dragOverImageId, setDragOverImageId] = useState<string | null>(
         null,
     );
-
-    useEffect(() => {
-        setOrderedImages(existingImages);
-    }, [existingImages]);
 
     function handleDragStart(
         event: React.DragEvent<HTMLElement>,
