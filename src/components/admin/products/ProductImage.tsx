@@ -41,10 +41,6 @@ export default function ProductImages({
         null,
     );
 
-    useEffect(() => {
-        setOrderedImages(existingImages);
-    }, [existingImages]);
-
     function handleDragStart(
         event: React.DragEvent<HTMLElement>,
         imageId: string,
