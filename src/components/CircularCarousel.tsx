@@ -1055,6 +1055,7 @@ const CircularCarousel = ({
           className="absolute left-0 top-0 w-full overflow-hidden"
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
+          
           {/* Custom positioned image tiles are required for the carousel's 3D slicing effect. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
