@@ -112,7 +112,7 @@ export default async function Navbar() {
                     aria-label="MariuDesign home"
                     className="shrink-0"
                 >
-                    <img
+                    <Image
                         src="/logo/MARIUDESIGN-logo.svg"
                         alt="MariuDesign"
                         className="h-12 w-auto sm:h-14"
