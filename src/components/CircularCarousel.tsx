@@ -1055,7 +1055,7 @@ const CircularCarousel = ({
           className="absolute left-0 top-0 w-full overflow-hidden"
           style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
         >
-          
+
           {/* Custom positioned image tiles are required for the carousel's 3D slicing effect. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -1066,7 +1066,9 @@ const CircularCarousel = ({
             decoding="async"
             style={photoStyle}
           />
-          {gone && (
+          {gone && leaving && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               key={`leaving-${leaving.id}`}
               className="
@@ -1080,6 +1082,7 @@ const CircularCarousel = ({
               decoding="async"
               style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
             />
+          </>
           )}
           {back && <div className="pointer-events-none absolute inset-0 bg-black opacity-(--cc-inner)" />}
           <div className="pointer-events-none absolute inset-0 bg-(--cc-fade) opacity-(--cc-depth,0)" />
