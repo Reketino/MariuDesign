@@ -8,4 +8,5 @@ const CACHE_DURATION = 60 * 60 * 12;
 
 type ExchangeRateResponse = {
     base: string;
+    date: string;
 }
