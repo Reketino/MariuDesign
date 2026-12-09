@@ -57,7 +57,7 @@ export async function getFeaturedProducts() {
       product_prices: [...(product.product_prices ?? [])].sort(
         (a, b) =>
           new Date(b.created_at).getTime() -
-        new Date(a.created_at).getTime(),
+          new Date(a.created_at).getTime(),
       ),
     }));
   });
