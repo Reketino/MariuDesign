@@ -47,4 +47,11 @@ export async function convertFromNOK(
 
     const exchangeRates = await getExchangeRates();
     const rate = exchangeRates.rates[targetCurrency];
+
+    if (!rate) {
+        throw new Error(
+            `Exchange rate for ${targetCurrency} is unavaliable`
+        );
+    }
+    
 }
