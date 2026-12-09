@@ -29,7 +29,6 @@ export async function getFeaturedProducts() {
             )
         )
     `)
-
     .eq("products.status", "published")
     .order("position", { ascending: true });
 
