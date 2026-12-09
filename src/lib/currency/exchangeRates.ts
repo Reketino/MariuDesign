@@ -15,5 +15,10 @@ type ExchangeRateResponse = {
 export async function getExchangeRates(): Promise<ExchangeRateResponse> {
     const response = await fetch(
         `${EXCHANGE_RATE_API}?base=NOK&symbols=SEK,DKK,EUR,GBP,USD;`,
+        {
+            next: {
+                revalidate: CACHE_DURATION
+            }
+        }
     )
 }
