@@ -24,7 +24,8 @@ export async function getFeaturedProducts() {
             product_prices (
                 id,
                 amount,
-                currency
+                currency,
+                created_at
             )
         )
     `,
