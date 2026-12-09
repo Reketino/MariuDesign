@@ -6,3 +6,7 @@ export const SUPPORTED_CURRENCIES = [
     "GBP",
     "USD",
 ] as const;
+
+export type Currency = (typeof SUPPORTED_CURRENCIES)[number];
+
+
