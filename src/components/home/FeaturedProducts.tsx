@@ -57,8 +57,8 @@ export default function FeaturedProducts({
             subtitle: latestNokPrice
                 ? new Intl.NumberFormat("nb-No", {
                     style: "currency",
-                    currency: price.currency.toUpperCase(),
-                }).format(price.amount / 100)
+                    currency: "NOK",
+                }).format(latestNokPrice.amount)
                 : undefined,
         };
 
