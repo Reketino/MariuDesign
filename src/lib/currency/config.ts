@@ -38,7 +38,7 @@ export const COUNTRY_CURRENCIES: Record<string, Currency> = {
     MT: "EUR",
     NL: "EUR",
     PL: "EUR",
-        PT: "EUR",
+    PT: "EUR",
     RO: "EUR",
     SI: "EUR",
     SK: "EUR",
