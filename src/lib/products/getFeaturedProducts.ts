@@ -28,8 +28,7 @@ export async function getFeaturedProducts() {
                 created_at
             )
         )
-    `,
-    )
+    `)
 
     .eq("products.status", "published")
     .order("position", { ascending: true });
