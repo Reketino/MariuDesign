@@ -46,5 +46,5 @@ export async function convertFromNOK(
     }
 
     const exchangeRates = await getExchangeRates();
-    
+    const rate = exchangeRates.rates[targetCurrency];
 }
