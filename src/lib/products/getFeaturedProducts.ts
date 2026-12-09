@@ -24,12 +24,11 @@ export async function getFeaturedProducts() {
             product_prices (
                 id,
                 amount,
-                currency
+                currency,
+                created_at
             )
         )
-    `,
-    )
-
+    `)
     .eq("products.status", "published")
     .order("position", { ascending: true });
 
@@ -48,10 +47,15 @@ export async function getFeaturedProducts() {
     return products.map((product) => ({
       ...product,
       position: item.position,
+
       product_images: [...(product.product_images ?? [])].sort(
         (a, b) => a.sort_order - b.sort_order,
       ),
-      product_prices: product.product_prices ?? [],
+
+      product_prices: [...(product.product_prices ?? [])].sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+      ),
     }));
   });
 }
