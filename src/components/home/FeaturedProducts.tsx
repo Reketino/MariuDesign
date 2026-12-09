@@ -54,7 +54,7 @@ export default function FeaturedProducts({
             src: getProductImageUrl(mainImage.storage_path),
             alt: mainImage.alt_text ?? product.title,
             title: product.title,
-            subtitle: price
+            subtitle: latestNokPrice
                 ? new Intl.NumberFormat("nb-No", {
                     style: "currency",
                     currency: price.currency.toUpperCase(),
