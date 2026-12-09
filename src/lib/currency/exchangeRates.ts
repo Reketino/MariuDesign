@@ -11,3 +11,7 @@ type ExchangeRateResponse = {
     date: string;
     rates: Partial<Record<Currency, number>>;
 };
+
+export async function getExchangeRates(): Promise<ExchangeRateResponse> {
+    
+}
