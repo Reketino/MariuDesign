@@ -14,6 +14,7 @@ export const DEFAULT_CURRENCY: Currency = "NOK";
 export const COUNTRY_CURRENCIES: Record<string, Currency> = {
   NO: "NOK",
   SE: "SEK",
+  DK: "DKK",
   GB: "GBP",
   US: "USD",
 
