@@ -18,7 +18,7 @@ export async function getExchangeRates(): Promise<ExchangeRateResponse> {
         {
             next: {
                 revalidate: CACHE_DURATION
-            }
-        }
-    )
+            },
+        },
+    );
 }
