@@ -42,4 +42,4 @@ export const COUNTRY_CURRENCIES: Record<string, Currency> = {
     RO: "EUR",
     SI: "EUR",
     SK: "EUR",
-}
+};
