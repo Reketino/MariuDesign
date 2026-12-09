@@ -51,4 +51,6 @@ export function getCurrencyFromCountry(
     if (!countryCode) {
         return DEFAULT_CURRENCY;
     }
+
+    return COUNTRY_CURRENCIES[countryCode.toUpperCase()] ?? DEFAULT_CURRENCY
 }
