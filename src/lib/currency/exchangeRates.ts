@@ -1,7 +1,6 @@
 import "server-only";
 
 import type { Currency } from "./config";
-import { NumberFieldDecrement } from "@base-ui/react";
 
 const EXCHANGE_RATE_API = "https://api.frankfurter.dev/v1/latest";
 
