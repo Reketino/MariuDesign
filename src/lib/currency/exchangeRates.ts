@@ -3,3 +3,5 @@ import "server-only";
 import type { Currency } from "./config";
 
 const EXCHANGE_RATE_API = "https://api.frankfurter.dev/v1/latest";
+
+const CACHE_DURATION = 60 * 60 * 12;
