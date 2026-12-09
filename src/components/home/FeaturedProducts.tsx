@@ -46,17 +46,19 @@ export default function FeaturedProducts({
             return [];
         }
 
-        const price = product.product_prices[0];
+        const latestNokPrice = product.product_prices.find(
+            (price) => price.currency.toUpperCase() === "NOK",
+        );
 
         const item: CircularCarouselItem = {
             src: getProductImageUrl(mainImage.storage_path),
             alt: mainImage.alt_text ?? product.title,
             title: product.title,
-            subtitle: price
+            subtitle: latestNokPrice
                 ? new Intl.NumberFormat("nb-No", {
                     style: "currency",
-                    currency: price.currency.toUpperCase(),
-                }).format(price.amount / 100)
+                    currency: "NOK",
+                }).format(latestNokPrice.amount)
                 : undefined,
         };
 

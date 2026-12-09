@@ -1,0 +1,32 @@
+import "server-only";
+
+import type { Currency } from "./config";
+
+const EXCHANGE_RATE_API = "https://api.frankfurter.dev/v1/latest";
+
+const CACHE_DURATION = 60 * 60 * 12;
+
+type ExchangeRateResponse = {
+    base: string;
+    date: string;
+    rates: Partial<Record<Currency, number>>;
+};
+
+export async function getExchangeRates(): Promise<ExchangeRateResponse> {
+    const response = await fetch(
+        `${EXCHANGE_RATE_API}?base=NOK&symbols=SEK,DKK,EUR,GBP,USD;`,
+        {
+            next: {
+                revalidate: CACHE_DURATION
+            },
+        },
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            `Failed to fetch exchange rates: ${response.status}`,
+        );
+    }
+
+    return response.json();
+}
