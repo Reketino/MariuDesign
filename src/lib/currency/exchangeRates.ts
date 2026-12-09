@@ -34,7 +34,7 @@ export async function convertFromNOK(
   targetCurrency: Currency,
 ): Promise<number> {
   if (!Number.isFinite(amount) || amount < 0) {
-    throw new Error("Invaild amount.");
+    throw new Error("Invalid amount.");
   }
 
   if (targetCurrency === "NOK") {
