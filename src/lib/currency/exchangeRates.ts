@@ -27,4 +27,6 @@ export async function getExchangeRates(): Promise<ExchangeRateResponse> {
             `Failed to fetch exchange rates: ${response.status}`,
         );
     }
+
+    return response.json();
 }
