@@ -43,3 +43,9 @@ export const COUNTRY_CURRENCIES: Record<string, Currency> = {
     SI: "EUR",
     SK: "EUR",
 };
+
+export function getCurrencyFromCountry(
+    countryCode?: string | null,
+): Currency {
+    
+}
