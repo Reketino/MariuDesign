@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Currency } from "./config";
+import { NumberFieldDecrement } from "@base-ui/react";
 
 const EXCHANGE_RATE_API = "https://api.frankfurter.dev/v1/latest";
 
@@ -29,4 +30,11 @@ export async function getExchangeRates(): Promise<ExchangeRateResponse> {
     }
 
     return response.json();
+}
+
+export async function convertFromNOK(
+    amount: number,
+    targetCurrency: Currency,
+): Promise<number> {
+    
 }
