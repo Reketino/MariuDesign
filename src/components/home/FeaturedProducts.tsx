@@ -46,13 +46,9 @@ export default function FeaturedProducts({
             return [];
         }
 
-        const latestNokPrice = product.product_prices
-        .filter((price) => price.currency.toUpperCase() === "NOK")
-        .sort(
-            (a, b) =>
-                new Date(b.created_at ?? 0).getTime -
-            new Date(a.created_at ?? 0).getTime
-        )[0];
+        const latestNokPrice = product.product_prices.find(
+            (price) => price.currency.toUpperCase() === "NOK",
+        );
 
         const item: CircularCarouselItem = {
             src: getProductImageUrl(mainImage.storage_path),
