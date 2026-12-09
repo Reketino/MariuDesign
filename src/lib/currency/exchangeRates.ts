@@ -10,4 +10,4 @@ type ExchangeRateResponse = {
     base: string;
     date: string;
     rates: Partial<Record<Currency, number>>;
-}
+};
