@@ -47,5 +47,7 @@ export const COUNTRY_CURRENCIES: Record<string, Currency> = {
 export function getCurrencyFromCountry(
     countryCode?: string | null,
 ): Currency {
-    
+    if (!countryCode) {
+        return DEFAULT_CURRENCY;
+    }
 }
