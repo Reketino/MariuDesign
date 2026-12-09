@@ -54,4 +54,5 @@ export async function convertFromNOK(
         );
     }
     
+    return amount * rate;
 }
