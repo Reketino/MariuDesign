@@ -11,7 +11,7 @@ import {
 
 import type { Currency } from "@/lib/currency/config";
 
-type CurrencyContext = {
+type CurrencyContextType = {
     currency: Currency
     setCurrency: (currency: Currency) => void;
     formatPrice: (amountNOK: number) => string;
@@ -22,3 +22,5 @@ type CurrencyProviderProps = {
     initialCurrency: Currency;
     exchangeRates: Partial<Record<Currency, number>>;
 };
+
+const CurrencyContext = createContext<CurrencyContextType | null>(null);
