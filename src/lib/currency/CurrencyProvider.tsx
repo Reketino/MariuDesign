@@ -14,4 +14,5 @@ import type { Currency } from "@/lib/currency/config";
 type CurrencyContext = {
     currency: Currency
     setCurrency: (currency: Currency) => void;
+    formatPrice: (amountNOK: number) => string;
 }
