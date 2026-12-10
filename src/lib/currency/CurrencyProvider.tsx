@@ -55,4 +55,13 @@ export default function CurrencyProvider({
             currency,
         }).format(amountNOK * rate);
     };
+
+    const value = useMemo(
+        () => ({
+            currency,
+            setCurrency,
+            formatPrice,
+        }),
+        [currency, exchangeRates],
+    );
 }
