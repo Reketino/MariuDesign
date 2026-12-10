@@ -38,5 +38,7 @@ export default function CurrencyProvider({
 
     const setCurrency = (newCurrency: Currency) => {
         setCurrencyState(newCurrency);
-    }
+    };
+
+    
 }
