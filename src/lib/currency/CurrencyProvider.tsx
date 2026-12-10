@@ -71,3 +71,7 @@ export default function CurrencyProvider({
         </CurrencyContext.Provider>
     );
 }
+
+export function useCurrency() {
+    const context = useContext(CurrencyContext);
+}
