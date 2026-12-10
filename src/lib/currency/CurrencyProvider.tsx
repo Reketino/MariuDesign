@@ -49,5 +49,10 @@ export default function CurrencyProvider({
                 currency: "NOK",
             }).format(amountNOK);
         }
-    }
+
+        return new Intl.NumberFormat("nb-NO", {
+            style: "currency",
+            currency,
+        }).format(amountNOK * rate);
+    };
 }
