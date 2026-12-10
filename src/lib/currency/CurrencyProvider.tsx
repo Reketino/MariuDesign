@@ -69,5 +69,5 @@ export default function CurrencyProvider({
         <CurrencyContext.Provider value={value}>
             {children}
         </CurrencyContext.Provider>
-    )
+    );
 }
