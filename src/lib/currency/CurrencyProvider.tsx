@@ -16,3 +16,9 @@ type CurrencyContext = {
     setCurrency: (currency: Currency) => void;
     formatPrice: (amountNOK: number) => string;
 };
+
+type CurrencyProviderProps = {
+    children: ReactNode;
+    initialCurrency: Currency;
+    exchangeRates: Partial<Record<Currency, number>>;
+};
