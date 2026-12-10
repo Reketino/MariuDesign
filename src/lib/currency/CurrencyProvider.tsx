@@ -30,5 +30,5 @@ export default function CurrencyProvider({
     inititalCurrency,
     exchangeRates,
 }: CurrencyProviderProps) {
-    const [currency, setCurrency] = useState(inititalCurrency)
+    const [currency, setCurrency] = useState(inititalCurrency);
 }
