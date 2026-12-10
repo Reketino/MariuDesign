@@ -74,4 +74,12 @@ export default function CurrencyProvider({
 
 export function useCurrency() {
     const context = useContext(CurrencyContext);
+
+    if (!context) {
+        throw new Error(
+            "useCurrency must be used within a CurrencyProvider.",
+        );
+    }
+
+    
 }
