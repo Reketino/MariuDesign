@@ -64,4 +64,10 @@ export default function CurrencyProvider({
         }),
         [currency, exchangeRates],
     );
+
+    return (
+        <CurrencyContext.Provider value={value}>
+            {children}
+        </CurrencyContext.Provider>
+    )
 }
