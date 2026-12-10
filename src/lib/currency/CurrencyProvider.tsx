@@ -15,4 +15,4 @@ type CurrencyContext = {
     currency: Currency
     setCurrency: (currency: Currency) => void;
     formatPrice: (amountNOK: number) => string;
-}
+};
