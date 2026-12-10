@@ -27,7 +27,7 @@ const CurrencyContext = createContext<CurrencyContextType | null>(null);
 
 export default function CurrencyProvider({
     children,
-    inititalCurrency,
+    initialCurrency,
     exchangeRates,
 }: CurrencyProviderProps) {
     const [currency, setCurrencyState] = useState(inititalCurrency);
