@@ -24,3 +24,11 @@ type CurrencyProviderProps = {
 };
 
 const CurrencyContext = createContext<CurrencyContextType | null>(null);
+
+export default function CurrencyProvider({
+    children,
+    inititalCurrency,
+    exchangeRates,
+}: CurrencyProviderProps) {
+    const [currency, setCurrency] = useState(inititalCurrency)
+}
