@@ -30,9 +30,13 @@ export default function CurrencyProvider({
     inititalCurrency,
     exchangeRates,
 }: CurrencyProviderProps) {
-    const [currency, setCurrency] = useState(inititalCurrency);
+    const [currency, setCurrencyState] = useState(inititalCurrency);
 
     useEffect(() => {
         document.cookie = `currency=${currency}; path=/; max-age=31536000; samesite=lax`;
     }, [currency]);
+
+    const setCurrency = (newCurrency: Currency) => {
+        setCurrencyState(newCurrency);
+    }
 }
