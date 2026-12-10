@@ -40,5 +40,14 @@ export default function CurrencyProvider({
         setCurrencyState(newCurrency);
     };
 
-    
+    const formatPrice = (amountNOK: number) => {
+        const rate = currency === "NOK" ? 1 : exchangeRates[currency];
+
+        if (!rate) {
+            return new Intl.NumberFormat("nb-NO", {
+                style: "currency",
+                currency: "NOK",
+            }).format(amountNOK);
+        }
+    }
 }
