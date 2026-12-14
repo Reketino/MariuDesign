@@ -19,6 +19,7 @@ export default function CurrencySelector() {
             onChange={(event) => 
                 setCurrency(event.target.value as Currency)
             }
+            aria-label="Select currency"
         </label>
     )
 }
