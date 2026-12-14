@@ -323,7 +323,6 @@ export default async function CheckoutSuccessPage({
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
-            <PublicHeader />
 
             <section className="mx-auto max-w-2xl px-6 py-24 text-center">
                 <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
