@@ -59,7 +59,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   try {
     const rates = await getExchangeRates();
+
+    exchangeRates = {
+      NOK: 1,
+      ...rates.rates,
+    };
+  } catch (error) {
+    console.error("Failed to load exchange rates:", error);
   }
+  
   return (
     <html
       lang="en"
