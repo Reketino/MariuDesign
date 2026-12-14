@@ -5,7 +5,6 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
-import PublicHeader from "@/components/layout/PublicHeader";
 
 type SuccessPageProps = {
     searchParams: Promise<{
