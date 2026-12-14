@@ -40,5 +40,5 @@ export default function CurrencySelector() {
                 ))}
             </select>
         </label>
-    )
+    );
 }
