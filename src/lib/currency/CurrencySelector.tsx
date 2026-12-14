@@ -21,14 +21,17 @@ export default function CurrencySelector() {
             }
             aria-label="Select currency"
             className="
-                            cursor-pointer rounded-lg
-                    border border-zinc-700
-                    bg-zinc-900 px-3 py-2
-                    text-sm text-zinc-300
-                    outline-none transition-colors
-                    hover:border-zinc-500
-                    focus:border-zinc-400
+                cursor-pointer rounded-lg
+                border border-zinc-700
+               bg-zinc-900 px-3 py-2
+                text-sm text-zinc-300
+                outline-none transition-colors
+               hover:border-zinc-500
+               focus:border-zinc-400
             "
+            >
+                
+            </select>
         </label>
     )
 }
