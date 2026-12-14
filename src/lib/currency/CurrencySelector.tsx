@@ -14,13 +14,13 @@ export default function CurrencySelector() {
         <label className="inline-flex items-center gap-2">
             <span className="sr-only">Select currency</span>
 
-            <select 
-            value={currency}
-            onChange={(event) => 
-                setCurrency(event.target.value as Currency)
-            }
-            aria-label="Select currency"
-            className="
+            <select
+                value={currency}
+                onChange={(event) =>
+                    setCurrency(event.target.value as Currency)
+                }
+                aria-label="Select currency"
+                className="
                 cursor-pointer rounded-lg
                 border border-zinc-700
                bg-zinc-900 px-3 py-2
@@ -32,8 +32,8 @@ export default function CurrencySelector() {
             >
                 {SUPPORTED_CURRENCIES.map((currencyOption) => (
                     <option
-                    key={currencyOption}
-                    value={currencyOption}
+                        key={currencyOption}
+                        value={currencyOption}
                     >
                         {currencyOption}
                     </option>
