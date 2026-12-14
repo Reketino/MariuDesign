@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Jim_Nightshade } from "next/font/google";
+import { cookies, headers } from "next/headers";
+
 import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
