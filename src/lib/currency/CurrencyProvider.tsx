@@ -41,23 +41,23 @@ export default function CurrencyProvider({
         setCurrencyState(newCurrency);
     }, []);
 
-    const formatPrice = useCallback( 
-    (amountNOK: number) => {
-        const rate = currency === "NOK" ? 1 : exchangeRates[currency];
+    const formatPrice = useCallback(
+        (amountNOK: number) => {
+            const rate = currency === "NOK" ? 1 : exchangeRates[currency];
 
-        if (!rate) {
+            if (!rate) {
+                return new Intl.NumberFormat("nb-NO", {
+                    style: "currency",
+                    currency: "NOK",
+                }).format(amountNOK);
+            }
+
             return new Intl.NumberFormat("nb-NO", {
                 style: "currency",
-                currency: "NOK",
-            }).format(amountNOK);
-        }
-
-        return new Intl.NumberFormat("nb-NO", {
-            style: "currency",
-            currency,
-        }).format(amountNOK * rate);
-    },
-    [currency, exchangeRates],
+                currency,
+            }).format(amountNOK * rate);
+        },
+        [currency, exchangeRates],
     );
 
     const value = useMemo(
