@@ -67,7 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   } catch (error) {
     console.error("Failed to load exchange rates:", error);
   }
-  
+
   return (
     <html
       lang="en"
@@ -75,6 +75,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
 
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
+        <CurrencyProvider
+        initialCurrency={initialCurrency}
+        exchangeRates={exchangeRates}
+        >
         <Navbar />
 
         <main className="flex-1">
@@ -82,6 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
 
         <Footer />
+        </CurrencyProvider>
       </body>
     </html>
   );
