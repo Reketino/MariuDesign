@@ -30,7 +30,14 @@ export default function CurrencySelector() {
                focus:border-zinc-400
             "
             >
-                
+                {SUPPORTED_CURRENCIES.map((currencyOption) => (
+                    <option
+                    key={currencyOption}
+                    value={currencyOption}
+                    >
+                        
+                    </option>
+                ))}
             </select>
         </label>
     )
