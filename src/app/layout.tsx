@@ -8,6 +8,13 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CurrencyProvider from "@/lib/currency/CurrencyProvider";
 
+import {
+  DEFAULT_CURRENCY,
+  getCurrencyFromCountry,
+  SUPPORTED_CURRENCIES,
+  type Currency,
+} from "@/lib/currency/config";
+
 const jimNightshade = Jim_Nightshade({
   subsets: ["latin"],
   weight: "400",
