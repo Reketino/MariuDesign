@@ -41,7 +41,8 @@ export default function CurrencyProvider({
         setCurrencyState(newCurrency);
     }, []);
 
-    const formatPrice = (amountNOK: number) => {
+    const formatPrice = useCallback( 
+    (amountNOK: number) => {
         const rate = currency === "NOK" ? 1 : exchangeRates[currency];
 
         if (!rate) {
@@ -55,7 +56,9 @@ export default function CurrencyProvider({
             style: "currency",
             currency,
         }).format(amountNOK * rate);
-    };
+    },
+    [currency, exchangeRates],
+    );
 
     const value = useMemo(
         () => ({
