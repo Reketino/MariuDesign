@@ -15,6 +15,8 @@ import {
   type Currency,
 } from "@/lib/currency/config";
 
+import { getExchangeRates } from "@/lib/currency/exchangeRates";
+
 const jimNightshade = Jim_Nightshade({
   subsets: ["latin"],
   weight: "400",
