@@ -2,6 +2,7 @@
 
 import {
     createContext,
+    useCallback,
     useContext,
     useEffect,
     useMemo,
@@ -36,25 +37,28 @@ export default function CurrencyProvider({
         document.cookie = `currency=${currency}; path=/; max-age=31536000; samesite=lax`;
     }, [currency]);
 
-    const setCurrency = (newCurrency: Currency) => {
+    const setCurrency = useCallback((newCurrency: Currency) => {
         setCurrencyState(newCurrency);
-    };
+    }, []);
 
-    const formatPrice = (amountNOK: number) => {
-        const rate = currency === "NOK" ? 1 : exchangeRates[currency];
+    const formatPrice = useCallback(
+        (amountNOK: number) => {
+            const rate = currency === "NOK" ? 1 : exchangeRates[currency];
 
-        if (!rate) {
+            if (!rate) {
+                return new Intl.NumberFormat("nb-NO", {
+                    style: "currency",
+                    currency: "NOK",
+                }).format(amountNOK);
+            }
+
             return new Intl.NumberFormat("nb-NO", {
                 style: "currency",
-                currency: "NOK",
-            }).format(amountNOK);
-        }
-
-        return new Intl.NumberFormat("nb-NO", {
-            style: "currency",
-            currency,
-        }).format(amountNOK * rate);
-    };
+                currency,
+            }).format(amountNOK * rate);
+        },
+        [currency, exchangeRates],
+    );
 
     const value = useMemo(
         () => ({
@@ -62,7 +66,7 @@ export default function CurrencyProvider({
             setCurrency,
             formatPrice,
         }),
-        [currency, exchangeRates],
+        [currency, setCurrency, formatPrice],
     );
 
     return (

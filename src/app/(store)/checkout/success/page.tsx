@@ -5,7 +5,6 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
-import PublicHeader from "@/components/layout/PublicHeader";
 
 type SuccessPageProps = {
     searchParams: Promise<{
@@ -21,8 +20,7 @@ export default async function CheckoutSuccessPage({
     if (!sessionId) {
         return (
             <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <PublicHeader />
-
+              
                 <section className="mx-auto max-w-2xl px-6 py-24 text-center">
                     <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
                         Checkout
@@ -325,7 +323,6 @@ export default async function CheckoutSuccessPage({
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
-            <PublicHeader />
 
             <section className="mx-auto max-w-2xl px-6 py-24 text-center">
                 <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
