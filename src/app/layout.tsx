@@ -43,6 +43,7 @@ function isCurrency(value?: string): value is Currency {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
   return (
     <html
       lang="en"
