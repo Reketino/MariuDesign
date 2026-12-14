@@ -42,7 +42,7 @@ function isCurrency(value?: string): value is Currency {
   return SUPPORTED_CURRENCIES.includes(value as Currency);
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cookieStore = await cookies();
   return (
     <html
