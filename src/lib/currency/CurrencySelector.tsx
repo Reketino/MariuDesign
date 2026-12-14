@@ -14,7 +14,11 @@ export default function CurrencySelector() {
         <label className="inline-flex items-center gap-2">
             <span className="sr-only">Select currency</span>
 
-            
+            <select 
+            value={currency}
+            onChange={(event) => 
+                setCurrency(event.target.value as Currency)
+            }
         </label>
     )
 }
