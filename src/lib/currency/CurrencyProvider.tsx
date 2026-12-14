@@ -2,6 +2,7 @@
 
 import {
     createContext,
+    useCallback,
     useContext,
     useEffect,
     useMemo,
@@ -36,9 +37,9 @@ export default function CurrencyProvider({
         document.cookie = `currency=${currency}; path=/; max-age=31536000; samesite=lax`;
     }, [currency]);
 
-    const setCurrency = (newCurrency: Currency) => {
+    const setCurrency = useCallback((newCurrency: Currency) => {
         setCurrencyState(newCurrency);
-    };
+    }, []);
 
     const formatPrice = (amountNOK: number) => {
         const rate = currency === "NOK" ? 1 : exchangeRates[currency];
