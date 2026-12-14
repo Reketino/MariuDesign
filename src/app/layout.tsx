@@ -38,6 +38,10 @@ export const metadata: Metadata = {
   description: "Buy 3D printed files from Mariudesign",
 };
 
+function isCurrency(value?: string): value is Currency {
+  return SUPPORTED_CURRENCIES.includes(value as Currency);
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
