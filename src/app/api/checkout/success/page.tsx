@@ -4,7 +4,7 @@ import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-import PublicHeader from "@/components/layout/PublicHeader";
+
 
 type SuccessPageProps = {
     searchParams: Promise<{
