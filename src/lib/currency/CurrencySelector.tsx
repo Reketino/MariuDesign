@@ -35,7 +35,7 @@ export default function CurrencySelector() {
                     key={currencyOption}
                     value={currencyOption}
                     >
-                        
+                        {currencyOption}
                     </option>
                 ))}
             </select>
