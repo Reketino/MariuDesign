@@ -45,6 +45,8 @@ function isCurrency(value?: string): value is Currency {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cookieStore = await cookies();
   const requestHeaders = await headers();
+
+  const savedCurrency = cookieStore.get("currency")?.value;
   return (
     <html
       lang="en"
