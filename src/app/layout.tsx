@@ -48,6 +48,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   const savedCurrency = cookieStore.get("currency")?.value;
   const countryCode = requestHeaders.get("x-vercel-ip-country")
+
+  const initialCurrency = isCurrency(savedCurrency)
+    ? savedCurrency
+    : getCurrencyFromCountry(countryCode) ?? DEFAULT_CURRENCY;
   return (
     <html
       lang="en"
