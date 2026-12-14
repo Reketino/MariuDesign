@@ -76,16 +76,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
         <CurrencyProvider
-        initialCurrency={initialCurrency}
-        exchangeRates={exchangeRates}
+          initialCurrency={initialCurrency}
+          exchangeRates={exchangeRates}
         >
-        <Navbar />
+          <Navbar />
 
-        <main className="flex-1">
-          {children}
-        </main>
+          <main className="flex-1">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
         </CurrencyProvider>
       </body>
     </html>
