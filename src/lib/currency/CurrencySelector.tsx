@@ -9,4 +9,12 @@ import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 export default function CurrencySelector() {
     const { currency, setCurrency } = useCurrency();
+
+    return (
+        <label className="inline-flex items-center gap-2">
+            <span className="sr-only">Select currency</span>
+
+            
+        </label>
+    )
 }
