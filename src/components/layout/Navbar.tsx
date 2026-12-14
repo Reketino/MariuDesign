@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase/server";
+import CurrencySelector from "@/components/currency/CurrencySelector";
 
 const navigationLinks = [
     { label: "Store", href: "/shop" },
