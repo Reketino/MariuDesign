@@ -56,6 +56,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   let exchangeRates: Partial<Record<Currency, number>> = {
     NOK: 1,
   };
+
+  try {
+    const rates = await getExchangeRates();
+  }
   return (
     <html
       lang="en"
