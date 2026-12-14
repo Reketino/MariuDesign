@@ -52,6 +52,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const initialCurrency = isCurrency(savedCurrency)
     ? savedCurrency
     : getCurrencyFromCountry(countryCode) ?? DEFAULT_CURRENCY;
+
+  let exchangeRates: Partial<Record<Currency, number>> = {
+    NOK: 1,
+  };
   return (
     <html
       lang="en"
