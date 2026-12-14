@@ -66,7 +66,7 @@ export default function CurrencyProvider({
             setCurrency,
             formatPrice,
         }),
-        [currency, exchangeRates],
+        [currency, exchangeRates, formatPrice],
     );
 
     return (
