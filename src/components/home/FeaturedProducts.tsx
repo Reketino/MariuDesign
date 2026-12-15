@@ -4,10 +4,13 @@ import { useRouter } from "next/navigation";
 
 import CircularCarousel from "@/components/CircularCarousel";
 import type { CircularCarouselItem } from "@/components/CircularCarousel";
+
 import {
     getProductImage,
     getProductImageUrl,
 } from "@/components/admin/products/utils/productImage";
+
+import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 type FeaturedProduct = {
     id: string;
@@ -38,6 +41,7 @@ export default function FeaturedProducts({
     products,
 }: FeaturedProductsProps) {
     const router = useRouter();
+    const { formatPrice } = useCurrency();
 
     const productsWithImages = products.flatMap((product) => {
         const mainImage = getProductImage(product.product_images);
@@ -55,10 +59,7 @@ export default function FeaturedProducts({
             alt: mainImage.alt_text ?? product.title,
             title: product.title,
             subtitle: latestNokPrice
-                ? new Intl.NumberFormat("nb-No", {
-                    style: "currency",
-                    currency: "NOK",
-                }).format(latestNokPrice.amount)
+                ? formatPrice(latestNokPrice.amount)
                 : undefined,
         };
 

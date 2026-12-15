@@ -1,18 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 type BuyProductButtonProps = {
     slug: string;
-    price: number;
-    currency: string;
+    amountNOK: number;
 };
 
 export default function BuyProductButton({
     slug,
-    price,
-    currency,
+    amountNOK,
 }: BuyProductButtonProps) {
+    const { currency, formatPrice } = useCurrency();
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -25,6 +26,12 @@ export default function BuyProductButton({
                 `/api/checkout/${encodeURIComponent(slug)}`,
                 {
                     method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        currency,
+                    }),
                 },
             );
 
@@ -73,7 +80,7 @@ export default function BuyProductButton({
             >
                 {isLoading
                     ? "Opening checkout..."
-                    : `Buy for ${price.toFixed(2)} ${currency}`}
+                    : `Buy for ${formatPrice(amountNOK)}`}
             </button>
 
             {error && (
