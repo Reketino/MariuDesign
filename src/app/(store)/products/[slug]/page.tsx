@@ -296,8 +296,7 @@ export default async function ProductPage({
                                 price && (
                                     <BuyProductButton
                                         slug={productData.slug}
-                                        price={Number(price.amount)}
-                                        currency={price.currency}
+                                        amountNOK={Number(price.amount)}
                                     />
                                 )
                             )}
