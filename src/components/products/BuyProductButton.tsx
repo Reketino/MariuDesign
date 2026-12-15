@@ -8,6 +8,10 @@ type BuyProductButtonProps = {
     amountNOK: number;
 };
 
+type CheckoutResponse = {
+    
+}
+
 export default function BuyProductButton({
     slug,
     amountNOK,
