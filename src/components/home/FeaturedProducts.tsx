@@ -10,6 +10,8 @@ import {
     getProductImageUrl,
 } from "@/components/admin/products/utils/productImage";
 
+import { useCurrency } from "@/lib/currency/CurrencyProvider";
+
 type FeaturedProduct = {
     id: string;
     title: string;
