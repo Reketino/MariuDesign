@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 type BuyProductButtonProps = {
     slug: string;
