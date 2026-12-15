@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 import CircularCarousel from "@/components/CircularCarousel";
 import type { CircularCarouselItem } from "@/components/CircularCarousel";
+
 import {
     getProductImage,
     getProductImageUrl,
