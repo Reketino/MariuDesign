@@ -225,8 +225,7 @@ export default async function ProductPage({
 
                         {price && (
                             <p className="mt-6 text-2xl font-semibold text-white">
-                                {Number(price.amount).toFixed(2)}{" "}
-                                {price.currency}
+                                <FormattedPrice amountNOK={Number(price.amount)} />
                             </p>
                         )}
 
