@@ -5,8 +5,7 @@ import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 type BuyProductButtonProps = {
     slug: string;
-    price: number;
-    currency: string;
+    amountNOK: number;
 };
 
 export default function BuyProductButton({
