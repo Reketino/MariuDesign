@@ -31,7 +31,7 @@ export default function BuyProductButton({
                     },
                     body: JSON.stringify({
                         currency,
-                    })
+                    }),
                 },
             );
 
