@@ -11,5 +11,5 @@ export default function FormattedPrice({
 }: FormattedPriceProps) {
     const { formatPrice } = useCurrency();
 
-    return <>{formatPrice(amountNOK)}</>
+    return <>{formatPrice(amountNOK)}</>;
 }
