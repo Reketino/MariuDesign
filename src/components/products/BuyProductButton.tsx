@@ -12,7 +12,7 @@ export default function BuyProductButton({
     slug,
     amountNOK,
 }: BuyProductButtonProps) {
-    const { formatPrice } = useCurrency();
+    const { currency, formatPrice } = useCurrency();
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -28,7 +28,10 @@ export default function BuyProductButton({
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
-                    }
+                    },
+                    body: JSON.stringify({
+                        currency,
+                    })
                 },
             );
 
