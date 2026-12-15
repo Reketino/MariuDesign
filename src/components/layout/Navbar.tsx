@@ -132,12 +132,12 @@ export default async function Navbar() {
 
                 <details className="relative md:hidden">
                     <summary className="
-                    flex cursor-pointer list-none items-center gap-2 
-                    rounded-lg border border-zinc-700 px-3 py-2 
-                    text-sm text-zinc-300 transition-colors 
-                    hover:bg-zinc-900 
-                    [&::-webkit-details-marker]:hidden
-                    "
+                                flex cursor-pointer list-none items-center gap-2 
+                                rounded-lg border border-zinc-700 px-3 py-2 
+                                text-sm text-zinc-300 transition-colors 
+                              hover:bg-zinc-900 
+                                [&::-webkit-details-marker]:hidden
+                            "
                     >
                         Menu
                         <span aria-hidden="true">☰</span>
