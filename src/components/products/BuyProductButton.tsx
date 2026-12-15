@@ -26,6 +26,9 @@ export default function BuyProductButton({
                 `/api/checkout/${encodeURIComponent(slug)}`,
                 {
                     method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    }
                 },
             );
 
