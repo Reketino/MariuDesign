@@ -9,7 +9,8 @@ type BuyProductButtonProps = {
 };
 
 type CheckoutResponse = {
-    
+    slug: string;
+    error?: string;
 }
 
 export default function BuyProductButton({
