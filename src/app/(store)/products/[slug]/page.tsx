@@ -9,7 +9,7 @@ import type { ProductImage } from "@/types/products";
 import { getProductImageUrl } from "@/components/admin/products/utils/productImage";
 import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
 import BuyProductButton from "@/components/products/BuyProductButton";
-
+import FormattedPrice from "@/components/currency/FormattedPrice";
 
 type ProductPageData = {
     id: string;
@@ -133,7 +133,9 @@ export default async function ProductPage({
 
     const mainImage = images[0] ?? null;
     const category = productData.categories?.[0] ?? null;
-    const price = productData.product_prices?.[0] ?? null;
+    const price = productData.product_prices?.find(
+        (price) => price.currency.toUpperCase() === "NOK",
+    ) ?? null;
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -223,8 +225,7 @@ export default async function ProductPage({
 
                         {price && (
                             <p className="mt-6 text-2xl font-semibold text-white">
-                                {Number(price.amount).toFixed(2)}{" "}
-                                {price.currency}
+                                <FormattedPrice amountNOK={Number(price.amount)} />
                             </p>
                         )}
 
@@ -295,8 +296,7 @@ export default async function ProductPage({
                                 price && (
                                     <BuyProductButton
                                         slug={productData.slug}
-                                        price={Number(price.amount)}
-                                        currency={price.currency}
+                                        amountNOK={Number(price.amount)}
                                     />
                                 )
                             )}

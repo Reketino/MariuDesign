@@ -119,7 +119,7 @@ export default async function Navbar() {
                         width={200}
                         height={56}
                         priority
-                        className="h-12 w-auto sm:h-14"
+                        className="h-12 w-auto sm:h-14 sm:w-auto"
                     />
                 </Link>
 
@@ -128,16 +128,16 @@ export default async function Navbar() {
                     className="hidden items-center gap-6 md:flex"
                 >
                     <NavigationLinks {...navigationProps} />
+                    <CurrencySelector />
                 </nav>
 
                 <details className="relative md:hidden">
                     <summary className="
-                    flex cursor-pointer list-none items-center gap-2 
-                    rounded-lg border border-zinc-700 px-3 py-2 
-                    text-sm text-zinc-300 transition-colors 
-                    hover:bg-zinc-900 
-                    [&::-webkit-details-marker]:hidden
-                    "
+                                flex cursor-pointer list-none items-center gap-2 
+                                rounded-lg border border-zinc-700 px-3 py-2 
+                                text-sm text-zinc-300 transition-colors 
+                                [&::-webkit-details-marker]:hidden hover:bg-zinc-900 
+                            "
                     >
                         Menu
                         <span aria-hidden="true">☰</span>
@@ -146,12 +146,14 @@ export default async function Navbar() {
                     <nav
                         aria-label="Mobile navigation"
                         className="
-                    absolute right-0 top-full mt-3 
-                    flex min-w-52 flex-col gap-5 
-                    rounded-xl border border-zinc-800 
-                    bg-zinc-950 p-5 shadow-xl"
+                            absolute right-0 top-full mt-3 
+                            flex min-w-52 flex-col gap-5 
+                            rounded-xl border border-zinc-800 
+                            p-5 shadow-xl bg-zinc-950
+                        "
                     >
                         <NavigationLinks {...navigationProps} />
+                        <CurrencySelector />
                     </nav>
                 </details>
             </div>
