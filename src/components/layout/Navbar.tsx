@@ -119,7 +119,7 @@ export default async function Navbar() {
                         width={200}
                         height={56}
                         priority
-                        className="h-12 w-auto sm:h-14"
+                        className="h-12 w-auto sm:h-14 sm:w-auto"
                     />
                 </Link>
 
