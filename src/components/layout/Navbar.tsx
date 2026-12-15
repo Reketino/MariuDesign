@@ -147,11 +147,11 @@ export default async function Navbar() {
                     <nav
                         aria-label="Mobile navigation"
                         className="
-                    absolute right-0 top-full mt-3 
-                    flex min-w-52 flex-col gap-5 
-                    rounded-xl border border-zinc-800 
-                    bg-zinc-950 p-5 shadow-xl
-                    "
+                            absolute right-0 top-full mt-3 
+                            flex min-w-52 flex-col gap-5 
+                            rounded-xl border border-zinc-800 
+                            p-5 shadow-xl bg-zinc-950
+                        "
                     >
                         <NavigationLinks {...navigationProps} />
                         <CurrencySelector />
