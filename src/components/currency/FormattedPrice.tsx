@@ -6,3 +6,8 @@ type FormattedPriceProps = {
     amountNOK: number;
 };
 
+export default function FormattedPrice({
+    amountNOK,
+}: FormattedPriceProps) {
+    
+}
