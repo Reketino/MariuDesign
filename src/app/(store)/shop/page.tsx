@@ -197,10 +197,7 @@ export default async function ShopPage() {
 
                                                 {price && (
                                                     <p className="shrink-0 text-sm font-medium text-white">
-                                                        {Number(
-                                                            price.amount,
-                                                        ).toFixed(2)}{" "}
-                                                        {price.currency}
+                                                        <FormattedPrice amountNOK={Number(price.amount)} />
                                                     </p>
                                                 )}
                                             </div>
