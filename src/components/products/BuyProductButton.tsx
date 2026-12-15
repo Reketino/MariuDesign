@@ -11,8 +11,7 @@ type BuyProductButtonProps = {
 
 export default function BuyProductButton({
     slug,
-    price,
-    currency,
+    amountNOK,
 }: BuyProductButtonProps) {
     const { formatPrice } = useCurrency();
     
