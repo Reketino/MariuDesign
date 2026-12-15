@@ -9,5 +9,7 @@ type FormattedPriceProps = {
 export default function FormattedPrice({
     amountNOK,
 }: FormattedPriceProps) {
-    
+    const { formatPrice } = useCurrency();
+
+    return <>{formatPrice(amountNOK)}</>
 }
