@@ -41,6 +41,7 @@ export default function FeaturedProducts({
     products,
 }: FeaturedProductsProps) {
     const router = useRouter();
+    const { formatPrice } = useCurrency();
 
     const productsWithImages = products.flatMap((product) => {
         const mainImage = getProductImage(product.product_images);
