@@ -153,6 +153,7 @@ export default async function Navbar() {
                     bg-zinc-950 p-5 shadow-xl"
                     >
                         <NavigationLinks {...navigationProps} />
+                        <CurrencySelector />
                     </nav>
                 </details>
             </div>
