@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
 import type { ProductImage } from "@/types/products";
+import FormattedPrice from "@/components/currency/FormattedPrice";
 
 import {
     getProductImage,
