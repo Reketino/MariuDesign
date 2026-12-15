@@ -75,7 +75,7 @@ export default function BuyProductButton({
             >
                 {isLoading
                     ? "Opening checkout..."
-                    : `Buy for ${price.toFixed(2)} ${currency}`}
+                    : `Buy for ${formatPrice(amountNOK)}`}
             </button>
 
             {error && (
