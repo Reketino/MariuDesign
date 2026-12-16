@@ -49,9 +49,7 @@ export default function BuyProductButton({
             }
 
             if (!data.url) {
-                throw new Error(
-                    "Checkout URL was not returned.",
-                );
+                throw new Error("Checkout URL was not returned.");
             }
 
             window.location.href = data.url;
