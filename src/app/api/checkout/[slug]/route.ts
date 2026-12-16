@@ -176,8 +176,9 @@ export async function POST(request: Request, { params }: RouteContext) {
   const { error: orderItemError } = await supabase.from("order_items").insert({
     order_id: order.id,
     product_id: product.id,
-    price: amount,
+    price: chargedAmount,
     currency: price.currency,
+    original_price_nok: originalAmountNOK,
   });
 
   if (orderItemError) {
