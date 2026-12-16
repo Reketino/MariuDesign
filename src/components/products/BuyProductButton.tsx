@@ -52,10 +52,7 @@ export default function BuyProductButton({
 
             window.location.href = data.url;
         } catch (checkoutError) {
-            console.error(
-                "Checkout failed:",
-                checkoutError,
-            );
+            console.error("Checkout failed:",checkoutError);
 
             setError(
                 checkoutError instanceof Error
