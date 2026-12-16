@@ -98,7 +98,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const amount = Number(price.amount);
+  const originalAmountNOK = Number(price.amount);
 
   if (!Number.isFinite(amount) || amount <= 0) {
     return NextResponse.json(
