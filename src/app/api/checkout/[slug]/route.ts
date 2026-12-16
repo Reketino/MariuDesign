@@ -190,12 +190,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     .eq("id", order.id);
 
     return NextResponse.json(
-      {
-        error: "Failed to create order item.",
-      },
-      {
-        status: 500,
-      },
+      { error: "Failed to create order item." },
+      { status: 500 },
     );
   }
 
