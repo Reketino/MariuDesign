@@ -184,7 +184,10 @@ export async function POST(request: Request, { params }: RouteContext) {
   if (orderItemError) {
     console.error("Failed to create order item:", orderItemError);
 
-    await supabase.from("orders").delete().eq("id", order.id);
+    await supabase
+    .from("orders")
+    .delete()
+    .eq("id", order.id);
 
     return NextResponse.json(
       {
