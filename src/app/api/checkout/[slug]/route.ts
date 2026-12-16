@@ -93,12 +93,8 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   if (!price) {
     return NextResponse.json(
-      {
-        error: "This product does not have a price.",
-      },
-      {
-        status: 400,
-      },
+      { error: "This product does not have a price." },
+      { status: 400 },
     );
   }
 
