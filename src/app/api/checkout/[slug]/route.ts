@@ -41,6 +41,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
+  const currency = body.currency;
+
   const supabase = await createClient();
 
   const {
