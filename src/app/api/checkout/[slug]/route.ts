@@ -166,7 +166,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     order_id: order.id,
     product_id: product.id,
     price: chargedAmount,
-    currency: price.currency,
+    currency,
     original_price_nok: originalAmountNOK,
   });
 
