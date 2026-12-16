@@ -239,7 +239,14 @@ export async function POST(request: Request, { params }: RouteContext) {
 
       try {
           await stripe.checkout.sessions.expire(session.id);
+      } catch (expireError) {
+        console.error("Failed to exoire Stripe session:", expireError);
       }
+
+      await supabase
+      .from("order_items")
+      .delete()
+      .eq("order_id", order.id);
 
       return NextResponse.json(
         { error: "Failed to prepare checkout." },
