@@ -9,7 +9,7 @@ type BuyProductButtonProps = {
 };
 
 type CheckoutResponse = {
-    slug: string;
+    url?: string | null;
     error?: string;
 }
 
@@ -40,26 +40,19 @@ export default function BuyProductButton({
                 },
             );
 
-            const data = await response.json();
+            const data: CheckoutResponse = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    data.error || "Failed to start checkout.",
-                );
+                throw new Error(data.error || "Failed to start checkout.");
             }
 
             if (!data.url) {
-                throw new Error(
-                    "Checkout URL was not returned.",
-                );
+                throw new Error("Checkout URL was not returned.");
             }
 
             window.location.href = data.url;
         } catch (checkoutError) {
-            console.error(
-                "Checkout failed:",
-                checkoutError,
-            );
+            console.error("Checkout failed:",checkoutError);
 
             setError(
                 checkoutError instanceof Error
