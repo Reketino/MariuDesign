@@ -102,12 +102,8 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   if (!Number.isFinite(originalAmountNOK) || originalAmountNOK <= 0) {
     return NextResponse.json(
-      {
-        error: "Invalid product price.",
-      },
-      {
-        status: 400,
-      },
+      { error: "Invalid product price." },
+      { status: 400 },
     );
   }
 
