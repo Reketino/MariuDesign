@@ -209,7 +209,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       success_url:
         `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
-      cancel_url: `${siteUrl}/${encodeURIComponent(product.slug)}`,
+      cancel_url: `${siteUrl}/products/${encodeURIComponent(product.slug)}`,
     });
 
     const { error: updateError } = await supabase
