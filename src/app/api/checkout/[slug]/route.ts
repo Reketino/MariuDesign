@@ -237,6 +237,10 @@ export async function POST(request: Request, { params }: RouteContext) {
     if (updateError) {
       console.error("failed to save Stripe checkout session:", updateError);
 
+      try {
+          await stripe.checkout.sessions.expire(session.id);
+      }
+
       return NextResponse.json(
         { error: "Failed to prepare checkout." },
         { status: 500 },
