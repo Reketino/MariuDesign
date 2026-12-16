@@ -107,6 +107,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
+  let exchangeRate = 1;
+
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
