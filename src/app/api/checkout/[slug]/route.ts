@@ -142,6 +142,13 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   const unitAmount = Math.round(originalAmountNOK * exchangeRate * 100);
 
+  if (!Number.isSafeInteger(unitAmount) || unitAmount <= 0) {
+    return NextResponse.json(
+      { error: "Invalid converted product price." },
+      { status: 400 },
+    );
+  }
+
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
