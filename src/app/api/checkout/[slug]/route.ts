@@ -43,6 +43,13 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   const currency = body.currency;
 
+  if (!isCurrency(currency)) {
+    return NextResponse.json(
+      { error: "Unsupported currency." },
+      { status: 400 },
+    );
+  }
+
   const supabase = await createClient();
 
   const {
@@ -108,6 +115,13 @@ export async function POST(request: Request, { params }: RouteContext) {
   }
 
   let exchangeRate = 1;
+
+  if (currency !== "NOK") {
+    try {
+      const exchangeRates = await getExchangeRates();
+      const rate = exchangeRates.rates[currency];
+    }
+  }
 
   const { data: order, error: orderError } = await supabase
     .from("orders")
