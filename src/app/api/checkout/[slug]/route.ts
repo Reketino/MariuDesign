@@ -248,6 +248,11 @@ export async function POST(request: Request, { params }: RouteContext) {
       .delete()
       .eq("order_id", order.id);
 
+      await supabase
+      .from ("orders")
+      .delete()
+      .eq("id", order.id);
+
       return NextResponse.json(
         { error: "Failed to prepare checkout." },
         { status: 500 },
