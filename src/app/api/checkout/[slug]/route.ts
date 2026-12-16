@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 
-import {
-    SUPPORTED_CURRENCIES,
-    type Currency,
-} from "@/lib/currency/config";
+import { SUPPORTED_CURRENCIES, type Currency } from "@/lib/currency/config";
 
 import { getExchangeRates } from "@/lib/currency/exchangeRates";
 import { stripe } from "@/lib/stripe/server";
@@ -88,10 +85,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     .single();
 
   if (productError || !product) {
-    return NextResponse.json(
-      { error: "Product not found." },
-      { status: 404 },
-    );
+    return NextResponse.json({ error: "Product not found." }, { status: 404 });
   }
 
   const price = product.product_prices?.find(
@@ -121,17 +115,13 @@ export async function POST(request: Request, { params }: RouteContext) {
       const exchangeRates = await getExchangeRates();
       const rate = exchangeRates.rates[currency];
 
-      if (
-          typeof rate !== "number" ||
-          !Number.isFinite(rate) ||
-          rate <= 0
-      ) {
-        throw new Error(`Invalid exchange rate for ${currency}.`)
+      if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
+        throw new Error(`Invalid exchange rate for ${currency}.`);
       }
 
       exchangeRate = rate;
     } catch (error) {
-      console.error("Failed to get exchange rate:", error)
+      console.error("Failed to get exchange rate:", error);
 
       return NextResponse.json(
         { error: "Exchange rate is currently unavailable. Please try again." },
@@ -184,10 +174,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   if (orderItemError) {
     console.error("Failed to create order item:", orderItemError);
 
-    await supabase
-    .from("orders")
-    .delete()
-    .eq("id", order.id);
+    await supabase.from("orders").delete().eq("id", order.id);
 
     return NextResponse.json(
       { error: "Failed to create order item." },
@@ -206,7 +193,7 @@ export async function POST(request: Request, { params }: RouteContext) {
           price_data: {
             currency: currency.toLowerCase(),
             product_data: {
-                name: product.title,
+              name: product.title,
             },
             unit_amount: unitAmount,
           },
@@ -221,8 +208,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       },
 
       success_url:
-        `${siteUrl}/checkout/success` + 
-        `?session_id={CHECKOUT_SESSION_ID}`,
+        `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
       cancel_url: `${siteUrl}/${encodeURIComponent(product.slug)}`,
     });
@@ -238,20 +224,14 @@ export async function POST(request: Request, { params }: RouteContext) {
       console.error("failed to save Stripe checkout session:", updateError);
 
       try {
-          await stripe.checkout.sessions.expire(session.id);
+        await stripe.checkout.sessions.expire(session.id);
       } catch (expireError) {
         console.error("Failed to exoire Stripe session:", expireError);
       }
 
-      await supabase
-      .from("order_items")
-      .delete()
-      .eq("order_id", order.id);
+      await supabase.from("order_items").delete().eq("order_id", order.id);
 
-      await supabase
-      .from ("orders")
-      .delete()
-      .eq("id", order.id);
+      await supabase.from("orders").delete().eq("id", order.id);
 
       return NextResponse.json(
         { error: "Failed to prepare checkout." },
@@ -265,15 +245,9 @@ export async function POST(request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to create Stripe checkout session:", error);
 
-    await supabase
-      .from("order_items")
-      .delete()
-      .eq("order_id", order.id);
+    await supabase.from("order_items").delete().eq("order_id", order.id);
 
-    await supabase
-      .from("orders")
-      .delete()
-      .eq("id", order.id);
+    await supabase.from("orders").delete().eq("id", order.id);
 
     return NextResponse.json(
       { error: "Failed to create checkout session." },
