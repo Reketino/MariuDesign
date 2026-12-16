@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 
+import { SUPPORTED_CURRENCIES, type Currency } from "@/lib/currency/config";
+
+import { getExchangeRates } from "@/lib/currency/exchangeRates";
 import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -9,8 +12,39 @@ type RouteContext = {
   }>;
 };
 
-export async function POST(_request: Request, { params }: RouteContext) {
+type CheckoutRequestBody = {
+  currency?: unknown;
+};
+
+function isCurrency(value: unknown): value is Currency {
+  return (
+    typeof value === "string" &&
+    SUPPORTED_CURRENCIES.includes(value as Currency)
+  );
+}
+
+export async function POST(request: Request, { params }: RouteContext) {
   const { slug } = await params;
+
+  let body: CheckoutRequestBody;
+
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Unsupported currency." },
+      { status: 400 },
+    );
+  }
+
+  const currency = body.currency;
+
+  if (!isCurrency(currency)) {
+    return NextResponse.json(
+      { error: "Unsupported currency." },
+      { status: 400 },
+    );
+  }
 
   const supabase = await createClient();
 
@@ -20,12 +54,8 @@ export async function POST(_request: Request, { params }: RouteContext) {
 
   if (!user) {
     return NextResponse.json(
-      {
-        error: "You must be logged in to purchase a product.",
-      },
-      {
-        status: 401,
-      },
+      { error: "You must be logged in to purchase a product." },
+      { status: 401 },
     );
   }
 
@@ -54,43 +84,61 @@ export async function POST(_request: Request, { params }: RouteContext) {
     .single();
 
   if (productError || !product) {
-    return NextResponse.json(
-      {
-        error: "Product not found.",
-      },
-      {
-        status: 404,
-      },
-    );
+    return NextResponse.json({ error: "Product not found." }, { status: 404 });
   }
 
-  const price = product.product_prices?.find((item) => item.currency === "NOK");
+  const price = product.product_prices?.find(
+    (item) => item.currency.toUpperCase() === "NOK",
+  );
 
   if (!price) {
     return NextResponse.json(
-      {
-        error: "This product does not have a price.",
-      },
-      {
-        status: 400,
-      },
+      { error: "This product does not have a price." },
+      { status: 400 },
     );
   }
 
-  const amount = Number(price.amount);
+  const originalAmountNOK = Number(price.amount);
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (!Number.isFinite(originalAmountNOK) || originalAmountNOK <= 0) {
     return NextResponse.json(
-      {
-        error: "Invalid product price.",
-      },
-      {
-        status: 400,
-      },
+      { error: "Invalid product price." },
+      { status: 400 },
     );
   }
 
-  const currency = price.currency.toLowerCase();
+  let exchangeRate = 1;
+
+  if (currency !== "NOK") {
+    try {
+      const exchangeRates = await getExchangeRates();
+      const rate = exchangeRates.rates[currency];
+
+      if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) {
+        throw new Error(`Invalid exchange rate for ${currency}.`);
+      }
+
+      exchangeRate = rate;
+    } catch (error) {
+      console.error("Failed to get exchange rate:", error);
+
+      return NextResponse.json(
+        { error: "Exchange rate is currently unavailable. Please try again." },
+        { status: 503 },
+      );
+    }
+  }
+
+  const unitAmount = Math.round(originalAmountNOK * exchangeRate * 100);
+
+  if (!Number.isSafeInteger(unitAmount) || unitAmount <= 0) {
+    return NextResponse.json(
+      { error: "Invalid converted product price." },
+      { status: 400 },
+    );
+  }
+
+  const chargedAmount = unitAmount / 100;
 
   const { data: order, error: orderError } = await supabase
     .from("orders")
@@ -98,7 +146,9 @@ export async function POST(_request: Request, { params }: RouteContext) {
       user_id: user.id,
       status: "pending",
       currency: price.currency,
-      total_amount: amount,
+      total_amount: chargedAmount,
+      original_total_nok: originalAmountNOK,
+      exchange_rate: exchangeRate,
     })
     .select("id")
     .single();
@@ -107,20 +157,17 @@ export async function POST(_request: Request, { params }: RouteContext) {
     console.error("Failed to create order:", orderError);
 
     return NextResponse.json(
-      {
-        error: "Failed to create order.",
-      },
-      {
-        status: 500,
-      },
+      { error: "Failed to create order." },
+      { status: 500 },
     );
   }
 
   const { error: orderItemError } = await supabase.from("order_items").insert({
     order_id: order.id,
     product_id: product.id,
-    price: amount,
+    price: chargedAmount,
     currency: price.currency,
+    original_price_nok: originalAmountNOK,
   });
 
   if (orderItemError) {
@@ -129,12 +176,8 @@ export async function POST(_request: Request, { params }: RouteContext) {
     await supabase.from("orders").delete().eq("id", order.id);
 
     return NextResponse.json(
-      {
-        error: "Failed to create order item.",
-      },
-      {
-        status: 500,
-      },
+      { error: "Failed to create order item." },
+      { status: 500 },
     );
   }
 
@@ -147,11 +190,11 @@ export async function POST(_request: Request, { params }: RouteContext) {
       line_items: [
         {
           price_data: {
-            currency,
+            currency: currency.toLowerCase(),
             product_data: {
               name: product.title,
             },
-            unit_amount: Math.round(amount * 100),
+            unit_amount: unitAmount,
           },
           quantity: 1,
         },
@@ -166,7 +209,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
       success_url:
         `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
-      cancel_url: `${siteUrl}/products/${product.slug}`,
+      cancel_url: `${siteUrl}/${encodeURIComponent(product.slug)}`,
     });
 
     const { error: updateError } = await supabase
@@ -179,13 +222,19 @@ export async function POST(_request: Request, { params }: RouteContext) {
     if (updateError) {
       console.error("failed to save Stripe checkout session:", updateError);
 
+      try {
+        await stripe.checkout.sessions.expire(session.id);
+      } catch (expireError) {
+        console.error("Failed to exoire Stripe session:", expireError);
+      }
+
+      await supabase.from("order_items").delete().eq("order_id", order.id);
+
+      await supabase.from("orders").delete().eq("id", order.id);
+
       return NextResponse.json(
-        {
-          error: "Failed to prepare checkout.",
-        },
-        {
-          status: 500,
-        },
+        { error: "Failed to prepare checkout." },
+        { status: 500 },
       );
     }
 
@@ -195,13 +244,13 @@ export async function POST(_request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to create Stripe checkout session:", error);
 
+    await supabase.from("order_items").delete().eq("order_id", order.id);
+
+    await supabase.from("orders").delete().eq("id", order.id);
+
     return NextResponse.json(
-      {
-        error: "Failed to create checkout session.",
-      },
-      {
-        status: 500,
-      },
+      { error: "Failed to create checkout session." },
+      { status: 500 },
     );
   }
 }
