@@ -266,12 +266,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     console.error("Failed to create Stripe checkout session:", error);
 
     return NextResponse.json(
-      {
-        error: "Failed to create checkout session.",
-      },
-      {
-        status: 500,
-      },
+      { error: "Failed to create checkout session." },
+      { status: 500 },
     );
   }
 }
