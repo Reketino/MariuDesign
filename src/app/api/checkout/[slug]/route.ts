@@ -120,6 +120,14 @@ export async function POST(request: Request, { params }: RouteContext) {
     try {
       const exchangeRates = await getExchangeRates();
       const rate = exchangeRates.rates[currency];
+
+      if (
+          typeof rate !== "number" ||
+          !Number.isFinite(rate) ||
+          rate <= 0
+      ) {
+        throw new Error(`Invalid exchange rate for ${currency}.`)
+      }
     }
   }
 
