@@ -265,6 +265,13 @@ export async function POST(request: Request, { params }: RouteContext) {
   } catch (error) {
     console.error("Failed to create Stripe checkout session:", error);
 
+    await supabase
+      .from("order_items")
+      .delete()
+      .eq("order_id", order.id);
+
+      
+
     return NextResponse.json(
       { error: "Failed to create checkout session." },
       { status: 500 },
