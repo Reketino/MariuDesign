@@ -40,7 +40,7 @@ export default function BuyProductButton({
                 },
             );
 
-            const data: 
+            const data: CheckoutResponse = await response.json();
 
             if (!response.ok) {
                 throw new Error(
