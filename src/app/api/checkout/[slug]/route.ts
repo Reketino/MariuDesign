@@ -132,6 +132,11 @@ export async function POST(request: Request, { params }: RouteContext) {
       exchangeRate = rate;
     } catch (error) {
       console.error("Failed to get exchange rate:", error)
+
+      return NextResponse.json(
+        { error: "Exchange rate is currently unavailable. Please try again."},
+        {status: 503 },
+      );
     }
   }
 
