@@ -19,6 +19,13 @@ type CheckoutRequestBody = {
   currency?: unknown;
 };
 
+function isCurrency(value: unknown): value is Currency {
+  return (
+    typeof value === "string" &&
+    SUPPORTED_CURRENCIES.includes(value as Currency)
+  );
+}
+
 export async function POST(_request: Request, { params }: RouteContext) {
   const { slug } = await params;
 
