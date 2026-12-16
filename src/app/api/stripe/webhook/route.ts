@@ -37,9 +37,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       { error: "Invalid Stripe webhook signature." },
-      {
-        status: 400,
-      },
+      { status: 400 },
     );
   }
 
