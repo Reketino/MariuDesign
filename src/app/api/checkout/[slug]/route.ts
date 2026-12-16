@@ -51,9 +51,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   if (!user) {
     return NextResponse.json(
-      {
-        error: "You must be logged in to purchase a product.",
-      },
+      { error: "You must be logged in to purchase a product." },
       { status: 401 },
     );
   }
