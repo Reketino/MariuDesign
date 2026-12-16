@@ -8,6 +8,7 @@ import {
 import { getExchangeRates } from "@/lib/currency/exchangeRates";
 import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
+import { error } from "console";
 
 type RouteContext = {
   params: Promise<{
@@ -33,6 +34,11 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   try {
     body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Unsupported currency." },
+      { status: 400 },
+    );
   }
 
   const supabase = await createClient();
