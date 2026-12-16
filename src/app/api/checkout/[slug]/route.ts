@@ -145,7 +145,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     .insert({
       user_id: user.id,
       status: "pending",
-      currency: price.currency,
+      currency,
       total_amount: chargedAmount,
       original_total_nok: originalAmountNOK,
       exchange_rate: exchangeRate,
@@ -166,7 +166,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     order_id: order.id,
     product_id: product.id,
     price: chargedAmount,
-    currency: price.currency,
+    currency,
     original_price_nok: originalAmountNOK,
   });
 
@@ -209,7 +209,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       success_url:
         `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
-      cancel_url: `${siteUrl}/${encodeURIComponent(product.slug)}`,
+      cancel_url: `${siteUrl}/products/${encodeURIComponent(product.slug)}`,
     });
 
     const { error: updateError } = await supabase
