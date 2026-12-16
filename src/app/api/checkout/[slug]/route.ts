@@ -145,7 +145,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     .insert({
       user_id: user.id,
       status: "pending",
-      currency: price.currency,
+      currency,
       total_amount: chargedAmount,
       original_total_nok: originalAmountNOK,
       exchange_rate: exchangeRate,
