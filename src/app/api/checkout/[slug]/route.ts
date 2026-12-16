@@ -121,8 +121,6 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const currency = price.currency.toLowerCase();
-
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
