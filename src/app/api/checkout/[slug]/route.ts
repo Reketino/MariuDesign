@@ -26,10 +26,14 @@ function isCurrency(value: unknown): value is Currency {
   );
 }
 
-export async function POST(_request: Request, { params }: RouteContext) {
+export async function POST(request: Request, { params }: RouteContext) {
   const { slug } = await params;
 
   let body: CheckoutRequestBody;
+
+  try {
+    body = await request.json();
+  }
 
   const supabase = await createClient();
 
