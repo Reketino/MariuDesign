@@ -208,7 +208,7 @@ export async function POST(request: Request, { params }: RouteContext) {
             product_data: {
               name: product.title,
             },
-            unit_amount: Math.round(amount * 100),
+            unit_amount: unitAmount,
           },
           quantity: 1,
         },
