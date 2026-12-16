@@ -54,9 +54,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       {
         error: "You must be logged in to purchase a product.",
       },
-      {
-        status: 401,
-      },
+      { status: 401 },
     );
   }
 
