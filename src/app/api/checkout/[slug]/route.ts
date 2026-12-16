@@ -128,6 +128,10 @@ export async function POST(request: Request, { params }: RouteContext) {
       ) {
         throw new Error(`Invalid exchange rate for ${currency}.`)
       }
+
+      exchangeRate = rate;
+    } catch (error) {
+      console.error("Failed to get exchange rate:", error)
     }
   }
 
