@@ -43,9 +43,7 @@ export default function BuyProductButton({
             const data: CheckoutResponse = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    data.error || "Failed to start checkout.",
-                );
+                throw new Error(data.error || "Failed to start checkout.");
             }
 
             if (!data.url) {
