@@ -238,12 +238,8 @@ export async function POST(request: Request, { params }: RouteContext) {
       console.error("failed to save Stripe checkout session:", updateError);
 
       return NextResponse.json(
-        {
-          error: "Failed to prepare checkout.",
-        },
-        {
-          status: 500,
-        },
+        { error: "Failed to prepare checkout." },
+        { status: 500 },
       );
     }
 
