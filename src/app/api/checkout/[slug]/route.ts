@@ -100,7 +100,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 
   const originalAmountNOK = Number(price.amount);
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (!Number.isFinite(originalAmountNOK) || originalAmountNOK <= 0) {
     return NextResponse.json(
       {
         error: "Invalid product price.",
