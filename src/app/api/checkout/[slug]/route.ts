@@ -204,7 +204,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       line_items: [
         {
           price_data: {
-            currency,
+            currency: currency.toLowerCase(),
             product_data: {
               name: product.title,
             },
