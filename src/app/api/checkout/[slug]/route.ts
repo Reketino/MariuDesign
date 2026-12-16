@@ -140,6 +140,8 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
   }
 
+  const unitAmount = Math.round(originalAmountNOK * exchangeRate * 100);
+
   const { data: order, error: orderError } = await supabase
     .from("orders")
     .insert({
