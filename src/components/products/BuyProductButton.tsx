@@ -9,7 +9,7 @@ type BuyProductButtonProps = {
 };
 
 type CheckoutResponse = {
-    slug: string;
+    url?: string | null;
     error?: string;
 }
 
