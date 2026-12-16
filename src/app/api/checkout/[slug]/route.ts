@@ -157,7 +157,9 @@ export async function POST(request: Request, { params }: RouteContext) {
       user_id: user.id,
       status: "pending",
       currency: price.currency,
-      total_amount: amount,
+      total_amount: chargedAmount,
+      original_total_nok: originalAmountNOK,
+      exchange_rate: exchangeRate,
     })
     .select("id")
     .single();
