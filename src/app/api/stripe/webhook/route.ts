@@ -4,6 +4,14 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
+type StripeOrder = {
+  id: string;
+  status: string;
+  currency: string;
+  total_amount: number;
+  stripe_checkout_session_id: string | null;
+}
+
 export async function POST(request: Request) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
