@@ -67,6 +67,13 @@ async function markOrderAsPaid(
       ) {
         throw new Error(`Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`);
   }
+
+  const {error: updateError } = await supabaseAdmin
+      .from("orders")
+      .update({ status: "paid" })
+      .eq("id", orderId)
+      .eq("status", "pending")
+      .eq("stripe_checkout_session_id", session.id);
 }
 
 export async function POST(request: Request) {
