@@ -27,7 +27,9 @@ async function markOrderAsPaid(
     .eq("id", orderId)
     .single()
 
-    
+    if (orderError || !order) {
+      throw new Error(`Order ${orderId} could not be found.`);
+    }
 }
 
 export async function POST(request: Request) {
