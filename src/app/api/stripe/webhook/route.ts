@@ -12,6 +12,12 @@ type StripeOrder = {
   stripe_checkout_session_id: string | null;
 };
 
+async function markOrderAsPaid(
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  
+}
+
 export async function POST(request: Request) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
