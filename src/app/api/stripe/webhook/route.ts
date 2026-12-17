@@ -89,6 +89,7 @@ async function markOrderAsFailed(
 
   if (!orderId) {
     console.warn("Failed Stripe session is missing order_id metadata.");
+    return;
   }
 }
 
