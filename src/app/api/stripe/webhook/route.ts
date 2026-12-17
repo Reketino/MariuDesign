@@ -33,6 +33,7 @@ async function markOrderAsPaid(
 
     if (order.status === "paid") {
       console.log(`Order ${orderId} is already paid.`);
+      return;
     }
 }
 
