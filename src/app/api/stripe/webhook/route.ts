@@ -30,6 +30,10 @@ async function markOrderAsPaid(
     if (orderError || !order) {
       throw new Error(`Order ${orderId} could not be found.`);
     }
+
+    if (order.status === "paid") {
+      console.log(`Order ${orderId} is already paid.`);
+    }
 }
 
 export async function POST(request: Request) {
