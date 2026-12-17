@@ -159,9 +159,7 @@ export async function POST(request: Request) {
 
         const { error } = await supabaseAdmin
           .from("orders")
-          .update({
-            status: "paid",
-          })
+          .update({ status: "paid" })
           .eq("id", orderId)
           .eq("status", "pending");
 
