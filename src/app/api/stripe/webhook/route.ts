@@ -20,6 +20,14 @@ async function markOrderAsPaid(
   if (!orderId) {
       throw new Error("Stripe checkout session is missing order_id metadata.");
     }
+
+    const { data: order, error: orderError } = await supabaseAdmin
+    .from("orders")
+    .select("id, status, currency, total_amount, stripe_checkout_session_id")
+    .eq("id", orderId)
+    .single()
+
+    
 }
 
 export async function POST(request: Request) {
