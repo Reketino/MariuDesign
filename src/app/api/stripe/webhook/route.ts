@@ -102,6 +102,8 @@ async function markOrderAsFailed(
   if (error) {
     throw new Error(`Failed to update order ${orderId}: ${error.message}`);
   }
+
+  console.log(`Order ${orderId} marked as failed`);
 }
 
 export async function POST(request: Request) {
