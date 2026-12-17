@@ -152,6 +152,8 @@ export async function POST(request: Request) {
           const session = event.data.object;
 
           await markOrderAsPaid(session);
+
+          break;
 }
 }
 }
