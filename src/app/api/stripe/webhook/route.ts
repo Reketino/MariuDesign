@@ -85,6 +85,8 @@ async function markOrderAsPaid(
 async function markOrderAsFailed(
   session: Stripe.Checkout.Session
 ): Promise<void> {
+  const orderId = session.metadata?.order_id
+
   
 }
 
