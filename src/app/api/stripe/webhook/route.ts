@@ -91,6 +91,13 @@ async function markOrderAsFailed(
     console.warn("Failed Stripe session is missing order_id metadata.");
     return;
   }
+
+  const { error } = await supabaseAdmin
+      .from("orders")
+      .update({ status: "failed" })
+      .eq("id", orderId)
+      .eq("stripe_checkout_session_id", session.id)
+      .eq("status", "pending");
 }
 
 export async function POST(request: Request) {
