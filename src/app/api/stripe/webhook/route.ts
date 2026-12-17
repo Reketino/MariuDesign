@@ -147,10 +147,11 @@ export async function POST(request: Request) {
 
   try {
     switch (event.type) {
-      case "checkout.session.completed": {
+        case "checkout.session.completed":
+        case "checkout.session.async_payment_succeeded": {    
           const session = event.data.object;
 
-        const orderId = session.metadata?.order_id;
+          const orderId = session.metadata?.order_id;
 
         if (!orderId) {
           console.error("Stripe checkout session is missing order_id metadata.");
