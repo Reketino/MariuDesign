@@ -74,6 +74,10 @@ async function markOrderAsPaid(
       .eq("id", orderId)
       .eq("status", "pending")
       .eq("stripe_checkout_session_id", session.id);
+
+  if (updateError) {
+    throw new Error(`Failed to mark order ${orderId} as paid: ${updateError.message}`);
+  }
 }
 
 export async function POST(request: Request) {
