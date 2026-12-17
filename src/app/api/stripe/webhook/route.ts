@@ -35,6 +35,11 @@ async function markOrderAsPaid(
       console.log(`Order ${orderId} is already paid.`);
       return;
     }
+
+    if (order.status !== "pending") {
+      console.warn(`Order ${orderId} cannot be marked as paid. Current status: ${order.status}`);
+      return;
+    }
 }
 
 export async function POST(request: Request) {
