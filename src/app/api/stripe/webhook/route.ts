@@ -98,6 +98,10 @@ async function markOrderAsFailed(
       .eq("id", orderId)
       .eq("stripe_checkout_session_id", session.id)
       .eq("status", "pending");
+  
+  if (error) {
+    throw new Error(`Failed to update order ${orderId}: ${error.message}`);
+  }
 }
 
 export async function POST(request: Request) {
