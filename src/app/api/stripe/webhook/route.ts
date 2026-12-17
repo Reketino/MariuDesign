@@ -49,6 +49,8 @@ async function markOrderAsPaid(
       console.log(`Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`);
       return;
     }
+
+    const orderCurrency = order.currency.toUpperCase();
 }
 
 export async function POST(request: Request) {
