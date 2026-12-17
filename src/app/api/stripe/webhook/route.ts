@@ -158,7 +158,7 @@ export async function POST(request: Request) {
 
         case "checkout.session.expired":
         case "checkout.session.async_payment_failed": {
-          
+            const session = event.data.object;
         }
 }
 }
