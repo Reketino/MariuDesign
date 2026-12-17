@@ -56,6 +56,9 @@ async function markOrderAsPaid(
     if (orderCurrency !== stripeCurrency) {
       throw new Error(`Currency mismatch for order ${orderId}. Expected ${orderCurrency}, received ${stripeCurrency}.`);
     }
+
+    const expectedAmount = Math.round(Number(order.total_amount) * 100);
+    
 }
 
 export async function POST(request: Request) {
