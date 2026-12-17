@@ -51,6 +51,7 @@ async function markOrderAsPaid(
     }
 
     const orderCurrency = order.currency.toUpperCase();
+    const stripeCurrency = session.currency?.toUpperCase();
 }
 
 export async function POST(request: Request) {
