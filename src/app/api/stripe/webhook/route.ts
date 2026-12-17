@@ -58,7 +58,8 @@ async function markOrderAsPaid(
     }
 
     const expectedAmount = Math.round(Number(order.total_amount) * 100);
-    
+
+    const stripeAmount = session.amount_total;
 }
 
 export async function POST(request: Request) {
