@@ -154,6 +154,11 @@ export async function POST(request: Request) {
           await markOrderAsPaid(session);
 
           break;
-}
+        }
+
+        case "checkout.session.expired":
+        case "checkout.session.async_payment_failed": {
+          
+        }
 }
 }
