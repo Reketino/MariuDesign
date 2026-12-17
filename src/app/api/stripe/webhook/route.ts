@@ -44,6 +44,11 @@ async function markOrderAsPaid(
     if (order.stripe_checkout_session_id !== session.id) {
       throw new Error(`Stripe session ID mismatch for order ${orderId}.`);
     }
+
+    if (session.payment_status !== "paid") {
+      console.log(`Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`);
+      return;
+    }
 }
 
 export async function POST(request: Request) {
