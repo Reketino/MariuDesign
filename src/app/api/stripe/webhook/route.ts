@@ -52,6 +52,10 @@ async function markOrderAsPaid(
 
     const orderCurrency = order.currency.toUpperCase();
     const stripeCurrency = session.currency?.toUpperCase();
+
+    if (orderCurrency !== stripeCurrency) {
+      throw new Error(`Currency mismatch for order ${orderId}. Expected ${orderCurrency}, received ${stripeCurrency}.`);
+    }
 }
 
 export async function POST(request: Request) {
