@@ -82,6 +82,12 @@ async function markOrderAsPaid(
   console.log(`Order ${orderId} marked as paid (${stripeAmount / 100} ${stripeCurrency}).`);
 }
 
+async function markOrderAsFailed(
+  session: Stripe.Checkout.Session
+): Promise<void> {
+  
+}
+
 export async function POST(request: Request) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
