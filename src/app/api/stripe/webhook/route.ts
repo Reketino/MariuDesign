@@ -60,6 +60,13 @@ async function markOrderAsPaid(
     const expectedAmount = Math.round(Number(order.total_amount) * 100);
 
     const stripeAmount = session.amount_total;
+
+    if (!Number.isSafeInteger(expectedAmount) ||
+        stripeAmount === null ||
+        stripeAmount !== expectedAmount
+      ) {
+        throw new Error(`Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`);
+  }
 }
 
 export async function POST(request: Request) {
