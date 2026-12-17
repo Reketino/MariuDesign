@@ -40,6 +40,10 @@ async function markOrderAsPaid(
       console.warn(`Order ${orderId} cannot be marked as paid. Current status: ${order.status}`);
       return;
     }
+
+    if (order.stripe_checkout_session_id !== session.id) {
+      throw new Error(`Stripe session ID mismatch for order ${orderId}.`);
+    }
 }
 
 export async function POST(request: Request) {
