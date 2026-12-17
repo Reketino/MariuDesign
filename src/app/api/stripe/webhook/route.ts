@@ -4,13 +4,7 @@ import Stripe from "stripe";
 import { stripe } from "@/lib/stripe/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-type StripeOrder = {
-  id: string;
-  status: string;
-  currency: string;
-  total_amount: number;
-  stripe_checkout_session_id: string | null;
-};
+
 
 async function markOrderAsPaid(
   session: Stripe.Checkout.Session,
