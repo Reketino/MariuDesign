@@ -208,8 +208,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         user_id: user.id,
       },
 
-      success_url:
-        `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
       cancel_url: `${siteUrl}/products/${encodeURIComponent(product.slug)}`,
     });
