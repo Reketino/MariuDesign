@@ -12,10 +12,6 @@ type RouteContext = {
   }>;
 };
 
-type CheckoutRequestBody = {
-  currency?: unknown;
-};
-
 function isCurrency(value: unknown): value is Currency {
   return (
     typeof value === "string" &&
