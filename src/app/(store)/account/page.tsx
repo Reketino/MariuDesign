@@ -58,7 +58,7 @@ export default async function AccountPage() {
             style: "currency",
             currency,
         }).format(amount);
-    }
+    };
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
