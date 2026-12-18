@@ -91,7 +91,6 @@ export default async function AccountPage() {
                 </header>
 
                 <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_2fr]">
-                    {/* Account details */}
                     <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
                         <h2 className="text-xs font-medium uppercase tracking-widest text-zinc-500">
                             Account details
@@ -122,7 +121,6 @@ export default async function AccountPage() {
                         </div>
                     </section>
 
-                    {/* Purchase history */}
                     <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
                         <div className="flex items-center justify-between">
                             <div>
@@ -163,7 +161,6 @@ export default async function AccountPage() {
                                         key={order.id}
                                         className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-5"
                                     >
-                                        {/* Order header */}
                                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                                             <div>
                                                 <p className="text-xs text-zinc-500">
