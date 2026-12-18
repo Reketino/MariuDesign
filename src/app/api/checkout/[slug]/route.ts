@@ -34,7 +34,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   }
 
   const currency = 
-  typeof body === "object" && body !== null && "currency" in body
+    typeof body === "object" && body !== null && "currency" in body
   ? body.currency
   : undefined
 
