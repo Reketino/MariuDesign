@@ -230,6 +230,12 @@ export default async function AccountPage() {
                                                         <dt className="text-xs text-zinc-500">
                                                             Exchange rate
                                                         </dt>
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.exchange_rate !== null 
+                                                                ? Number(order.exchange_rate).toFixed(6)
+                                                                : "Not available"}
+                                                        </dd>
                                                     </div>
                                                 </dl>
                                             </div>
