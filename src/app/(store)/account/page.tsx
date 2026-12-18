@@ -190,7 +190,7 @@ export default async function AccountPage() {
                                                         )}
                                                     </p>
 
-                                                    <p className="mt-1 text-xs text-zinc-600">
+                                                    <p className="mt-1 text-xs text-zinc-500">
                                                         Purchased {formatDate(order.created_at)}
                                                     </p>
                                                 </div>
