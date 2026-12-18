@@ -46,10 +46,10 @@ export default async function AccountPage() {
     `)
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
-        
+
     if (ordersError) {
         console.error("Failed to fetch account orders:", ordersError);
-        }
+    }
 
     const purchases = orders?.filter((order) => order.status === "paid") ?? [];
 
@@ -232,7 +232,7 @@ export default async function AccountPage() {
                                                         </dt>
 
                                                         <dd className="mt-1 text-zinc-300">
-                                                            {order.exchange_rate !== null 
+                                                            {order.exchange_rate !== null
                                                                 ? Number(order.exchange_rate).toFixed(6)
                                                                 : "Not available"}
                                                         </dd>
@@ -245,8 +245,8 @@ export default async function AccountPage() {
 
                                                         <dd className="mt-1 text-zinc-300">
                                                             {order.exchange_rate_date
-                                                            ? formatDate(order.exchange_rate_date)
-                                                            : "Not available"}
+                                                                ? formatDate(order.exchange_rate_date)
+                                                                : "Not available"}
                                                         </dd>
                                                     </div>
 
@@ -264,7 +264,7 @@ export default async function AccountPage() {
 
                                             <div className="border-t border-zinc-800 pt-4">
                                                 <DownloadProductButton
-                                                slug={product.slug}
+                                                    slug={product.slug}
                                                 />
                                             </div>
                                         </article>
