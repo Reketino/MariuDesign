@@ -191,12 +191,7 @@ export default async function AccountPage() {
                                                     </p>
 
                                                     <p className="mt-1 text-xs text-zinc-600">
-                                                        Purchased{" "}
-                                                        {new Date(
-                                                            order.created_at,
-                                                        ).toLocaleDateString(
-                                                            "en-GB"
-                                                        )}
+                                                        Purchased {formatDate(order.created_at)}
                                                     </p>
                                                 </div>
 
