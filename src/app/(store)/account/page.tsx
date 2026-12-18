@@ -60,6 +60,14 @@ export default async function AccountPage() {
         }).format(amount);
     };
 
+    const formatDate = (date: string) => {
+        return new Intl.DateTimeFormat("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        }).format(new Date(date));
+    };
+
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
             <section className="mx-auto max-w-5xl px-6 py-12 lg:py-16">
