@@ -107,6 +107,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   }
 
   let exchangeRate = 1;
+  let ExchangeRateDate: string | null = null;
 
   if (currency !== "NOK") {
     try {
