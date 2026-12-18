@@ -268,7 +268,7 @@ export default async function AccountPage() {
                                                 />
                                             </div>
                                         </article>
-                                    )
+                                    );
                                 })}
                             </div>
                         )}
