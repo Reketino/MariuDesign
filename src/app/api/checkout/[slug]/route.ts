@@ -119,6 +119,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       }
 
       exchangeRate = rate;
+      ExchangeRateDate = exchangeRates.date;
     } catch (error) {
       console.error("Failed to get exchange rate:", error);
 
