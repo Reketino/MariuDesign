@@ -26,6 +26,8 @@ export async function getExchangeRates(): Promise<ExchangeRateResponse> {
     throw new Error(`Failed to fetch exchange rates: ${response.status}`);
   }
 
+  const data: unknown = await response.json();
+
   return response.json();
 }
 
