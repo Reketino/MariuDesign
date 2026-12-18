@@ -183,7 +183,7 @@ export default async function AccountPage() {
                                                         {product.title}
                                                     </Link>
 
-                                                    <p className="mt-1 text-sm text-zinc-500">
+                                                    <p className="mt-2 text-sm text-zinc-500">
                                                         {Number(
                                                             order.total_amount,
                                                         ).toFixed(2)}{" "}
