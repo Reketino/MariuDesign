@@ -222,7 +222,7 @@ export default async function AccountPage() {
                                                                     Number(order.original_total_nok),
                                                                     "NOK",
                                                                 )
-                                                                : "Not avaliable"}
+                                                                : "Not available"}
                                                         </dd>
                                                     </div>
 
