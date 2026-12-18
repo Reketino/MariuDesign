@@ -204,6 +204,12 @@ export default async function AccountPage() {
                                                     Paid
                                                 </span>
                                             </div>
+
+                                            <div className="border-t border-zinc-800 pt-4">
+                                                <p className="mb-3 text-xs font-medium uppercase tracking-widest text-zinc-500">
+                                                    Payment details
+                                                </p>
+                                            </div>
                                         </article>
                                     )
                                 })}
