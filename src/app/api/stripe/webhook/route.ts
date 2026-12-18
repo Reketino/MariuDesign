@@ -5,7 +5,6 @@ import { stripe } from "@/lib/stripe/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 
-
 async function markOrderAsPaid(
   session: Stripe.Checkout.Session,
 ): Promise<void> {

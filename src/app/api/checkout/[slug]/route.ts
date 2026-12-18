@@ -12,10 +12,6 @@ type RouteContext = {
   }>;
 };
 
-type CheckoutRequestBody = {
-  currency?: unknown;
-};
-
 function isCurrency(value: unknown): value is Currency {
   return (
     typeof value === "string" &&
@@ -26,7 +22,7 @@ function isCurrency(value: unknown): value is Currency {
 export async function POST(request: Request, { params }: RouteContext) {
   const { slug } = await params;
 
-  let body: CheckoutRequestBody;
+  let body: unknown;
 
   try {
     body = await request.json();
@@ -37,7 +33,10 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const currency = body.currency;
+  const currency = 
+    typeof body === "object" && body !== null && "currency" in body
+      ? body.currency
+      : undefined
 
   if (!isCurrency(currency)) {
     return NextResponse.json(
@@ -108,6 +107,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   }
 
   let exchangeRate = 1;
+  let ExchangeRateDate: string | null = null;
 
   if (currency !== "NOK") {
     try {
@@ -119,6 +119,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       }
 
       exchangeRate = rate;
+      ExchangeRateDate = exchangeRates.date;
     } catch (error) {
       console.error("Failed to get exchange rate:", error);
 
@@ -149,6 +150,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       total_amount: chargedAmount,
       original_total_nok: originalAmountNOK,
       exchange_rate: exchangeRate,
+      exchange_rate_date: ExchangeRateDate,
     })
     .select("id")
     .single();
@@ -206,8 +208,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         user_id: user.id,
       },
 
-      success_url:
-        `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${siteUrl}/checkout/success` + `?session_id={CHECKOUT_SESSION_ID}`,
 
       cancel_url: `${siteUrl}/products/${encodeURIComponent(product.slug)}`,
     });
