@@ -35,7 +35,7 @@ export default async function AccountPage() {
         created_at,
         original_total_nok,
         exchange_rate,
-        
+        exchange_rate_date,
         order_items (
             product_id,
             products (
