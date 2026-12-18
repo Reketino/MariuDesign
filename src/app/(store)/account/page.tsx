@@ -25,7 +25,7 @@ export default async function AccountPage() {
         console.error("Failed to fetch account profile:", profileError);
     }
 
-    const { data: orders, error } = await supabase
+    const { data: orders, error: ordersError } = await supabase
         .from("orders")
         .select(`
         id,
@@ -33,6 +33,9 @@ export default async function AccountPage() {
         total_amount,
         currency,
         created_at,
+        original_total_nok,
+        exchange_rate,
+        exchange_rate_date,
         order_items (
             product_id,
             products (
@@ -44,11 +47,26 @@ export default async function AccountPage() {
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
-    if (error) {
-        console.error("Failed to fetch account orders:", error);
+    if (ordersError) {
+        console.error("Failed to fetch account orders:", ordersError);
     }
 
     const purchases = orders?.filter((order) => order.status === "paid") ?? [];
+
+    const formatAmount = (amount: number, currency: string) => {
+        return new Intl.NumberFormat("en-GB", {
+            style: "currency",
+            currency,
+        }).format(amount);
+    };
+
+    const formatDate = (date: string) => {
+        return new Intl.DateTimeFormat("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        }).format(new Date(date));
+    };
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -106,7 +124,7 @@ export default async function AccountPage() {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">
-                                    Purchases
+                                    Purchase history
                                 </p>
 
                                 <h2 className="mt-2 text-xl font-semibold text-white">
@@ -165,29 +183,92 @@ export default async function AccountPage() {
                                                         {product.title}
                                                     </Link>
 
-                                                    <p className="mt-1 text-sm text-zinc-500">
-                                                        {Number(
-                                                            order.total_amount,
-                                                        ).toFixed(2)}{" "}
-                                                        {order.currency}
+                                                    <p className="mt-2 text-lg font-semibold text-white">
+                                                        {formatAmount(
+                                                            Number(order.total_amount),
+                                                            order.currency,
+                                                        )}
                                                     </p>
 
-                                                    <p className="mt-1 text-xs text-zinc-600">
-                                                        Purchased{" "}
-                                                        {new Date(
-                                                            order.created_at,
-                                                        ).toLocaleDateString(
-                                                            "en-GB"
-                                                        )}
+                                                    <p className="mt-1 text-xs text-zinc-500">
+                                                        Purchased {formatDate(order.created_at)}
                                                     </p>
                                                 </div>
 
+                                                <span className="
+                                                        w-fit rounded-full border border-emerald-500/30 
+                                                        px-3 py-1 bg-emerald-500/10 text-emerald-300 
+                                                        text-xs font-medium 
+                                                    "
+                                                >
+                                                    Paid
+                                                </span>
+                                            </div>
+
+                                            <div className="border-t border-zinc-800 pt-4">
+                                                <p className="mb-3 text-xs font-medium uppercase tracking-widest text-zinc-500">
+                                                    Payment details
+                                                </p>
+
+                                                <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Original price
+                                                        </dt>
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.original_total_nok !== null
+                                                                ? formatAmount(
+                                                                    Number(order.original_total_nok),
+                                                                    "NOK",
+                                                                )
+                                                                : "Not available"}
+                                                        </dd>
+                                                    </div>
+
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Exchange rate
+                                                        </dt>
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.exchange_rate !== null
+                                                                ? Number(order.exchange_rate).toFixed(6)
+                                                                : "Not available"}
+                                                        </dd>
+                                                    </div>
+
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Exchange rate date
+                                                        </dt>
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.exchange_rate_date
+                                                                ? formatDate(order.exchange_rate_date)
+                                                                : "Not available"}
+                                                        </dd>
+                                                    </div>
+
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Order reference
+                                                        </dt>
+
+                                                        <dd className="mt-1 font-mono text-xs text-zinc-400">
+                                                            {order.id}
+                                                        </dd>
+                                                    </div>
+                                                </dl>
+                                            </div>
+
+                                            <div className="border-t border-zinc-800 pt-4">
                                                 <DownloadProductButton
                                                     slug={product.slug}
                                                 />
                                             </div>
                                         </article>
-                                    )
+                                    );
                                 })}
                             </div>
                         )}
