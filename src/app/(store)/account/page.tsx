@@ -47,9 +47,10 @@ export default async function AccountPage() {
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
         
-        if (ordersError) {
-            console.error("Failed to fetch account orders:", ordersError);
+    if (ordersError) {
+        console.error("Failed to fetch account orders:", ordersError);
         }
+
     const purchases = orders?.filter((order) => order.status === "paid") ?? [];
 
     return (
