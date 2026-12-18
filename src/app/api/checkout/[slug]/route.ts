@@ -150,6 +150,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       total_amount: chargedAmount,
       original_total_nok: originalAmountNOK,
       exchange_rate: exchangeRate,
+      exchange_rate_date: ExchangeRateDate,
     })
     .select("id")
     .single();
