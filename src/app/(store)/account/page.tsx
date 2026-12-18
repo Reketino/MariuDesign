@@ -261,6 +261,12 @@ export default async function AccountPage() {
                                                     </div>
                                                 </dl>
                                             </div>
+
+                                            <div className="border-t border-zinc-800 pt-4">
+                                                <DownloadProductButton
+                                                slug={product.slug}
+                                                />
+                                            </div>
                                         </article>
                                     )
                                 })}
