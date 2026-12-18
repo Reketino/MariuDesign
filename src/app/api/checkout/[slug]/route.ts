@@ -22,7 +22,7 @@ function isCurrency(value: unknown): value is Currency {
 export async function POST(request: Request, { params }: RouteContext) {
   const { slug } = await params;
 
-  let body: CheckoutRequestBody;
+  let body: unknown;
 
   try {
     body = await request.json();
