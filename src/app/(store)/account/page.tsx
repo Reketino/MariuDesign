@@ -209,6 +209,15 @@ export default async function AccountPage() {
                                                 <p className="mb-3 text-xs font-medium uppercase tracking-widest text-zinc-500">
                                                     Payment details
                                                 </p>
+
+                                                <dl className="grid gap-3 text-sm sm:grid-cols-2">
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Original price
+                                                        </dt>
+                                                        
+                                                    </div>
+                                                </dl>
                                             </div>
                                         </article>
                                     )
