@@ -25,7 +25,7 @@ export default async function AccountPage() {
         console.error("Failed to fetch account profile:", profileError);
     }
 
-    const { data: orders, error } = await supabase
+    const { data: orders, error: ordersError } = await supabase
         .from("orders")
         .select(`
         id,
@@ -46,11 +46,7 @@ export default async function AccountPage() {
     `)
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Failed to fetch account orders:", error);
-    }
-
+        
     const purchases = orders?.filter((order) => order.status === "paid") ?? [];
 
     return (
