@@ -215,7 +215,15 @@ export default async function AccountPage() {
                                                         <dt className="text-xs text-zinc-500">
                                                             Original price
                                                         </dt>
-                                                        
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.original_total_nok !== null
+                                                                ? formatAmount(
+                                                                    Number(order.original_total_nok),
+                                                                    "NOK",
+                                                                )
+                                                                : "Not avaliable"}
+                                                        </dd>
                                                     </div>
                                                 </dl>
                                             </div>
