@@ -225,6 +225,12 @@ export default async function AccountPage() {
                                                                 : "Not avaliable"}
                                                         </dd>
                                                     </div>
+
+                                                    <div>
+                                                        <dt className="text-xs text-zinc-500">
+                                                            Exchange rate
+                                                        </dt>
+                                                    </div>
                                                 </dl>
                                             </div>
                                         </article>
