@@ -184,10 +184,10 @@ export default async function AccountPage() {
                                                     </Link>
 
                                                     <p className="mt-2 text-lg font-semibold text-white">
-                                                        {Number(
-                                                            order.total_amount,
-                                                        ).toFixed(2)}{" "}
-                                                        {order.currency}
+                                                        {formatAmount(
+                                                            Number(order.total_amount),
+                                                            order.currency,
+                                                        )}
                                                     </p>
 
                                                     <p className="mt-1 text-xs text-zinc-600">
