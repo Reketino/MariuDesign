@@ -242,6 +242,12 @@ export default async function AccountPage() {
                                                         <dt className="text-xs text-zinc-500">
                                                             Exchange rate date
                                                         </dt>
+
+                                                        <dd className="mt-1 text-zinc-300">
+                                                            {order.exchange_rate_date
+                                                            ? formatDate(order.exchange_rate_date)
+                                                            : "Not available"}
+                                                        </dd>
                                                     </div>
                                                 </dl>
                                             </div>
