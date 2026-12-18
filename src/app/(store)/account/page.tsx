@@ -195,9 +195,14 @@ export default async function AccountPage() {
                                                     </p>
                                                 </div>
 
-                                                <DownloadProductButton
-                                                    slug={product.slug}
-                                                />
+                                                <span className="
+                                                w-fit rounded-full border border-emerald-500/30 
+                                                bg-emerald-500/10 px-3 py-1 text-xs font-medium 
+                                                text-emerald-300
+                                                "
+                                                >
+                                                    Paid
+                                                </span>
                                             </div>
                                         </article>
                                     )
