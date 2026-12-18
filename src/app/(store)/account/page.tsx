@@ -124,7 +124,7 @@ export default async function AccountPage() {
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">
-                                    Purchases
+                                    Purchase history
                                 </p>
 
                                 <h2 className="mt-2 text-xl font-semibold text-white">
