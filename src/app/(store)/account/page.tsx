@@ -254,7 +254,10 @@ export default async function AccountPage() {
                                                         <dt className="text-xs text-zinc-500">
                                                             Order reference
                                                         </dt>
-                                                        
+
+                                                        <dd className="mt-1 font-mono text-xs text-zinc-400">
+                                                            {order.id}
+                                                        </dd>
                                                     </div>
                                                 </dl>
                                             </div>
