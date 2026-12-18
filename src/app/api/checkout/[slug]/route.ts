@@ -33,7 +33,10 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const currency = body.currency;
+  const currency = 
+  typeof body === "object" && body !== null && "currency" in body
+  ? body.currency
+  : undefined
 
   if (!isCurrency(currency)) {
     return NextResponse.json(
