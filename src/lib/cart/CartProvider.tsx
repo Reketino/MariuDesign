@@ -112,6 +112,19 @@ function saveCart(items: CartItem[]): void {
     notifyListeners();
 }
 
+function subscribe(listeners: () => void): () => void {
+    listeners.add(listeners);
+
+    function handleStorageChange(event: StorageEvent) {
+        if (
+            event.key !== CART_STORAGE_KEY &&
+            event.key !== null
+        ) {
+            return;
+        }
+    }
+}
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
