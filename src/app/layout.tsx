@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 
 import CurrencyProvider from "@/lib/currency/CurrencyProvider";
 import CartProvider from "@/lib/cart/CartProvider";
+
 import {
   DEFAULT_CURRENCY,
   getCurrencyFromCountry,
