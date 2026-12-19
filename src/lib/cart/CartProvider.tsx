@@ -77,6 +77,16 @@ function initializeCart(): void {
         if (!Array.isArray(parsedCart)) {
             return;
         }
+
+        const validateItems = parsedCart.filter(isCartItem);
+
+        cartItems = validateItems.filter(
+            (item, index, array) =>
+                array.findIndex(
+                    (candidate) =>
+                        candidate.productId === item.productId,
+                ) === index,
+        );
     }
 }
 
