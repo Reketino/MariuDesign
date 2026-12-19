@@ -40,4 +40,6 @@ function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
         return false;
     }
+
+    const item = value as Record<string, unknown>;
 }
