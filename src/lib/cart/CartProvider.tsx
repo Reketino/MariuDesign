@@ -171,5 +171,5 @@ export default function CartProvider({
         <CartContext.Provider value={value}>
             {children}
         </CartContext.Provider>
-    )
+    );
 }
