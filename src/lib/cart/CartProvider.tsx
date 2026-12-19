@@ -38,7 +38,7 @@ const EMPTY_CART: CartItem[] = [];
 
 const listeners = new Set<() => void>();
 
-let CartItems: CartItem[] = EMPTY_CART;
+let cartItems: CartItem[] = EMPTY_CART;
 let isInitialized = false;
 
 function isCartItem(value: unknown): value is CartItem {
@@ -87,6 +87,9 @@ function initializeCart(): void {
                         candidate.productId === item.productId,
                 ) === index,
         );
+    } catch (error) {
+        console.error("Failed to restore shopping cart:", error);
+        cartItems = EMPTY_CART;
     }
 }
 
