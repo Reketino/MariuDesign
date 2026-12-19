@@ -101,4 +101,18 @@ export default function CartProvider({
             console.error("Failed to save shopping cart:", error);
         }
     }, [items, isHydrated]);
+
+    const addItem = useCallback((item: CartItem) => {
+        setItems((currentItems) => {
+            const alreadyExists = currentItems.some(
+                (currentItem) => currentItem.productId === item.productId,
+            );
+
+            if (alreadyExists) {
+                return currentItems;
+            }
+
+            return [...currentItems, item];
+        });
+    }, []);
 }
