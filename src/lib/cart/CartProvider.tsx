@@ -33,3 +33,5 @@ type CartProviderProps = {
 };
 
 const CART_STORAGE_KEY = "mariudesign-cart";
+
+const CartContext = createContext<CartContextType | null>(null);
