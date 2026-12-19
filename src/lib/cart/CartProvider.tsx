@@ -32,3 +32,4 @@ type CartProviderProps = {
     children: ReactNode;
 };
 
+const CART_STORAGE_KEY = "mariudesign-cart";
