@@ -59,7 +59,9 @@ function isCartItem(value: unknown): value is CartItem {
 }
 
 function initializeCart(): void {
-    
+    if (isInitialized || typeof window === "undefined") {
+        return;
+    }
 }
 
 export default function CartProvider({
