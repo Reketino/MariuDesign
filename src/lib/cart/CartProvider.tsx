@@ -71,6 +71,8 @@ function initializeCart(): void {
         if (!storedCart) {
             return;
         }
+
+        const parsedCart: unknown = JSON.parse(storedCart);
     }
 }
 
