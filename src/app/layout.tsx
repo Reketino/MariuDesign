@@ -81,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           initialCurrency={initialCurrency}
           exchangeRates={exchangeRates}
         >
+          <CartProvider>
           <Navbar />
 
           <main className="flex-1">
@@ -88,6 +89,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </main>
 
           <Footer />
+          </CartProvider>
         </CurrencyProvider>
       </body>
     </html>
