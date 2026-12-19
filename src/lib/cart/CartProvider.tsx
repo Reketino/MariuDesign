@@ -34,6 +34,8 @@ type CartProviderProps = {
 
 const CART_STORAGE_KEY = "mariudesign-cart";
 
+const EMPTY_CART: CartItem[] = [];
+
 const listeners = new Set<() => void>();
 
 function isCartItem(value: unknown): value is CartItem {
