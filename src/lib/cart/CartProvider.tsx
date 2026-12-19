@@ -143,4 +143,27 @@ export default function CartProvider({
         ),
         [items]
     );
+
+    const value = useMemo(
+        () => ({
+            items,
+            itemCount,
+            totalNOK,
+            isHydrated,
+            addItem,
+            removeItem,
+            clearCart,
+            hasItem,
+        }),
+        [
+            items,
+            itemCount,
+            totalNOK,
+            isHydrated,
+            addItem,
+            removeItem,
+            clearCart,
+            hasItem,
+        ],
+    )
 }
