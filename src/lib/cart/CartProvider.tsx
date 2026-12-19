@@ -34,7 +34,12 @@ type CartProviderProps = {
 
 const CART_STORAGE_KEY = "mariudesign-cart";
 
-const CartContext = createContext<CartContextType | null>(null);
+const EMPTY_CART: CartItem[] = [];
+
+const listeners = new Set<() => void>();
+
+let cartItems: CartItem[] = EMPTY_CART;
+let isInitialized = false;
 
 function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
@@ -51,6 +56,77 @@ function isCartItem(value: unknown): value is CartItem {
         Number.isFinite(item.priceNOK) &&
         item.priceNOK >= 0
     );
+}
+
+function initializeCart(): void {
+    if (isInitialized || typeof window === "undefined") {
+        return;
+    }
+
+    isInitialized = true;
+
+    try {
+        const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        
+        if (!storedCart) {
+            return;
+        }
+
+        const parsedCart: unknown = JSON.parse(storedCart);
+
+        if (!Array.isArray(parsedCart)) {
+            return;
+        }
+
+        const validateItems = parsedCart.filter(isCartItem);
+
+        cartItems = validateItems.filter(
+            (item, index, array) =>
+                array.findIndex(
+                    (candidate) =>
+                        candidate.productId === item.productId,
+                ) === index,
+        );
+    } catch (error) {
+        console.error("Failed to restore shopping cart:", error);
+        cartItems = EMPTY_CART;
+    }
+}
+
+function notifyListeners(): void {
+    listeners.forEach((listeners) => listeners());
+}
+
+function saveCart(items: CartItem[]): void {
+    cartItems = items;
+
+    try {
+        localStorage.setItem(
+            CART_STORAGE_KEY,
+            JSON.stringify(cartItems),
+        );
+    } catch (error) {
+        console.error("Failed to save shopping cart:", error);
+    }
+
+    notifyListeners();
+}
+
+function subscribe(listeners: () => void): () => void {
+    listeners.add(listeners);
+
+    function handleStorageChange(event: StorageEvent) {
+        if (
+            event.key !== CART_STORAGE_KEY &&
+            event.key !== null
+        ) {
+            return;
+        }
+
+        isInitialized = false;
+        initializeCart();
+        notifyListeners();
+    }
 }
 
 export default function CartProvider({
