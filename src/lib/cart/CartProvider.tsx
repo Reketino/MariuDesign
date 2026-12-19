@@ -76,7 +76,7 @@ export default function CartProvider({
                                     candidate.productId === item.productId,
                             ) === index,
                     );
-
+                    
                     setItems(uniqueItems);
                 }
             }
