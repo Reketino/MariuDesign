@@ -58,6 +58,10 @@ function isCartItem(value: unknown): value is CartItem {
     );
 }
 
+function initializeCart(): void {
+    
+}
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
