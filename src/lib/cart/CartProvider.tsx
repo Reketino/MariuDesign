@@ -42,4 +42,13 @@ function isCartItem(value: unknown): value is CartItem {
     }
 
     const item = value as Record<string, unknown>;
+
+    return (
+        typeof item.productId === "string" &&
+        typeof item.slug === "string" && 
+        typeof item.title === "string" &&
+        typeof item.priceNOK === "number" &&
+        Number.isFinite(item.priceNOK) &&
+        item.priceNOK >= 0
+    );
 }
