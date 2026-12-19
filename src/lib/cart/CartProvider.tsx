@@ -64,6 +64,10 @@ function initializeCart(): void {
     }
 
     isInitialized = true;
+
+    try {
+        const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+    }
 }
 
 export default function CartProvider({
