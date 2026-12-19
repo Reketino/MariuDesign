@@ -76,7 +76,7 @@ export default function CartProvider({
                                     candidate.productId === item.productId,
                             ) === index,
                     );
-                    
+
                     setItems(uniqueItems);
                 }
             }
@@ -86,4 +86,10 @@ export default function CartProvider({
             setIsHydrated(true);
         }
     }, []);
+
+    useEffect(() => {
+        if (!isHydrated) {
+            return;
+        }
+    })
 }
