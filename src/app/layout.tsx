@@ -82,13 +82,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           exchangeRates={exchangeRates}
         >
           <CartProvider>
-          <Navbar />
+            <Navbar />
 
-          <main className="flex-1">
-            {children}
-          </main>
+            <main className="flex-1">
+              {children}
+            </main>
 
-          <Footer />
+            <Footer />
           </CartProvider>
         </CurrencyProvider>
       </body>
