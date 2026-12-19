@@ -91,5 +91,14 @@ export default function CartProvider({
         if (!isHydrated) {
             return;
         }
-    })
+
+        try {
+            localStorage.setItem(
+                CART_STORAGE_KEY,
+                JSON.stringify(items),
+            );
+        } catch (error) {
+            console.error("Failed to save shopping cart:", error);
+        }
+    }, [items, isHydrated]);
 }
