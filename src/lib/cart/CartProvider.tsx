@@ -108,6 +108,8 @@ function saveCart(items: CartItem[]): void {
     } catch (error) {
         console.error("Failed to save shopping cart:", error);
     }
+
+    notifyListeners();
 }
 
 export default function CartProvider({
