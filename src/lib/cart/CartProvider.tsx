@@ -127,6 +127,8 @@ function subscribe(listeners: () => void): () => void {
         initializeCart();
         notifyListeners();
     }
+
+    window.addEventListener("storage", );
 }
 
 export default function CartProvider({
