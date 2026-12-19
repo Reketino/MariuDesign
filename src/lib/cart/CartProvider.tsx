@@ -93,6 +93,10 @@ function initializeCart(): void {
     }
 }
 
+function notifyListeners(): void {
+    listeners.forEach((listeners) => listeners());
+}
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
