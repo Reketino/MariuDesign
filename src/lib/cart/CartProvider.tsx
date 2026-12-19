@@ -27,3 +27,8 @@ type CartContextType = {
     clearCart: () => void;
     hasItem: (productId: string) => boolean;
 };
+
+type CartProviderProps = {
+    children: ReactNode;
+};
+
