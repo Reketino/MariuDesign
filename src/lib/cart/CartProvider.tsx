@@ -25,4 +25,5 @@ type CartContextType = {
     addItem: (item: CartItem) => void;
     removeItem: (productId: string) => void;
     clearCart: () => void;
-}
+    hasItem: (productId: string) => boolean;
+};
