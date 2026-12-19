@@ -57,4 +57,5 @@ export default function CartProvider({
     children,
 }: CartProviderProps) {
     const [items, setItems] = useState<CartItem[]>([]);
+    const [isHydrated, setIsHydrated] = useState(false);
 }
