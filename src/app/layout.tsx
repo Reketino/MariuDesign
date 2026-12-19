@@ -6,7 +6,9 @@ import "./globals.css";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
 import CurrencyProvider from "@/lib/currency/CurrencyProvider";
+import CartProvider from "@/lib/cart/CartProvider";
 
 import {
   DEFAULT_CURRENCY,
@@ -79,13 +81,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           initialCurrency={initialCurrency}
           exchangeRates={exchangeRates}
         >
-          <Navbar />
+          <CartProvider>
+            <Navbar />
 
-          <main className="flex-1">
-            {children}
-          </main>
+            <main className="flex-1">
+              {children}
+            </main>
 
-          <Footer />
+            <Footer />
+          </CartProvider>
         </CurrencyProvider>
       </body>
     </html>
