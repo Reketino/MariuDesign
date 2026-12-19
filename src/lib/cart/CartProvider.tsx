@@ -65,20 +65,25 @@ export default function CartProvider({
 
             if (storedCart) {
                 const parsedCart: unknown = JSON.parse(storedCart);
-            }
 
-            if (Array.isArray(parsedCart)) {
-                const validItems = parsedCart.filter(isCartItem);
+                if (Array.isArray(parsedCart)) {
+                    const validItems = parsedCart.filter(isCartItem);
 
-                const uniqueItems = validItems.filter(
-                    (item, index, array) =>
-                        array.findIndex(
-                            (candidate) =>
-                                candidate.productId === item.productId,
-                        ) === index,
-                );
-                setItems(uniqueItems);
+                    const uniqueItems = validItems.filter(
+                        (item, index, array) =>
+                            array.findIndex(
+                                (candidate) =>
+                                    candidate.productId === item.productId,
+                            ) === index,
+                    );
+
+                    setItems(uniqueItems);
+                }
             }
+        } catch (error) {
+            console.error("Failed to restore shopping cart:", error);
+        } finally {
+            setIsHydrated(true);
         }
-    })
+    }, []);
 }
