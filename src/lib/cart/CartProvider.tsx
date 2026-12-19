@@ -62,6 +62,8 @@ function initializeCart(): void {
     if (isInitialized || typeof window === "undefined") {
         return;
     }
+
+    isInitialized = true;
 }
 
 export default function CartProvider({
