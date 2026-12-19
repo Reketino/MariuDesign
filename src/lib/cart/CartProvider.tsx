@@ -123,4 +123,8 @@ export default function CartProvider({
             ),
         );
     }, []);
+
+    const clearCart = useCallback(() => {
+        setItems([]);
+    }, []);
 }
