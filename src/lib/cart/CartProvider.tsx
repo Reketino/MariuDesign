@@ -62,6 +62,10 @@ export default function CartProvider({
     useEffect(() => {
         try {
             const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+            if (storedCart) {
+                const parsedCart: unknown = JSON.parse(storedCart);
+            }
         }
     })
 }
