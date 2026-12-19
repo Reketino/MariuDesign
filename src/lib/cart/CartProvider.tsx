@@ -52,3 +52,9 @@ function isCartItem(value: unknown): value is CartItem {
         item.priceNOK >= 0
     );
 }
+
+export default function CartProvider({
+    children,
+}: CartProviderProps) {
+    
+}
