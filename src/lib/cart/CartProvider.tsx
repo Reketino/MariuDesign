@@ -58,4 +58,10 @@ export default function CartProvider({
 }: CartProviderProps) {
     const [items, setItems] = useState<CartItem[]>([]);
     const [isHydrated, setIsHydrated] = useState(false);
+
+    useEffect(() => {
+        try {
+            const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        }
+    })
 }
