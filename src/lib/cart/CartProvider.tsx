@@ -175,5 +175,5 @@ export default function CartProvider({
 }
 
 export function useCart() {
-    
+    const context = useContext(CartContext);
 }
