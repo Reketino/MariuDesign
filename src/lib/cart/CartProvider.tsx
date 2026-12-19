@@ -99,6 +99,15 @@ function notifyListeners(): void {
 
 function saveCart(items: CartItem[]): void {
     cartItems = items;
+
+    try {
+        localStorage.setItem(
+            CART_STORAGE_KEY,
+            JSON.stringify(cartItems),
+        );
+    } catch (error) {
+        console.error("Failed to save shopping cart:", error);
+    }
 }
 
 export default function CartProvider({
