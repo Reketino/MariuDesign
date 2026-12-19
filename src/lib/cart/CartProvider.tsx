@@ -122,6 +122,10 @@ function subscribe(listeners: () => void): () => void {
         ) {
             return;
         }
+
+        isInitialized = false;
+        initializeCart();
+        notifyListeners();
     }
 }
 
