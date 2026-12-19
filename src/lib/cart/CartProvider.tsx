@@ -67,6 +67,10 @@ function initializeCart(): void {
 
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        
+        if (!storedCart) {
+            return;
+        }
     }
 }
 
