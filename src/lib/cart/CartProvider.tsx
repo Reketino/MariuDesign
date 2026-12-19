@@ -121,6 +121,6 @@ export default function CartProvider({
             currentItems.filter(
                 (item) => item.productId !== productId,
             ),
-        )
+        );
     }, []);
 }
