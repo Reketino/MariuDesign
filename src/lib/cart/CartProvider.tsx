@@ -133,4 +133,6 @@ export default function CartProvider({
             items.some((item) => item.productId === productId),
         [items],
     );
+
+    const itemCount = items.length;
 }
