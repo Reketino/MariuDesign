@@ -56,5 +56,5 @@ function isCartItem(value: unknown): value is CartItem {
 export default function CartProvider({
     children,
 }: CartProviderProps) {
-    
+    const [items, setItems] = useState<CartItem[]>([]);
 }
