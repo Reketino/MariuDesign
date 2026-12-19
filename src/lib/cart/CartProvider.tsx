@@ -16,3 +16,13 @@ export type CartItem = {
     title: string;
     priceNOK: number;
 };
+
+type CartContextType = {
+    items: CartItem[];
+    itemCount: number;
+    totalNOK: number;
+    isHydrated: boolean;
+    addItem: (item: CartItem) => void;
+    removeItem: (productId: string) => void;
+    clearCart: () => void;
+}
