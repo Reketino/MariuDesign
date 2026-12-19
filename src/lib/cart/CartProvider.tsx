@@ -34,7 +34,7 @@ type CartProviderProps = {
 
 const CART_STORAGE_KEY = "mariudesign-cart";
 
-const CartContext = createContext<CartContextType | null>(null);
+const listeners = new Set<() => void>();
 
 function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
