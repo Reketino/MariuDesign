@@ -97,6 +97,10 @@ function notifyListeners(): void {
     listeners.forEach((listeners) => listeners());
 }
 
+function saveCart(items: CartItem[]): void {
+    cartItems = items;
+}
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
