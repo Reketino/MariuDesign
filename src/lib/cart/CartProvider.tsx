@@ -115,4 +115,12 @@ export default function CartProvider({
             return [...currentItems, item];
         });
     }, []);
+
+    const removeItem = useCallback((productId: string) => {
+        setItems((currentItems) =>
+            currentItems.filter(
+                (item) => item.productId !== productId,
+            ),
+        )
+    }, []);
 }
