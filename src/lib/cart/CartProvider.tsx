@@ -38,6 +38,9 @@ const EMPTY_CART: CartItem[] = [];
 
 const listeners = new Set<() => void>();
 
+let CartItems: CartItem[] = EMPTY_CART;
+let isInitialized = false;
+
 function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
         return false;
