@@ -173,3 +173,7 @@ export default function CartProvider({
         </CartContext.Provider>
     );
 }
+
+export function useCart() {
+    
+}
