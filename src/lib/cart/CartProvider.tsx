@@ -47,8 +47,6 @@ const SERVER_SNAPSHOT: CartSnapshot = {
 
 const listeners = new Set<() => void>();
 
-let cartItems: CartItem[] = EMPTY_CART;
-let isInitialized = false;
 
 function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
