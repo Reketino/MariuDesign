@@ -35,6 +35,11 @@ const CART_STORAGE_KEY = "mariudesign-cart";
 
 const EMPTY_CART: CartItem[] = [];
 
+const SERVER_SNAPSHOT: CartSnapshot = {
+    items: EMPTY_CART,
+    isHydrated: false,
+};
+
 const listeners = new Set<() => void>();
 
 let cartItems: CartItem[] = EMPTY_CART;
