@@ -46,6 +46,7 @@ const SERVER_SNAPSHOT: CartSnapshot = {
 };
 
 let CartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
+let isInitialized = false;
 
 const listeners = new Set<() => void>();
 
