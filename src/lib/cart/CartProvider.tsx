@@ -128,7 +128,7 @@ function subscribe(listeners: () => void): () => void {
         notifyListeners();
     }
 
-    window.addEventListener("storage", );
+    window.addEventListener("storage", handleStorageChange);
 }
 
 export default function CartProvider({
