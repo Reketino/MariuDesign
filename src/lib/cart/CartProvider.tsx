@@ -141,7 +141,9 @@ function getSnapShot(): CartItem[] {
     return cartItems;
 }
 
-
+function getServerSnapshot(): CartItem[] {
+    return EMPTY_CART;
+}
 
 export default function CartProvider({
     children,
