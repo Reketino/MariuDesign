@@ -169,7 +169,7 @@ export default function CartProvider({
         }
 
         saveCart([...cartItems, item]);
-    })
+    }, []);
 
     useEffect(() => {
         try {
