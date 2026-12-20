@@ -188,6 +188,14 @@ export default function CartProvider({
     );
 
     const itemCount = items.length;
+
+    const totalNok = useMemo(
+        () => items.reduce(
+            (total, item) => total + item.priceNOK,
+            0,
+        ),
+        [items],
+    );
     useEffect(() => {
         try {
             const storedCart = localStorage.getItem(CART_STORAGE_KEY);
