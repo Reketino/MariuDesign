@@ -132,8 +132,7 @@ function subscribe(listener: () => void): () => void {
 
     return () => {
         listeners.delete(listener)
-        initializeCart();
-        notifyListeners();
+        window.removeEventListener("storage", handleStorageChange);
     }
 }
 
