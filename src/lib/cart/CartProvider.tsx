@@ -112,8 +112,8 @@ function saveCart(items: CartItem[]): void {
     notifyListeners();
 }
 
-function subscribe(listeners: () => void): () => void {
-    listeners.add(listeners);
+function subscribe(listener: () => void): () => void {
+    listeners.add(listener);
 
     function handleStorageChange(event: StorageEvent) {
         if (
@@ -129,6 +129,10 @@ function subscribe(listeners: () => void): () => void {
     }
 
     window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+        listeners.delete(listener)
+    }
 }
 
 export default function CartProvider({
