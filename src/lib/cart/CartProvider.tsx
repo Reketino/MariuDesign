@@ -7,6 +7,7 @@ import {
     useEffect,
     useMemo,
     useState,
+    useSyncExternalStore,
     type ReactNode,
 } from "react";
 
@@ -150,7 +151,11 @@ const CartContext = createContext<CartContextType | null>(null);
 export default function CartProvider({
     children,
 }: CartProviderProps) {
-    const [items, setItems] = useState<CartItem[]>([]);
+    const items = useSyncExternalStore(
+        subscribe,
+        getSnapShot,
+        getServerSnapshot
+    );
 
 
     useEffect(() => {
