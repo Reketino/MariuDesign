@@ -16,6 +16,10 @@ export type CartItem = {
     priceNOK: number;
 };
 
+type CartSnapshot = {
+    items: CartItem[];
+}
+
 type CartContextType = {
     items: CartItem[];
     itemCount: number;
