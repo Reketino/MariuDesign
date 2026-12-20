@@ -94,6 +94,10 @@ function parseCart(value: string | null): CartItem[] {
     }
 }
 
+function notifyListeners(): void {
+    
+}
+
 function initializeCart(): void {
     if (isInitialized || typeof window === "undefined") {
         return;
