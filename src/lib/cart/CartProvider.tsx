@@ -171,6 +171,10 @@ export default function CartProvider({
         saveCart([...cartItems, item]);
     }, []);
 
+    const removeItem = useCallback((productId: string) => {
+        initializeCart();
+    })
+
     useEffect(() => {
         try {
             const storedCart = localStorage.getItem(CART_STORAGE_KEY);
