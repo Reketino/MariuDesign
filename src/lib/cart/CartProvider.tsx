@@ -187,6 +187,7 @@ export default function CartProvider({
         [items],
     );
 
+    const itemCount = items.length;
     useEffect(() => {
         try {
             const storedCart = localStorage.getItem(CART_STORAGE_KEY);
