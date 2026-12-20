@@ -157,6 +157,10 @@ export default function CartProvider({
         getServerSnapshot
     );
 
+    const addItem = useCallback((item: CartItem) => {
+        initializeCart();
+        
+    })
 
     useEffect(() => {
         try {
