@@ -167,6 +167,8 @@ export default function CartProvider({
         if (alreadyExists) {
             return;
         }
+
+        saveCart([...cartItems, item]);
     })
 
     useEffect(() => {
