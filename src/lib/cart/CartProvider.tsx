@@ -72,7 +72,23 @@ function parseCart(value: string | null): CartItem[] {
     if (!value) {
         return EMPTY_CART;
     }
-    
+
+    try {
+        const parsed: unknown = JSON.parse(value);
+
+        if (!Array.isArray(parsed)) {
+            return EMPTY_CART;
+        }
+
+        const validItems = parsed.filter(isCartItem);
+
+        return validItems.filter(
+            (item, index, items) =>
+                items.findIndex(
+                    (candidate) => candidate.productId === item.productId,
+                ) === index
+        );
+    }
 }
 
 function initializeCart(): void {
