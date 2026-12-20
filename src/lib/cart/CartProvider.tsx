@@ -181,6 +181,11 @@ export default function CartProvider({
         saveCart(updatedItems);
     }, []);
 
+    const clearCart = useCallback(() => {
+        initializeCart();
+        saveCart([]);
+    }, []);
+
     const hasItem = useCallback(
         (productId: string) => 
             items.some((item) => item.productId === productId),
