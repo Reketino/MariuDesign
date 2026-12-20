@@ -66,7 +66,7 @@ function initializeCart(): void {
 
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-        
+
         if (!storedCart) {
             return;
         }
@@ -185,7 +185,7 @@ export default function CartProvider({
     }, []);
 
     const hasItem = useCallback(
-        (productId: string) => 
+        (productId: string) =>
             items.some((item) => item.productId === productId),
         [items],
     );
