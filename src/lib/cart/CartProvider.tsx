@@ -178,7 +178,7 @@ export default function CartProvider({
             (item) => item.productId !== productId,
         );
 
-        
+        saveCart(updatedItems);
     })
 
     useEffect(() => {
