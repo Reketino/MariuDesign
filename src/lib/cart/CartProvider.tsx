@@ -4,9 +4,8 @@ import {
     createContext,
     useCallback,
     useContext,
-    useEffect,
     useMemo,
-    useState,
+    useSyncExternalStore,
     type ReactNode,
 } from "react";
 
@@ -16,6 +15,11 @@ export type CartItem = {
     title: string;
     priceNOK: number;
 };
+
+type CartSnapshot = {
+    items: CartItem[];
+    isHydrated: boolean;
+}
 
 type CartContextType = {
     items: CartItem[];
@@ -36,10 +40,16 @@ const CART_STORAGE_KEY = "mariudesign-cart";
 
 const EMPTY_CART: CartItem[] = [];
 
+const SERVER_SNAPSHOT: CartSnapshot = {
+    items: EMPTY_CART,
+    isHydrated: false,
+};
+
+let CartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
+let isInitialized = false;
+
 const listeners = new Set<() => void>();
 
-let cartItems: CartItem[] = EMPTY_CART;
-let isInitialized = false;
 
 function isCartItem(value: unknown): value is CartItem {
     if (typeof value !== "object" || value === null) {
@@ -58,6 +68,32 @@ function isCartItem(value: unknown): value is CartItem {
     );
 }
 
+function parseCart(value: string | null): CartItem[] {
+    if (!value) {
+        return EMPTY_CART;
+    }
+
+    try {
+        const parsed: unknown = JSON.parse(value);
+
+        if (!Array.isArray(parsed)) {
+            return EMPTY_CART;
+        }
+
+        const validItems = parsed.filter(isCartItem);
+
+        return validItems.filter(
+            (item, index, items) =>
+                items.findIndex(
+                    (candidate) => candidate.productId === item.productId,
+                ) === index
+        );
+    } catch (error) {
+        console.error("Failed to parse shopping cart:", error);
+        return EMPTY_CART;
+    }
+}
+
 function initializeCart(): void {
     if (isInitialized || typeof window === "undefined") {
         return;
@@ -67,7 +103,7 @@ function initializeCart(): void {
 
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-        
+
         if (!storedCart) {
             return;
         }
@@ -112,8 +148,8 @@ function saveCart(items: CartItem[]): void {
     notifyListeners();
 }
 
-function subscribe(listeners: () => void): () => void {
-    listeners.add(listeners);
+function subscribe(listener: () => void): () => void {
+    listeners.add(listener);
 
     function handleStorageChange(event: StorageEvent) {
         if (
@@ -128,82 +164,61 @@ function subscribe(listeners: () => void): () => void {
         notifyListeners();
     }
 
-    window.addEventListener("storage", );
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+        listeners.delete(listener)
+        window.removeEventListener("storage", handleStorageChange);
+    };
 }
+
+function getSnapShot(): CartItem[] {
+    initializeCart();
+    return cartItems;
+}
+
+function getServerSnapshot(): CartItem[] {
+    return EMPTY_CART;
+}
+
+const CartContext = createContext<CartContextType | null>(null);
 
 export default function CartProvider({
     children,
 }: CartProviderProps) {
-    const [items, setItems] = useState<CartItem[]>([]);
-    const [isHydrated, setIsHydrated] = useState(false);
+    const items = useSyncExternalStore(
+        subscribe,
+        getSnapShot,
+        getServerSnapshot
+    );
 
-    useEffect(() => {
-        try {
-            const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+    const addItem = useCallback((item: CartItem) => {
+        initializeCart();
 
-            if (storedCart) {
-                const parsedCart: unknown = JSON.parse(storedCart);
+        const alreadyExists = cartItems.some(
+            (currentItem) => currentItem.productId === item.productId,
+        );
 
-                if (Array.isArray(parsedCart)) {
-                    const validItems = parsedCart.filter(isCartItem);
-
-                    const uniqueItems = validItems.filter(
-                        (item, index, array) =>
-                            array.findIndex(
-                                (candidate) =>
-                                    candidate.productId === item.productId,
-                            ) === index,
-                    );
-
-                    setItems(uniqueItems);
-                }
-            }
-        } catch (error) {
-            console.error("Failed to restore shopping cart:", error);
-        } finally {
-            setIsHydrated(true);
-        }
-    }, []);
-
-    useEffect(() => {
-        if (!isHydrated) {
+        if (alreadyExists) {
             return;
         }
 
-        try {
-            localStorage.setItem(
-                CART_STORAGE_KEY,
-                JSON.stringify(items),
-            );
-        } catch (error) {
-            console.error("Failed to save shopping cart:", error);
-        }
-    }, [items, isHydrated]);
-
-    const addItem = useCallback((item: CartItem) => {
-        setItems((currentItems) => {
-            const alreadyExists = currentItems.some(
-                (currentItem) => currentItem.productId === item.productId,
-            );
-
-            if (alreadyExists) {
-                return currentItems;
-            }
-
-            return [...currentItems, item];
-        });
+        saveCart([...cartItems, item]);
     }, []);
 
     const removeItem = useCallback((productId: string) => {
-        setItems((currentItems) =>
-            currentItems.filter(
-                (item) => item.productId !== productId,
-            ),
+        initializeCart();
+
+        const updatedItems = cartItems.filter(
+            (item) => item.productId !== productId,
         );
+
+        saveCart(updatedItems);
     }, []);
 
     const clearCart = useCallback(() => {
-        setItems([]);
+        initializeCart();
+        saveCart([]);
     }, []);
 
     const hasItem = useCallback(
@@ -219,7 +234,7 @@ export default function CartProvider({
             (total, item) => total + item.priceNOK,
             0,
         ),
-        [items]
+        [items],
     );
 
     const value = useMemo(
@@ -227,7 +242,7 @@ export default function CartProvider({
             items,
             itemCount,
             totalNOK,
-            isHydrated,
+            isHydrated: true,
             addItem,
             removeItem,
             clearCart,
@@ -237,7 +252,6 @@ export default function CartProvider({
             items,
             itemCount,
             totalNOK,
-            isHydrated,
             addItem,
             removeItem,
             clearCart,
