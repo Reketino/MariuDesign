@@ -68,6 +68,13 @@ function isCartItem(value: unknown): value is CartItem {
     );
 }
 
+function parseCart(value: string | null): CartItem[] {
+    if (!value) {
+        return EMPTY_CART;
+    }
+    
+}
+
 function initializeCart(): void {
     if (isInitialized || typeof window === "undefined") {
         return;
