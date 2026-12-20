@@ -159,7 +159,10 @@ export default function CartProvider({
 
     const addItem = useCallback((item: CartItem) => {
         initializeCart();
-        
+
+        const alreadyExists = cartItems.some(
+            (currentItem) => currentItem.productId === item.productId,
+        );
     })
 
     useEffect(() => {
