@@ -181,6 +181,12 @@ export default function CartProvider({
         saveCart(updatedItems);
     }, []);
 
+    const hasItem = useCallback(
+        (productId: string) => 
+            items.some((item) => item.productId === productId),
+        [items],
+    );
+
     useEffect(() => {
         try {
             const storedCart = localStorage.getItem(CART_STORAGE_KEY);
