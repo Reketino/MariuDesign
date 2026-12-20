@@ -163,6 +163,10 @@ export default function CartProvider({
         const alreadyExists = cartItems.some(
             (currentItem) => currentItem.productId === item.productId,
         );
+
+        if (alreadyExists) {
+            return;
+        }
     })
 
     useEffect(() => {
