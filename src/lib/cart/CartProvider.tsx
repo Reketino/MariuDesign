@@ -173,6 +173,12 @@ export default function CartProvider({
 
     const removeItem = useCallback((productId: string) => {
         initializeCart();
+
+        const updatedItems = cartItems.filter(
+            (item) => item.productId !== productId,
+        );
+
+        
     })
 
     useEffect(() => {
