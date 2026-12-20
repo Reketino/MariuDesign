@@ -18,6 +18,7 @@ export type CartItem = {
 
 type CartSnapshot = {
     items: CartItem[];
+    isHydrated: boolean;
 }
 
 type CartContextType = {
