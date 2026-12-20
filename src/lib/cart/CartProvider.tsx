@@ -145,6 +145,8 @@ function getServerSnapshot(): CartItem[] {
     return EMPTY_CART;
 }
 
+const CartContext = createContext<CartContextType | null>(null);
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
