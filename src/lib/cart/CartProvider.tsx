@@ -45,6 +45,8 @@ const SERVER_SNAPSHOT: CartSnapshot = {
     isHydrated: false,
 };
 
+let CartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
+
 const listeners = new Set<() => void>();
 
 
