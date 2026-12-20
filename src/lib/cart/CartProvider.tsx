@@ -136,6 +136,13 @@ function subscribe(listener: () => void): () => void {
     };
 }
 
+function getSnapShot(): CartItem[] {
+    initializeCart();
+    return cartItems;
+}
+
+
+
 export default function CartProvider({
     children,
 }: CartProviderProps) {
