@@ -133,7 +133,7 @@ function subscribe(listener: () => void): () => void {
     return () => {
         listeners.delete(listener)
         window.removeEventListener("storage", handleStorageChange);
-    }
+    };
 }
 
 export default function CartProvider({
