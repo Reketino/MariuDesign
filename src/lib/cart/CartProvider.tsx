@@ -196,97 +196,13 @@ export default function CartProvider({
         ),
         [items],
     );
-    useEffect(() => {
-        try {
-            const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-
-            if (storedCart) {
-                const parsedCart: unknown = JSON.parse(storedCart);
-
-                if (Array.isArray(parsedCart)) {
-                    const validItems = parsedCart.filter(isCartItem);
-
-                    const uniqueItems = validItems.filter(
-                        (item, index, array) =>
-                            array.findIndex(
-                                (candidate) =>
-                                    candidate.productId === item.productId,
-                            ) === index,
-                    );
-
-                    setItems(uniqueItems);
-                }
-            }
-        } catch (error) {
-            console.error("Failed to restore shopping cart:", error);
-        } finally {
-            setIsHydrated(true);
-        }
-    }, []);
-
-    useEffect(() => {
-        if (!isHydrated) {
-            return;
-        }
-
-        try {
-            localStorage.setItem(
-                CART_STORAGE_KEY,
-                JSON.stringify(items),
-            );
-        } catch (error) {
-            console.error("Failed to save shopping cart:", error);
-        }
-    }, [items, isHydrated]);
-
-    const addItem = useCallback((item: CartItem) => {
-        setItems((currentItems) => {
-            const alreadyExists = currentItems.some(
-                (currentItem) => currentItem.productId === item.productId,
-            );
-
-            if (alreadyExists) {
-                return currentItems;
-            }
-
-            return [...currentItems, item];
-        });
-    }, []);
-
-    const removeItem = useCallback((productId: string) => {
-        setItems((currentItems) =>
-            currentItems.filter(
-                (item) => item.productId !== productId,
-            ),
-        );
-    }, []);
-
-    const clearCart = useCallback(() => {
-        setItems([]);
-    }, []);
-
-    const hasItem = useCallback(
-        (productId: string) =>
-            items.some((item) => item.productId === productId),
-        [items],
-    );
-
-    const itemCount = items.length;
-
-    const totalNOK = useMemo(
-        () => items.reduce(
-            (total, item) => total + item.priceNOK,
-            0,
-        ),
-        [items]
-    );
 
     const value = useMemo(
         () => ({
             items,
             itemCount,
             totalNOK,
-            isHydrated,
+            isHydrated: true,
             addItem,
             removeItem,
             clearCart,
