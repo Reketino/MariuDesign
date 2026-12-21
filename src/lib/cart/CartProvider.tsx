@@ -158,12 +158,6 @@ function saveCart(items: CartItem[]): void {
         updateSnapShot(items);
     }
 
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-        listeners.delete(listener)
-        window.removeEventListener("storage", handleStorageChange);
-    };
 
 
 function getSnapShot(): CartItem[] {
