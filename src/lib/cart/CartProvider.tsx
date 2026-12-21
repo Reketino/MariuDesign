@@ -175,9 +175,9 @@ function saveCart(items: CartItem[]): void {
             }
         };
     }
-function getSnapShot(): CartItem[] {
-    initializeCart();
-    return cartItems;
+
+function getSnapShot(): CartSnapshot[] {
+    return cartSnapshot;
 }
 
 function getServerSnapshot(): CartItem[] {
