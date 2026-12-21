@@ -247,7 +247,7 @@ export default function CartProvider({
             items,
             itemCount,
             totalNOK,
-            isHydrated: true,
+            isHydrated,
             addItem,
             removeItem,
             clearCart,
