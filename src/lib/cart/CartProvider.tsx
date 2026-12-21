@@ -176,7 +176,7 @@ function saveCart(items: CartItem[]): void {
         };
     }
 
-function getSnapShot(): CartSnapshot[] {
+function getSnapshot(): CartSnapshot {
     return cartSnapshot;
 }
 
