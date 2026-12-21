@@ -20,4 +20,6 @@ export default function AddToCartButton({
         hasItem,
         isHydrated,
     } = useCart();
+
+    const alreadyInCart = isHydrated && hasItem(productId);
 }
