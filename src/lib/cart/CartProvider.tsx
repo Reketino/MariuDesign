@@ -117,30 +117,6 @@ function initializeCart(): void {
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
         const items = parseCart(storedCart);
-
-        if (!storedCart) {
-            return;
-        }
-
-        const parsedCart: unknown = JSON.parse(storedCart);
-
-        if (!Array.isArray(parsedCart)) {
-            return;
-        }
-
-        const validateItems = parsedCart.filter(isCartItem);
-
-        cartItems = validateItems.filter(
-            (item, index, array) =>
-                array.findIndex(
-                    (candidate) =>
-                        candidate.productId === item.productId,
-                ) === index,
-        );
-    } catch (error) {
-        console.error("Failed to restore shopping cart:", error);
-        cartItems = EMPTY_CART;
-    }
 }
 
 function saveCart(items: CartItem[]): void {
