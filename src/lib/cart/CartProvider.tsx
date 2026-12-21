@@ -191,7 +191,7 @@ export default function CartProvider({
 }: CartProviderProps) {
     const snapshot = useSyncExternalStore(
         subscribe,
-        getSnapShot,
+        getSnapshot,
         getServerSnapshot,
     );
 
