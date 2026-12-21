@@ -142,7 +142,7 @@ function saveCart(items: CartItem[]): void {
         console.error("Failed to save shopping cart:", error);
     }
 
-    notifyListeners();
+    updateSnapShot(items);
 }
 
 function subscribe(listener: () => void): () => void {
