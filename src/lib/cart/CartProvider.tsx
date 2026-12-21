@@ -163,8 +163,8 @@ function saveCart(items: CartItem[]): void {
 
         listeners.add(listener);
 
-        if (listeners.size === 0 && typeof window !== "undefined") {
-            
+        if (listeners.size === 1 && typeof window !== "undefined") {
+            window.addEventListener("storage", handleStorageChange);
         }
     }
 function getSnapShot(): CartItem[] {
