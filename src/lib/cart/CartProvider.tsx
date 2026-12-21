@@ -95,7 +95,7 @@ function parseCart(value: string | null): CartItem[] {
 }
 
 function notifyListeners(): void {
-    
+    listeners.forEach((listener) => listener());
 }
 
 function initializeCart(): void {
