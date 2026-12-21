@@ -180,8 +180,8 @@ function getSnapShot(): CartSnapshot[] {
     return cartSnapshot;
 }
 
-function getServerSnapshot(): CartItem[] {
-    return EMPTY_CART;
+function getServerSnapshot(): CartSnapshot {
+    return SERVER_SNAPSHOT;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
