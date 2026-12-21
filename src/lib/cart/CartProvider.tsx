@@ -162,6 +162,10 @@ function saveCart(items: CartItem[]): void {
         initializeCart();
 
         listeners.add(listener);
+
+        if (listeners.size === 0 && typeof window !== "undefined") {
+            
+        }
     }
 function getSnapShot(): CartItem[] {
     initializeCart();
