@@ -24,7 +24,6 @@ type ProductPageData = {
     }[] | null;
 
     product_images: ProductImage[] | null;
-
     product_prices: {
         id: string;
         product_id: string;
