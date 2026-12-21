@@ -168,12 +168,12 @@ function saveCart(items: CartItem[]): void {
         }
 
         return () => {
-            listener.delete(listener);
+            listeners.delete(listener);
             
-            if (listener.size === 0 typeof window !== "undefined") {
+            if (listeners.size === 0 && typeof window !== "undefined") {
                 window.removeEventListener("storage", handleStorageChange);
             }
-        }
+        };
     }
 function getSnapShot(): CartItem[] {
     initializeCart();
