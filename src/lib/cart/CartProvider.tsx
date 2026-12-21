@@ -160,6 +160,8 @@ function saveCart(items: CartItem[]): void {
 
     function subscribe(listener: () => void): () => void {
         initializeCart();
+
+        listeners.add(listener);
     }
 function getSnapShot(): CartItem[] {
     initializeCart();
