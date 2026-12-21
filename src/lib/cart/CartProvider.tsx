@@ -122,14 +122,14 @@ function initializeCart(): void {
             items,
             isHydrated: true,
         };
-} catch (error) {
-    console.error("Failed to restore shopping cart:", error);
+    } catch (error) {
+        console.error("Failed to restore shopping cart:", error);
 
-    cartSnapshot = {
-        items: EMPTY_CART,
-        isHydrated: true,
-    };
-}
+        cartSnapshot = {
+            items: EMPTY_CART,
+            isHydrated: true,
+        };
+    }
 }
 
 function saveCart(items: CartItem[]): void {
@@ -145,36 +145,36 @@ function saveCart(items: CartItem[]): void {
     updateSnapShot(items);
 }
 
-    function handleStorageChange(event: StorageEvent): void {
-        if (
-            event.key !== CART_STORAGE_KEY &&
-            event.key !== null
-        ) {
-            return;
-        }
-        const items = parseCart(event.newValue);
+function handleStorageChange(event: StorageEvent): void {
+    if (
+        event.key !== CART_STORAGE_KEY &&
+        event.key !== null
+    ) {
+        return;
+    }
+    const items = parseCart(event.newValue);
 
-        isInitialized = false;
-        updateSnapShot(items);
+    isInitialized = false;
+    updateSnapShot(items);
+}
+
+function subscribe(listener: () => void): () => void {
+    initializeCart();
+
+    listeners.add(listener);
+
+    if (listeners.size === 1 && typeof window !== "undefined") {
+        window.addEventListener("storage", handleStorageChange);
     }
 
-    function subscribe(listener: () => void): () => void {
-        initializeCart();
+    return () => {
+        listeners.delete(listener);
 
-        listeners.add(listener);
-
-        if (listeners.size === 1 && typeof window !== "undefined") {
-            window.addEventListener("storage", handleStorageChange);
+        if (listeners.size === 0 && typeof window !== "undefined") {
+            window.removeEventListener("storage", handleStorageChange);
         }
-
-        return () => {
-            listeners.delete(listener);
-            
-            if (listeners.size === 0 && typeof window !== "undefined") {
-                window.removeEventListener("storage", handleStorageChange);
-            }
-        };
-    }
+    };
+}
 
 function getSnapshot(): CartSnapshot {
     return cartSnapshot;
