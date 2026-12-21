@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "../../lib/cart/CartProvider";
+import { useCart } from "../../../lib/cart/CartProvider";
 
 type AddToCartButtonProps = {
     productId: string;
@@ -33,18 +33,18 @@ export default function AddToCartButton({
     }
 
     const buttonLabel = !isHydrated
-    ? "Loading cart..."
-    : alreadyInCart
-    ? "Added to cart"
-    : "Add to cart";
+        ? "Loading cart..."
+        : alreadyInCart
+            ? "Added to cart"
+            : "Add to cart";
 
-    return( 
-    <button
-    type="button"
-    onClick={handleAddToCart}
-    disabled={!isHydrated || alreadyInCart}
-    aria-live="polite"
-    className="
+    return (
+        <button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={!isHydrated || alreadyInCart}
+            aria-live="polite"
+            className="
         w-full rounded-lg px-6 py-3
         font-medium transition-colors
       bg-black text-white
@@ -52,8 +52,8 @@ export default function AddToCartButton({
         disabled:cursor-not-allowed
         disabled:opacity-60
     "
-    >
-        {buttonLabel}
-    </button>
+        >
+            {buttonLabel}
+        </button>
     );
 }
