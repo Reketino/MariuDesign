@@ -117,6 +117,12 @@ function initializeCart(): void {
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
         const items = parseCart(storedCart);
+
+        cartSnapshot = {
+            items,
+            isHydrated: true,
+        };
+}
 }
 
 function saveCart(items: CartItem[]): void {
