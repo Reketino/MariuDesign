@@ -45,7 +45,7 @@ const SERVER_SNAPSHOT: CartSnapshot = {
     isHydrated: false,
 };
 
-let CartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
+let cartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
 let isInitialized = false;
 
 const listeners = new Set<() => void>();
@@ -95,7 +95,16 @@ function parseCart(value: string | null): CartItem[] {
 }
 
 function notifyListeners(): void {
-    
+    listeners.forEach((listener) => listener());
+}
+
+function updateSnapShot(items: CartItem[]): void {
+    cartSnapshot = {
+        items,
+        isHydrated: true,
+    }
+
+    notifyListeners();
 }
 
 function initializeCart(): void {
@@ -107,82 +116,72 @@ function initializeCart(): void {
 
     try {
         const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        const items = parseCart(storedCart);
 
-        if (!storedCart) {
-            return;
-        }
-
-        const parsedCart: unknown = JSON.parse(storedCart);
-
-        if (!Array.isArray(parsedCart)) {
-            return;
-        }
-
-        const validateItems = parsedCart.filter(isCartItem);
-
-        cartItems = validateItems.filter(
-            (item, index, array) =>
-                array.findIndex(
-                    (candidate) =>
-                        candidate.productId === item.productId,
-                ) === index,
-        );
+        cartSnapshot = {
+            items,
+            isHydrated: true,
+        };
     } catch (error) {
         console.error("Failed to restore shopping cart:", error);
-        cartItems = EMPTY_CART;
+
+        cartSnapshot = {
+            items: EMPTY_CART,
+            isHydrated: true,
+        };
     }
 }
 
-function notifyListeners(): void {
-    listeners.forEach((listeners) => listeners());
-}
-
 function saveCart(items: CartItem[]): void {
-    cartItems = items;
-
     try {
         localStorage.setItem(
             CART_STORAGE_KEY,
-            JSON.stringify(cartItems),
+            JSON.stringify(items),
         );
     } catch (error) {
         console.error("Failed to save shopping cart:", error);
     }
 
-    notifyListeners();
+    updateSnapShot(items);
+}
+
+function handleStorageChange(event: StorageEvent): void {
+    if (
+        event.key !== CART_STORAGE_KEY &&
+        event.key !== null
+    ) {
+        return;
+    }
+    const items = parseCart(event.newValue);
+
+    isInitialized = false;
+    updateSnapShot(items);
 }
 
 function subscribe(listener: () => void): () => void {
+    initializeCart();
+
     listeners.add(listener);
 
-    function handleStorageChange(event: StorageEvent) {
-        if (
-            event.key !== CART_STORAGE_KEY &&
-            event.key !== null
-        ) {
-            return;
-        }
-
-        isInitialized = false;
-        initializeCart();
-        notifyListeners();
+    if (listeners.size === 1 && typeof window !== "undefined") {
+        window.addEventListener("storage", handleStorageChange);
     }
 
-    window.addEventListener("storage", handleStorageChange);
-
     return () => {
-        listeners.delete(listener)
-        window.removeEventListener("storage", handleStorageChange);
+        listeners.delete(listener);
+
+        if (listeners.size === 0 && typeof window !== "undefined") {
+            window.removeEventListener("storage", handleStorageChange);
+        }
     };
 }
 
-function getSnapShot(): CartItem[] {
-    initializeCart();
-    return cartItems;
+function getSnapshot(): CartSnapshot {
+    return cartSnapshot;
 }
 
-function getServerSnapshot(): CartItem[] {
-    return EMPTY_CART;
+function getServerSnapshot(): CartSnapshot {
+    return SERVER_SNAPSHOT;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -190,16 +189,18 @@ const CartContext = createContext<CartContextType | null>(null);
 export default function CartProvider({
     children,
 }: CartProviderProps) {
-    const items = useSyncExternalStore(
+    const snapshot = useSyncExternalStore(
         subscribe,
-        getSnapShot,
-        getServerSnapshot
+        getSnapshot,
+        getServerSnapshot,
     );
+
+    const { items, isHydrated } = snapshot;
 
     const addItem = useCallback((item: CartItem) => {
         initializeCart();
 
-        const alreadyExists = cartItems.some(
+        const alreadyExists = cartSnapshot.items.some(
             (currentItem) => currentItem.productId === item.productId,
         );
 
@@ -207,13 +208,13 @@ export default function CartProvider({
             return;
         }
 
-        saveCart([...cartItems, item]);
+        saveCart([...cartSnapshot.items, item]);
     }, []);
 
     const removeItem = useCallback((productId: string) => {
         initializeCart();
 
-        const updatedItems = cartItems.filter(
+        const updatedItems = cartSnapshot.items.filter(
             (item) => item.productId !== productId,
         );
 
@@ -246,7 +247,7 @@ export default function CartProvider({
             items,
             itemCount,
             totalNOK,
-            isHydrated: true,
+            isHydrated,
             addItem,
             removeItem,
             clearCart,
@@ -256,6 +257,7 @@ export default function CartProvider({
             items,
             itemCount,
             totalNOK,
+            isHydrated,
             addItem,
             removeItem,
             clearCart,
