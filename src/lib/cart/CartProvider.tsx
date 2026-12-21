@@ -45,7 +45,7 @@ const SERVER_SNAPSHOT: CartSnapshot = {
     isHydrated: false,
 };
 
-let CartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
+let cartSnapshot: CartSnapshot = SERVER_SNAPSHOT;
 let isInitialized = false;
 
 const listeners = new Set<() => void>();
@@ -98,6 +98,13 @@ function notifyListeners(): void {
     listeners.forEach((listener) => listener());
 }
 
+function updateSnapShot(items: CartItem[]): void {
+    cartSnapshot = {
+        items,
+        isHydrated: true,
+    }
+}
+
 function initializeCart(): void {
     if (isInitialized || typeof window === "undefined") {
         return;
@@ -131,10 +138,6 @@ function initializeCart(): void {
         console.error("Failed to restore shopping cart:", error);
         cartItems = EMPTY_CART;
     }
-}
-
-function notifyListeners(): void {
-    listeners.forEach((listeners) => listeners());
 }
 
 function saveCart(items: CartItem[]): void {
