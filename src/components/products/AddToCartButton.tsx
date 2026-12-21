@@ -15,5 +15,9 @@ export default function AddToCartButton({
     title,
     amountNOK,
 }: AddToCartButtonProps) {
-    const {}
+    const {
+        addItem,
+        hasItem,
+        isHydrated,
+    } = useCart();
 }
