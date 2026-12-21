@@ -214,7 +214,7 @@ export default function CartProvider({
     const removeItem = useCallback((productId: string) => {
         initializeCart();
 
-        const updatedItems = cartItems.filter(
+        const updatedItems = cartSnapshot.items.filter(
             (item) => item.productId !== productId,
         );
 
