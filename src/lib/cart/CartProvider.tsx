@@ -145,10 +145,7 @@ function saveCart(items: CartItem[]): void {
     updateSnapShot(items);
 }
 
-function subscribe(listener: () => void): () => void {
-    listeners.add(listener);
-
-    function handleStorageChange(event: StorageEvent) {
+    function handleStorageChange(event: StorageEvent): void {
         if (
             event.key !== CART_STORAGE_KEY &&
             event.key !== null
@@ -167,7 +164,7 @@ function subscribe(listener: () => void): () => void {
         listeners.delete(listener)
         window.removeEventListener("storage", handleStorageChange);
     };
-}
+
 
 function getSnapShot(): CartItem[] {
     initializeCart();
