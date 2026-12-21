@@ -200,7 +200,7 @@ export default function CartProvider({
     const addItem = useCallback((item: CartItem) => {
         initializeCart();
 
-        const alreadyExists = cartItems.some(
+        const alreadyExists = cartSnapshot.items.some(
             (currentItem) => currentItem.productId === item.productId,
         );
 
