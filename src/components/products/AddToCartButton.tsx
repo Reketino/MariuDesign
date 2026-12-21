@@ -8,3 +8,12 @@ type AddToCartButtonProps = {
     title: string;
     amountNOK: number;
 };
+
+export default function AddToCartButton({
+    productId,
+    slug,
+    title,
+    amountNOK,
+}: AddToCartButtonProps) {
+    const {}
+}
