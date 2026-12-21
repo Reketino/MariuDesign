@@ -124,6 +124,11 @@ function initializeCart(): void {
         };
 } catch (error) {
     console.error("Failed to restore shopping cart:", error);
+
+    cartSnapshot = {
+        items: EMPTY_CART,
+        isHydrated: true,
+    }
 }
 }
 
