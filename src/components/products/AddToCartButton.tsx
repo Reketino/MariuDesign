@@ -37,4 +37,23 @@ export default function AddToCartButton({
     : alreadyInCart
     ? "Added to cart"
     : "Add to cart";
+
+    return( 
+    <button
+    type="button"
+    onClick={handleAddToCart}
+    disabled={!isHydrated || alreadyInCart}
+    aria-live="polite"
+    className="
+        w-full rounded-lg px-6 py-3
+        font-medium transition-colors
+      bg-black text-white
+        hover:bg-neutral-800
+        disabled:cursor-not-allowed
+        disabled:opacity-60
+    "
+    >
+        {buttonLabel}
+    </button>
+    )
 }
