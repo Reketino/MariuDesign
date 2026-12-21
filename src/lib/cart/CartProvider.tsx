@@ -152,7 +152,7 @@ function saveCart(items: CartItem[]): void {
         ) {
             return;
         }
-
+        const items = parseCart(event.newValue);
         isInitialized = false;
         initializeCart();
         notifyListeners();
