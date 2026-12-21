@@ -189,7 +189,7 @@ const CartContext = createContext<CartContextType | null>(null);
 export default function CartProvider({
     children,
 }: CartProviderProps) {
-    const items = useSyncExternalStore(
+    const snapshot = useSyncExternalStore(
         subscribe,
         getSnapShot,
         getServerSnapshot
