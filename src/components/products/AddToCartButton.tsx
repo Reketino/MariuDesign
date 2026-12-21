@@ -22,4 +22,13 @@ export default function AddToCartButton({
     } = useCart();
 
     const alreadyInCart = isHydrated && hasItem(productId);
+
+    function handleAddToCart(): void {
+        addItem({
+            productId,
+            slug,
+            title,
+            priceNOK: amountNOK,
+        });
+    }
 }
