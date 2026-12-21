@@ -192,7 +192,7 @@ export default function CartProvider({
     const snapshot = useSyncExternalStore(
         subscribe,
         getSnapShot,
-        getServerSnapshot
+        getServerSnapshot,
     );
 
     const addItem = useCallback((item: CartItem) => {
