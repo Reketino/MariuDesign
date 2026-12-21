@@ -31,4 +31,10 @@ export default function AddToCartButton({
             priceNOK: amountNOK,
         });
     }
+
+    const buttonLabel = !isHydrated
+    ? "Loading cart..."
+    : alreadyInCart
+    ? "Added to cart"
+    : "Add to cart";
 }
