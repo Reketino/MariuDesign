@@ -122,6 +122,8 @@ function initializeCart(): void {
             items,
             isHydrated: true,
         };
+} catch (error) {
+    console.error("Failed to restore shopping cart:", error);
 }
 }
 
