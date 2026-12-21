@@ -103,6 +103,8 @@ function updateSnapShot(items: CartItem[]): void {
         items,
         isHydrated: true,
     }
+
+    notifyListeners();
 }
 
 function initializeCart(): void {
