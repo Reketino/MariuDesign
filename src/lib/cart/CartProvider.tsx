@@ -128,7 +128,7 @@ function initializeCart(): void {
     cartSnapshot = {
         items: EMPTY_CART,
         isHydrated: true,
-    }
+    };
 }
 }
 
