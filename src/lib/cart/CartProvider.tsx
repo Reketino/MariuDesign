@@ -170,6 +170,9 @@ function saveCart(items: CartItem[]): void {
         return () => {
             listener.delete(listener);
             
+            if (listener.size === 0 typeof window !== "undefined") {
+                window.removeEventListener("storage", handleStorageChange);
+            }
         }
     }
 function getSnapShot(): CartItem[] {
