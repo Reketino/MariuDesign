@@ -195,6 +195,8 @@ export default function CartProvider({
         getServerSnapshot,
     );
 
+    const { items, isHydrated} = snapshot;
+
     const addItem = useCallback((item: CartItem) => {
         initializeCart();
 
