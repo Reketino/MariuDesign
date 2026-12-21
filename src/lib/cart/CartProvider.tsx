@@ -208,7 +208,7 @@ export default function CartProvider({
             return;
         }
 
-        saveCart([...cartItems, item]);
+        saveCart([...cartSnapshot.items, item]);
     }, []);
 
     const removeItem = useCallback((productId: string) => {
