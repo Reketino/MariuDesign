@@ -133,8 +133,6 @@ function initializeCart(): void {
 }
 
 function saveCart(items: CartItem[]): void {
-    cartItems = items;
-
     try {
         localStorage.setItem(
             CART_STORAGE_KEY,
