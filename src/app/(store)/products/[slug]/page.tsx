@@ -10,6 +10,7 @@ import { getProductImageUrl } from "@/components/admin/products/utils/productIma
 import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
 import BuyProductButton from "@/components/admin/products/BuyProductButton";
 import FormattedPrice from "@/components/currency/FormattedPrice";
+import AddToCartButton from "@/components/admin/products/AddToCartButton";
 
 type ProductPageData = {
     id: string;
@@ -294,7 +295,7 @@ export default async function ProductPage({
                                 />
                             ) : (
                                 price && (
-                                    <BuyProductButton
+                                    <AddToCartButton
                                         slug={productData.slug}
                                         amountNOK={Number(price.amount)}
                                     />
