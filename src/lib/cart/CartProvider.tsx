@@ -106,9 +106,19 @@ function parseCart(value: string | null): CartItem[] {
                 )
             );
         })
-        .map((item) => ({
+        .map((item) => {
             const cartItem = item as Record<string, unknown>;
-        }));
+
+            return {
+                productId: cartItem.productId as string,
+                slug: cartItem.slug as string,
+                title: cartItem.title as string,
+                priceNOK: cartItem.priceNOK as number,
+                imageUrl: typeof cartItem.imageUrl === "string"
+                ? cartItem.imageUrl
+                : null,
+            };
+        });
 
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
