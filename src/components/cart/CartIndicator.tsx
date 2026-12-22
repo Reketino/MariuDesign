@@ -13,7 +13,7 @@ export default function CartIndicator() {
             href="/cart"
             aria-label={
                 isHydrated
-                    ?`Shopping cart with ${itemCount} products`
+                    ? `Shopping cart with ${itemCount} products`
                     : "Shopping cart"
             }
             className="               
@@ -23,8 +23,8 @@ export default function CartIndicator() {
             "
         >
             <GiShoppingCart
-            size={22}
-            aria-hidden="true"
+                size={22}
+                aria-hidden="true"
             />
 
             <span>Cart</span>
