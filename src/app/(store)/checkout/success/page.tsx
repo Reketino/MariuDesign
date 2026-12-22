@@ -4,7 +4,7 @@ import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
+import DownloadProductButton from "@/components/products/DownloadProductButton";
 
 type SuccessPageProps = {
     searchParams: Promise<{
