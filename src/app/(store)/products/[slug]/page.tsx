@@ -22,7 +22,6 @@ type ProductPageData = {
         name: string;
         slug: string;
     }[] | null;
-
     product_images: ProductImage[] | null;
     product_prices: {
         id: string;
