@@ -57,7 +57,7 @@ function isCartItem(value: unknown): value is CartItem {
         return false;
     }
 
-    const cartItem = value as CartItem
+    const cartItem = value as Record<string, unknown>;
 
     return (
         typeof cartItem.productId === "string" &&
