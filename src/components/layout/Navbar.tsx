@@ -83,7 +83,7 @@ function NavigationLinks({
 export default async function Navbar() {
     const supabase = await createClient();
 
-    const { data: { user } } = await supbase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser();
 
     let username: string | null = null;
     let role: UserRole = "user";
