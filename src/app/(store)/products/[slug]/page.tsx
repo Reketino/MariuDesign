@@ -7,9 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { ProductImage } from "@/types/products";
 
 import { getProductImageUrl } from "@/components/admin/products/utils/productImage";
-import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
+import DownloadProductButton from "@/components/products/DownloadProductButton";
 import FormattedPrice from "@/components/currency/FormattedPrice";
-import AddToCartButton from "@/components/admin/products/AddToCartButton";
+import AddToCartButton from "@/components/products/AddToCartButton";
 
 type ProductPageData = {
     id: string;
