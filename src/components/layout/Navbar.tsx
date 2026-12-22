@@ -81,7 +81,7 @@ function NavigationLinks({
 }
 
 export default async function Navbar() {
-    const supbase = await createClient();
+    const supabase = await createClient();
 
     const { data: { user } } = await supbase.auth.getUser();
 
