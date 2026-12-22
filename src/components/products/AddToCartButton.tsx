@@ -15,6 +15,7 @@ export default function AddToCartButton({
     slug,
     title,
     amountNOK,
+    imageUrl,
 }: AddToCartButtonProps) {
     const {
         addItem,
