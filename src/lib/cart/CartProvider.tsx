@@ -86,7 +86,7 @@ function parseCart(value: string | null): CartItem[] {
         }
 
         const validItems = parsed.filter((item) => {
-            if (typeof item !== "object" || item ===) {
+            if (typeof item !== "object" || item === null) {
                 return false;
             } 
 
