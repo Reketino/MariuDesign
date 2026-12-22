@@ -14,6 +14,7 @@ export type CartItem = {
     slug: string;
     title: string;
     priceNOK: number;
+    imageUrl: string | null;
 };
 
 type CartSnapshot = {
