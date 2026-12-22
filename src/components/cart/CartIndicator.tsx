@@ -22,6 +22,10 @@ export default function CartIndicator() {
                 hover:text-white
             "
         >
+            <GiShoppingCart
+            size={22}
+            aria-hidden="true"
+            />
 
         </Link>
     )
