@@ -89,7 +89,7 @@ export default async function Navbar() {
     let role: UserRole = "user";
 
     if (user) {
-        const { data: profile } = await supbase
+        const { data: profile } = await supabase
             .from("profiles")
             .select("username, role")
             .eq("id", user.id)
