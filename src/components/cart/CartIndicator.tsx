@@ -29,6 +29,19 @@ export default function CartIndicator() {
 
             <span>Cart</span>
 
+            {isHydrated && itemCount > 0 && (
+                <span
+                    className="
+                        absolute -right-3 -top-2
+                        flex h-5 min-w-5 items-center justify-center
+                        rounded-full bg-amber-400 px-1
+                        text-xs font-bold text-zinc-950
+                    "
+                >
+                    {itemCount}
+                </span>
+            )}
+
         </Link>
     )
 }
