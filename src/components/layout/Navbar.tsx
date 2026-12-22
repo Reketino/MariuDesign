@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
 import CurrencySelector from "@/components/currency/CurrencySelector";
+import CartIndicator from "../cart/CartIndicator";
 
 
 const navigationLinks = [
