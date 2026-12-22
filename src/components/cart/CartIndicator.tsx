@@ -27,6 +27,8 @@ export default function CartIndicator() {
             aria-hidden="true"
             />
 
+            <span>Cart</span>
+
         </Link>
     )
 }
