@@ -60,12 +60,12 @@ function isCartItem(value: unknown): value is CartItem {
     const cartItem = item as CartItem
 
     return (
-        typeof item.productId === "string" &&
-        typeof item.slug === "string" &&
-        typeof item.title === "string" &&
-        typeof item.priceNOK === "number" &&
-        Number.isFinite(item.priceNOK) &&
-        item.priceNOK >= 0
+        typeof cartItem.productId === "string" &&
+        typeof cartItem.slug === "string" &&
+        typeof cartItem.title === "string" &&
+        typeof cartItem.priceNOK === "number" &&
+        Number.isFinite(cartItem.priceNOK) &&
+        cartItem.priceNOK >= 0
     );
 }
 
