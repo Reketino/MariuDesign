@@ -289,7 +289,9 @@ export default async function ProductPage({
                                 </div>
                             )}
                             {hasPurchased ? (
-                                <DownloadProductButton slug={productData.slug} />
+                                <DownloadProductButton 
+                                    slug={productData.slug} 
+                                />
                             ) : (
                                 price && (
                                     <BuyProductButton
