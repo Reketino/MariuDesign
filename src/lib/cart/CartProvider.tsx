@@ -85,49 +85,14 @@ function parseCart(value: string | null): CartItem[] {
             return EMPTY_CART;
         }
 
-        const validItems = parsed.filter((item) => {
-            if (typeof item !== "object" || item === null) {
-                return false;
-            }
+        const validItems = parsed
+        .filter(isCartItem)
+        .map((item) => ({
+            ...item,
+            imageUrl: item.imageUrl ?? null,
+        }));
 
-            const cartItem = item as Record<string, unknown>;
-
-            return (
-                typeof cartItem.productId === "string" &&
-                typeof cartItem.slug === "string" &&
-                typeof cartItem.title === "string" &&
-                typeof cartItem.priceNOK === "number" &&
-                Number.isFinite(cartItem.priceNOK) &&
-                cartItem.priceNOK >= 0 &&
-                (
-                    typeof cartItem.imageUrl === "string" ||
-                    cartItem.imageUrl === null ||
-                    cartItem.imageUrl === undefined
-                )
-            );
-        })
-            .map((item) => {
-                const cartItem = item as Record<string, unknown>;
-
-                return {
-                    productId: cartItem.productId as string,
-                    slug: cartItem.slug as string,
-                    title: cartItem.title as string,
-                    priceNOK: cartItem.priceNOK as number,
-                    imageUrl: typeof cartItem.imageUrl === "string"
-                        ? cartItem.imageUrl
-                        : null,
-                };
-            });
-
-        return validItems.filter(
-            (item, index, items) =>
-                items.findIndex(
-                    (candidate) =>
-                        candidate.productId === item.productId,
-                ) === index,
-        );
-
+        return validItems.filter()
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
         return EMPTY_CART;
