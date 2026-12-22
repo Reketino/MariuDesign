@@ -210,10 +210,10 @@ export default async function ProductPage({
 
                             {isAdmin && (
                                 <span className="
-                            rounded-full border border-sky-500/30 
-                            bg-sky-500/10 px-2 py-0.5 
-                            text-xs font-medium text-sky-300
-                            "
+                                        rounded-full border border-sky-500/30 
+                                        px-2 bg-sky-500/10 py-0.5 
+                                        text-xs font-medium text-sky-300
+                                     "
                                 >
                                     Admin
                                 </span>
