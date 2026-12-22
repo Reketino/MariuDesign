@@ -178,7 +178,7 @@ function handleStorageChange(event: StorageEvent): void {
     }
     const items = parseCart(event.newValue);
 
-    isInitialized = false;
+    isInitialized = true;
     updateSnapShot(items);
 }
 
