@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
+import DownloadProductButton from "@/components/products/DownloadProductButton";
 import LogoutButton from "@/components/auth/LogoutButton";
 
 import { createClient } from "@/lib/supabase/server";

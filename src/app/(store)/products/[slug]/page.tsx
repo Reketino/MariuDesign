@@ -7,9 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { ProductImage } from "@/types/products";
 
 import { getProductImageUrl } from "@/components/admin/products/utils/productImage";
-import DownloadProductButton from "@/components/admin/products/DownloadProductButton";
-import BuyProductButton from "@/components/admin/products/BuyProductButton";
+import DownloadProductButton from "@/components/products/DownloadProductButton";
 import FormattedPrice from "@/components/currency/FormattedPrice";
+import AddToCartButton from "@/components/products/AddToCartButton";
 
 type ProductPageData = {
     id: string;
@@ -22,7 +22,6 @@ type ProductPageData = {
         name: string;
         slug: string;
     }[] | null;
-
     product_images: ProductImage[] | null;
     product_prices: {
         id: string;
@@ -211,10 +210,10 @@ export default async function ProductPage({
 
                             {isAdmin && (
                                 <span className="
-                            rounded-full border border-sky-500/30 
-                            bg-sky-500/10 px-2 py-0.5 
-                            text-xs font-medium text-sky-300
-                            "
+                                        rounded-full border border-sky-500/30 
+                                        px-2 bg-sky-500/10 py-0.5 
+                                        text-xs font-medium text-sky-300
+                                     "
                                 >
                                     Admin
                                 </span>
@@ -290,11 +289,15 @@ export default async function ProductPage({
                                 </div>
                             )}
                             {hasPurchased ? (
-                                <DownloadProductButton slug={productData.slug} />
+                                <DownloadProductButton 
+                                    slug={productData.slug} 
+                                />
                             ) : (
                                 price && (
-                                    <BuyProductButton
+                                    <AddToCartButton
+                                        productId={productData.id}
                                         slug={productData.slug}
+                                        title={productData.title}
                                         amountNOK={Number(price.amount)}
                                     />
                                 )
