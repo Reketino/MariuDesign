@@ -11,7 +11,7 @@ const navigationLinks = [
     { label: "Store", href: "/shop" },
     { label: "Build Guides", href: "/build-guides" },
     { label: "Part Lists", href: "/part-lists" },
-    { label: "Forum", href: "/forum " },
+    { label: "Forum", href: "/forum" },
 ];
 
 type UserRole = "user" | "admin"
