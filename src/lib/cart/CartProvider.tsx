@@ -85,14 +85,11 @@ function parseCart(value: string | null): CartItem[] {
             return EMPTY_CART;
         }
 
-        const validItems = parsed.filter(isCartItem);
-
-        return validItems.filter(
-            (item, index, items) =>
-                items.findIndex(
-                    (candidate) => candidate.productId === item.productId,
-                ) === index
-        );
+        const validItems = parsed.filter((item) => {
+            if (typeof item !== "object" || item ===) {
+                return false;
+            } 
+        });
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
         return EMPTY_CART;
