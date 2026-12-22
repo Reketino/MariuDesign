@@ -65,7 +65,11 @@ function isCartItem(value: unknown): value is CartItem {
         typeof cartItem.title === "string" &&
         typeof cartItem.priceNOK === "number" &&
         Number.isFinite(cartItem.priceNOK) &&
-        cartItem.priceNOK >= 0
+        cartItem.priceNOK >= 0 &&
+        (
+            typeof cartItem.imageUrl === "string" ||
+            cartItem.imageUrl === null
+        )
     );
 }
 
