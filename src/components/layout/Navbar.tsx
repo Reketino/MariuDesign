@@ -131,6 +131,7 @@ export default async function Navbar() {
                     className="hidden items-center gap-6 md:flex"
                 >
                     <NavigationLinks {...navigationProps} />
+                    <CartIndicator />
                     <CurrencySelector />
                 </nav>
 
