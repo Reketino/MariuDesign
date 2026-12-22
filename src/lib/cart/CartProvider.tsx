@@ -89,6 +89,9 @@ function parseCart(value: string | null): CartItem[] {
             if (typeof item !== "object" || item ===) {
                 return false;
             } 
+
+            const cartItem = item as Record<string, unknown>;
+            
         });
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
