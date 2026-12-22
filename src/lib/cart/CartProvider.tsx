@@ -53,11 +53,11 @@ const listeners = new Set<() => void>();
 
 
 function isCartItem(value: unknown): value is CartItem {
-    if (typeof item !== "object" || item === null) {
+    if (typeof value !== "object" || value === null) {
         return false;
     }
 
-    const cartItem = item as CartItem
+    const cartItem = value as CartItem
 
     return (
         typeof cartItem.productId === "string" &&
