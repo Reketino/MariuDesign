@@ -157,6 +157,7 @@ export default async function Navbar() {
                         "
                     >
                         <NavigationLinks {...navigationProps} />
+                        <CartIndicator />
                         <CurrencySelector />
                     </nav>
                 </details>
