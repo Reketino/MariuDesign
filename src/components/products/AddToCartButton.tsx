@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "../../../lib/cart/CartProvider";
+import { useCart } from "../../lib/cart/CartProvider";
 
 type AddToCartButtonProps = {
     productId: string;

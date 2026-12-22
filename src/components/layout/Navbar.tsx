@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { createClient } from "@/lib/supabase/server";
+
 import CurrencySelector from "@/components/currency/CurrencySelector";
+import CartIndicator from "@/components/cart/CartIndicator";
+
 
 const navigationLinks = [
     { label: "Store", href: "/shop" },
     { label: "Build Guides", href: "/build-guides" },
     { label: "Part Lists", href: "/part-lists" },
-    { label: "Forum", href: "/forum " },
+    { label: "Forum", href: "/forum" },
 ];
 
 type UserRole = "user" | "admin"
@@ -78,15 +81,15 @@ function NavigationLinks({
 }
 
 export default async function Navbar() {
-    const supbase = await createClient();
+    const supabase = await createClient();
 
-    const { data: { user } } = await supbase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser();
 
     let username: string | null = null;
     let role: UserRole = "user";
 
     if (user) {
-        const { data: profile } = await supbase
+        const { data: profile } = await supabase
             .from("profiles")
             .select("username, role")
             .eq("id", user.id)
@@ -128,6 +131,7 @@ export default async function Navbar() {
                     className="hidden items-center gap-6 md:flex"
                 >
                     <NavigationLinks {...navigationProps} />
+                    <CartIndicator />
                     <CurrencySelector />
                 </nav>
 
@@ -153,6 +157,7 @@ export default async function Navbar() {
                         "
                     >
                         <NavigationLinks {...navigationProps} />
+                        <CartIndicator />
                         <CurrencySelector />
                     </nav>
                 </details>

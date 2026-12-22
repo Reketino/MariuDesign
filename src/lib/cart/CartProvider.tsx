@@ -14,6 +14,7 @@ export type CartItem = {
     slug: string;
     title: string;
     priceNOK: number;
+    imageUrl: string | null;
 };
 
 type CartSnapshot = {
@@ -56,15 +57,19 @@ function isCartItem(value: unknown): value is CartItem {
         return false;
     }
 
-    const item = value as Record<string, unknown>;
+    const cartItem = value as CartItem
 
     return (
-        typeof item.productId === "string" &&
-        typeof item.slug === "string" &&
-        typeof item.title === "string" &&
-        typeof item.priceNOK === "number" &&
-        Number.isFinite(item.priceNOK) &&
-        item.priceNOK >= 0
+        typeof cartItem.productId === "string" &&
+        typeof cartItem.slug === "string" &&
+        typeof cartItem.title === "string" &&
+        typeof cartItem.priceNOK === "number" &&
+        Number.isFinite(cartItem.priceNOK) &&
+        cartItem.priceNOK >= 0 &&
+        (
+            typeof cartItem.imageUrl === "string" ||
+            cartItem.imageUrl === null
+        )
     );
 }
 
@@ -80,14 +85,33 @@ function parseCart(value: string | null): CartItem[] {
             return EMPTY_CART;
         }
 
-        const validItems = parsed.filter(isCartItem);
+        const validItems = parsed.filter((item) => {
+            if (typeof item !== "object" || item === null) {
+                return false;
+            } 
 
-        return validItems.filter(
-            (item, index, items) =>
-                items.findIndex(
-                    (candidate) => candidate.productId === item.productId,
-                ) === index
-        );
+            const cartItem = item as Record<string, unknown>;
+
+            return (
+                typeof cartItem.productId === "string" &&
+                typeof cartItem.slug === "string" &&
+                typeof cartItem.title === "string" &&
+                typeof cartItem.priceNOK === "number" &&
+                Number.isFinite(cartItem.priceNOK) &&
+                cartItem.priceNOK >= 0 &&
+                (
+                    typeof cartItem.imageUrl === "string" ||
+                    cartItem.imageUrl === null ||
+                    cartItem.imageUrl === undefined
+                )
+            );
+        })
+        .map((item) => ({
+            ...(item as Omit<CartItem, "imageUrl">),
+            imageUrl: 
+            (item as Record<string, unknown>).imageUrl as string | null
+            ?? null,
+        }));
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
         return EMPTY_CART;
@@ -154,7 +178,7 @@ function handleStorageChange(event: StorageEvent): void {
     }
     const items = parseCart(event.newValue);
 
-    isInitialized = false;
+    isInitialized = true;
     updateSnapShot(items);
 }
 
