@@ -296,7 +296,9 @@ export default async function ProductPage({
                             ) : (
                                 price && (
                                     <AddToCartButton
+                                    productId={productData.id}
                                         slug={productData.slug}
+                                        title={productData.title}
                                         amountNOK={Number(price.amount)}
                                     />
                                 )
