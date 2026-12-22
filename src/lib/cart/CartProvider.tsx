@@ -86,11 +86,11 @@ function parseCart(value: string | null): CartItem[] {
         }
 
         const validItems = parsed
-        .filter(isCartItem)
-        .map((item) => ({
-            ...item,
-            imageUrl: item.imageUrl ?? null,
-        }));
+            .filter(isCartItem)
+            .map((item) => ({
+                ...item,
+                imageUrl: item.imageUrl ?? null,
+            }));
 
         return validItems.filter(
             (item, index, items) =>
