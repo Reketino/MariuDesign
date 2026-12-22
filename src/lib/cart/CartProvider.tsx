@@ -88,7 +88,7 @@ function parseCart(value: string | null): CartItem[] {
         const validItems = parsed.filter((item) => {
             if (typeof item !== "object" || item === null) {
                 return false;
-            } 
+            }
 
             const cartItem = item as Record<string, unknown>;
 
@@ -106,22 +106,22 @@ function parseCart(value: string | null): CartItem[] {
                 )
             );
         })
-        .map((item) => {
-            const cartItem = item as Record<string, unknown>;
+            .map((item) => {
+                const cartItem = item as Record<string, unknown>;
 
-            return {
-                productId: cartItem.productId as string,
-                slug: cartItem.slug as string,
-                title: cartItem.title as string,
-                priceNOK: cartItem.priceNOK as number,
-                imageUrl: typeof cartItem.imageUrl === "string"
-                ? cartItem.imageUrl
-                : null,
-            };
-        });
+                return {
+                    productId: cartItem.productId as string,
+                    slug: cartItem.slug as string,
+                    title: cartItem.title as string,
+                    priceNOK: cartItem.priceNOK as number,
+                    imageUrl: typeof cartItem.imageUrl === "string"
+                        ? cartItem.imageUrl
+                        : null,
+                };
+            });
 
         return validItems.filter(
-            (item, index, items) => 
+            (item, index, items) =>
                 items.findIndex(
                     (candidate) =>
                         candidate.productId === item.productId,
