@@ -7,6 +7,7 @@ type AddToCartButtonProps = {
     slug: string;
     title: string;
     amountNOK: number;
+    imageUrl: string | null;
 };
 
 export default function AddToCartButton({
@@ -14,6 +15,7 @@ export default function AddToCartButton({
     slug,
     title,
     amountNOK,
+    imageUrl,
 }: AddToCartButtonProps) {
     const {
         addItem,
@@ -29,6 +31,7 @@ export default function AddToCartButton({
             slug,
             title,
             priceNOK: amountNOK,
+            imageUrl,
         });
     }
 

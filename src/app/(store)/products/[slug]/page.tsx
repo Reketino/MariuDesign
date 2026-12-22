@@ -289,8 +289,8 @@ export default async function ProductPage({
                                 </div>
                             )}
                             {hasPurchased ? (
-                                <DownloadProductButton 
-                                    slug={productData.slug} 
+                                <DownloadProductButton
+                                    slug={productData.slug}
                                 />
                             ) : (
                                 price && (
@@ -299,6 +299,10 @@ export default async function ProductPage({
                                         slug={productData.slug}
                                         title={productData.title}
                                         amountNOK={Number(price.amount)}
+                                        imageUrl={mainImage
+                                            ? getProductImageUrl(mainImage.storage_path)
+                                            : null
+                                        }
                                     />
                                 )
                             )}
