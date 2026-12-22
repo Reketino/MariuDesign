@@ -126,7 +126,7 @@ function parseCart(value: string | null): CartItem[] {
                     (candidate) =>
                         candidate.productId === item.productId,
                 ) === index,
-        )
+        );
 
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
