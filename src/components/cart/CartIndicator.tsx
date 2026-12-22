@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GiShoppingCart } from "react-icons/gi";
 
 import { useCart } from "@/lib/cart/CartProvider";
 
@@ -15,5 +16,13 @@ export default function CartIndicator() {
                     ?`Shopping cart with ${itemCount} products`
                     : "Shopping cart"
             }
+            className="               
+                relative inline-flex items-center gap-2
+                text-sm text-zinc-400 transition-colors
+                hover:text-white
+            "
+        >
+
+        </Link>
     )
 }
