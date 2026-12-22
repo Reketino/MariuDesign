@@ -106,6 +106,12 @@ function parseCart(value: string | null): CartItem[] {
                 )
             );
         })
+        .map((item) => ({
+            ...(item as Omit<CartItem, "imageUrl">),
+            imageUrl: 
+            (item as Record<string, unknown>).imageUrl as string | null
+            ?? null,
+        }));
     } catch (error) {
         console.error("Failed to parse shopping cart:", error);
         return EMPTY_CART;
