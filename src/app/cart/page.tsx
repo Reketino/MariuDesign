@@ -160,7 +160,12 @@ export default function CartPage() {
                         </Link>
                     </section>
 
+                    <aside className="h-fit rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
+                    <h2 className="text-lg font-semibold">
+                        Order summary
+                    </h2>
                     
+                    </aside>
                 </div>
             </div>
         </main>
