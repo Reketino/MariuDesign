@@ -46,7 +46,7 @@ export default function CartPage() {
                             mt-8 rounded-lg bg-white px-6 py-3
                             text-sm font-medium text-black
                             transition hover:bg-zinc-200
-                            "
+                        "
                 </section>
             </main>
         )
