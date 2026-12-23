@@ -39,6 +39,14 @@ export default function CartPage() {
                     <p className="mt-4 text-zinc-400">
                         You haven't added any products to your cart yet.
                     </p>
+
+                    <Link
+                        href="/shop"
+                        className="                            
+                        mt-8 rounded-lg bg-white px-6 py-3
+                            text-sm font-medium text-black
+                            transition hover:bg-zinc-200
+                            "
                 </section>
             </main>
         )
