@@ -143,7 +143,12 @@ export default function CartPage() {
                                         Remove
                                     </button>
                                 </div>
-                                
+
+                                <div className="shrink-0 text-right">
+                                    <p className="font-semibold text-white">
+                                        <FormattedPrice amountNOK={item.priceNOK} />
+                                    </p>
+                                </div>
                             </article>
                         ))}
                     </section>
