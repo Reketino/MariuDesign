@@ -130,7 +130,20 @@ export default function CartPage() {
                                                 Digital download
                                             </p>
                                     </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => removeItem(item.productId)}
+                                        className="
+                                            mt-3 w-fit text-sm text-zinc-500
+                                            transition hover:text-red-400
+                                        "
+                                        aria-label={`Remove ${item.title} from cart`}
+                                    >
+                                        Remove
+                                    </button>
                                 </div>
+                                
                             </article>
                         ))}
                     </section>
