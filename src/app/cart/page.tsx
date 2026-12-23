@@ -68,6 +68,14 @@ export default function CartPage() {
                             {itemCount} {itemCount === 1 ? "item" : "items"} in your cart
                         </p>
                     </div>
+
+                    <button
+                        type="button"
+                        onClick={clearCart}
+                        className="text-sm text-zinc-500 transition hover:text-red-400"
+                    >
+                        Clear cart
+                    </button>
                 </header>
             </div>
         </main>
