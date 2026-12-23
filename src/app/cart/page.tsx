@@ -151,6 +151,13 @@ export default function CartPage() {
                                 </div>
                             </article>
                         ))}
+
+                        <Link
+                            href="/shop"
+                            className="inline-block pt-3 text-sm text-zinc-400 transition hover:text-white"
+                        >
+                            ← Continue shopping
+                        </Link>
                     </section>
                 </div>
             </div>
