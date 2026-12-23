@@ -47,6 +47,9 @@ export default function CartPage() {
                             text-sm font-medium text-black
                             transition hover:bg-zinc-200
                         "
+                    >
+                        Continue shopping
+                    </Link>
                 </section>
             </main>
         )
