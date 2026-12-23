@@ -91,7 +91,24 @@ export default function CartPage() {
                                     border-zinc-800 bg-zinc-900/50 p-4
                                 "
                             >
-                                
+                                <Link 
+                                    href={`/products/${item.slug}`}
+                                    className="
+                                        relative h-24 w-24 shrink-0
+                                        overflow-hidden rounded-lg
+                                        bg-zinc-800
+                                    "
+                                >
+                                    {item.imageUrl ? (
+                                        <Image
+                                            src={item.imageUrl}
+                                            alt={item.title}
+                                            fill
+                                            sizes="96px"
+                                            className="object-cover"
+                                        />
+                                    )}
+                                </Link>
                             </article>
                         ))}
                     </section>
