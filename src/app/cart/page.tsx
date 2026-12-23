@@ -27,4 +27,18 @@ export default function CartPage() {
             </main>
         );
     }
+
+    if (items.length === 0) {
+        return (
+            <main className="min-h-screen bg-zinc-950 px-6 py-16 text-zinc-100">
+                <section className="mx-auto flex max-w-5xl flex-col items-center text-center">
+                    <h1 className="text-3xl font-semibold tracking-tigh">
+                        Your cart is empty
+                    </h1>
+
+                    
+                </section>
+            </main>
+        )
+    }
 }
