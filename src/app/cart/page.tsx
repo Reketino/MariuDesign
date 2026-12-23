@@ -43,7 +43,7 @@ export default function CartPage() {
                     <Link
                         href="/shop"
                         className="                            
-                        mt-8 rounded-lg bg-white px-6 py-3
+                            mt-8 rounded-lg bg-white px-6 py-3
                             text-sm font-medium text-black
                             transition hover:bg-zinc-200
                             "
