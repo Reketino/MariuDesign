@@ -167,6 +167,10 @@ export default function CartPage() {
 
                     <div className="mt-6 flex items-center justify-between text-sm text-zinc-400">
                         <span>Subtotal ({itemCount} items)</span>
+
+                        <span className="text-white">
+                            <FormattedPrice amountNOK={totalNOK} />
+                        </span>
                     </div>
                     </aside>
                 </div>
