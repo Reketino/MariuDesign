@@ -117,6 +117,16 @@ export default function CartPage() {
                                         </div>
                                     )}
                                 </Link>
+
+                                <div className="flex min-w-0 flex-1 flex-col justify-between">
+                                    <div>
+                                        <Link
+                                            href={`/products/${item.slug}`}
+                                            className="font-medium text-white transition hover:text-zinc-300">
+                                                {item.title}
+                                            </Link>
+                                    </div>
+                                </div>
                             </article>
                         ))}
                     </section>
