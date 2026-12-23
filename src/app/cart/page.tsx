@@ -77,6 +77,25 @@ export default function CartPage() {
                         Clear cart
                     </button>
                 </header>
+
+                <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+                    <section 
+                        aria-label="Cart items"
+                        className="space-y-4"
+                    >
+                        {items.map((item) => (
+                            <article
+                                key={item.productId}
+                                className="
+                                    flex gap-5 rounded-xl border
+                                    border-zinc-800 bg-zinc-900/50 p-4
+                                "
+                            >
+                                
+                            </article>
+                        ))}
+                    </section>
+                </div>
             </div>
         </main>
     )
