@@ -15,4 +15,16 @@ export default function CartPage() {
         removeItem,
         clearCart,
     } = useCart();
+
+    if (!isHydrated) {
+        return (
+            <main className="min-h-screen bg-zinc-950 px-6 py-16 text-zinc-100">
+                <div className="mx-auto max-w-5xl">
+                    <p className="text-zinc-400">
+                        Loading your cart...
+                    </p>
+                </div>
+            </main>
+        )
+    }
 }
