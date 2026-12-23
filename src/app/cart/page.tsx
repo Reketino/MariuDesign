@@ -63,6 +63,10 @@ export default function CartPage() {
                         <h1 className="text-3xl font-semibold tracking-tight">
                             Shopping cart
                         </h1>
+
+                        <p className="mt-2 text-sm text-zinc-400">
+                            {itemCount} {itemCount === 1 ? "item" : "items"} in your cart
+                        </p>
                     </div>
                 </header>
             </div>
