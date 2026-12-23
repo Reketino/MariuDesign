@@ -187,6 +187,15 @@ export default function CartPage() {
                         Secure digital download. Your products will be
                         available after successful payment.
                     </p>
+
+                    <button
+                        type="button"
+                        disabled
+                        className="
+                            mt-6 w-full rounded-lg bg-white px-6 py-3
+                            font-medium text-black opacity-50
+                            cursor-not-allowed
+                        "
                     </aside>
                 </div>
             </div>
