@@ -4,3 +4,4 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useCart } from "@/lib/cart/CartProvider";
+import FormattedPrice from "@/components/currency/FormattedPrice";
