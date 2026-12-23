@@ -196,6 +196,10 @@ export default function CartPage() {
                             font-medium text-black opacity-50
                             cursor-not-allowed
                         "
+                        title="Checkout will be implemented next"
+                    >
+                        Checkout coming soon
+                    </button>
                     </aside>
                 </div>
             </div>
