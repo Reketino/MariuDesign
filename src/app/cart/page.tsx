@@ -159,6 +159,8 @@ export default function CartPage() {
                             ← Continue shopping
                         </Link>
                     </section>
+
+                    
                 </div>
             </div>
         </main>
