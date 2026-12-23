@@ -182,6 +182,11 @@ export default function CartPage() {
                             <FormattedPrice amountNOK={totalNOK} />
                         </span>
                     </div>
+
+                    <p className="mt-4 text-xs leading-5 text-zinc-500">
+                        Secure digital download. Your products will be
+                        available after successful payment.
+                    </p>
                     </aside>
                 </div>
             </div>
