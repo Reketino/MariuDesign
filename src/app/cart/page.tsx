@@ -164,7 +164,10 @@ export default function CartPage() {
                     <h2 className="text-lg font-semibold">
                         Order summary
                     </h2>
-                    
+
+                    <div className="mt-6 flex items-center justify-between text-sm text-zinc-400">
+                        <span>Subtotal ({itemCount} items)</span>
+                    </div>
                     </aside>
                 </div>
             </div>
