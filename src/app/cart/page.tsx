@@ -36,7 +36,9 @@ export default function CartPage() {
                         Your cart is empty
                     </h1>
 
-                    
+                    <p className="mt-4 text-zinc-400">
+                        You haven't added any products to your cart yet.
+                    </p>
                 </section>
             </main>
         )
