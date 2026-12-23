@@ -107,6 +107,14 @@ export default function CartPage() {
                                             sizes="96px"
                                             className="object-cover"
                                         />
+                                    ) : (
+                                        <div className="
+                                            flex h-full items-center
+                                            justify-center text-xs
+                                            text-zinc-500
+                                        ">
+                                            No image
+                                        </div>
                                     )}
                                 </Link>
                             </article>
