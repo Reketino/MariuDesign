@@ -177,6 +177,10 @@ export default function CartPage() {
                         <span className="font-medium">
                             Total
                         </span>
+
+                        <span className="text-xl font-semibold">
+                            <FormattedPrice amountNOK={totalNOK} />
+                        </span>
                     </div>
                     </aside>
                 </div>
