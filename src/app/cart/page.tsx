@@ -54,4 +54,18 @@ export default function CartPage() {
             </main>
         );
     }
+
+    return (
+        <main className="min-h-screen bg-zinc-950 px-6 py-12 text-zinc-100">
+            <div className="mx-auto max-w-5xl">
+                <header className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-semibold tracking-tight">
+                            Shopping cart
+                        </h1>
+                    </div>
+                </header>
+            </div>
+        </main>
+    )
 }
