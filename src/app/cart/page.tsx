@@ -79,7 +79,7 @@ export default function CartPage() {
                 </header>
 
                 <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
-                    <section 
+                    <section
                         aria-label="Cart items"
                         className="space-y-4"
                     >
@@ -91,7 +91,7 @@ export default function CartPage() {
                                     border-zinc-800 bg-zinc-900/50 p-4
                                 "
                             >
-                                <Link 
+                                <Link
                                     href={`/products/${item.slug}`}
                                     className="
                                         relative h-24 w-24 shrink-0
@@ -123,12 +123,12 @@ export default function CartPage() {
                                         <Link
                                             href={`/products/${item.slug}`}
                                             className="font-medium text-white transition hover:text-zinc-300">
-                                                {item.title}
-                                            </Link>
+                                            {item.title}
+                                        </Link>
 
-                                            <p className="mt-2 text-sm text-zinc-400">
-                                                Digital download
-                                            </p>
+                                        <p className="mt-2 text-sm text-zinc-400">
+                                            Digital download
+                                        </p>
                                     </div>
 
                                     <button
@@ -161,45 +161,45 @@ export default function CartPage() {
                     </section>
 
                     <aside className="h-fit rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
-                    <h2 className="text-lg font-semibold">
-                        Order summary
-                    </h2>
+                        <h2 className="text-lg font-semibold">
+                            Order summary
+                        </h2>
 
-                    <div className="mt-6 flex items-center justify-between text-sm text-zinc-400">
-                        <span>Subtotal ({itemCount} items)</span>
+                        <div className="mt-6 flex items-center justify-between text-sm text-zinc-400">
+                            <span>Subtotal ({itemCount} items)</span>
 
-                        <span className="text-white">
-                            <FormattedPrice amountNOK={totalNOK} />
-                        </span>
-                    </div>
+                            <span className="text-white">
+                                <FormattedPrice amountNOK={totalNOK} />
+                            </span>
+                        </div>
 
-                    <div className="mt-4 border-t border-zinc-800 pt-4 flex items-center justify-between">
-                        <span className="font-medium">
-                            Total
-                        </span>
+                        <div className="mt-4 border-t border-zinc-800 pt-4 flex items-center justify-between">
+                            <span className="font-medium">
+                                Total
+                            </span>
 
-                        <span className="text-xl font-semibold">
-                            <FormattedPrice amountNOK={totalNOK} />
-                        </span>
-                    </div>
+                            <span className="text-xl font-semibold">
+                                <FormattedPrice amountNOK={totalNOK} />
+                            </span>
+                        </div>
 
-                    <p className="mt-4 text-xs leading-5 text-zinc-500">
-                        Secure digital download. Your products will be
-                        available after successful payment.
-                    </p>
+                        <p className="mt-4 text-xs leading-5 text-zinc-500">
+                            Secure digital download. Your products will be
+                            available after successful payment.
+                        </p>
 
-                    <button
-                        type="button"
-                        disabled
-                        className="
+                        <button
+                            type="button"
+                            disabled
+                            className="
                             mt-6 w-full rounded-lg bg-white px-6 py-3
                             font-medium text-black opacity-50
                             cursor-not-allowed
                         "
-                        title="Checkout will be implemented next"
-                    >
-                        Checkout coming soon
-                    </button>
+                            title="Checkout will be implemented next"
+                        >
+                            Checkout coming soon
+                        </button>
                     </aside>
                 </div>
             </div>
