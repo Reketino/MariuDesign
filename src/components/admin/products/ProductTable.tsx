@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import DeleteProductButton from "../../products/DeleteProductButton";
+import DeleteProductButton from "./DeleteProductButton";
 
 import type { Product, ProductCategory } from "@/types/products";
 
