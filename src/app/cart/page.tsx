@@ -25,6 +25,6 @@ export default function CartPage() {
                     </p>
                 </div>
             </main>
-        )
+        );
     }
 }
