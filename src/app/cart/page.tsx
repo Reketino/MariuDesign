@@ -125,6 +125,10 @@ export default function CartPage() {
                                             className="font-medium text-white transition hover:text-zinc-300">
                                                 {item.title}
                                             </Link>
+
+                                            <p className="mt-2 text-sm text-zinc-400">
+                                                Digital download
+                                            </p>
                                     </div>
                                 </div>
                             </article>
