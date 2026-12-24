@@ -205,4 +205,11 @@ const totalAmountInCents = lineItems.reduce(
     (total, item) => total + item.unitAmount,
     0,
 );
+
+if (!Number.isSafeInteger(totalAmountInCents)) {
+    return NextResponse.json(
+        { error: "Invalid checkout total." },
+        { status: 400 },
+    );
+}
 }
