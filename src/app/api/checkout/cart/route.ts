@@ -214,4 +214,9 @@ if (!Number.isSafeInteger(totalAmountInCents)) {
 }
 
 const totalAmount = totalAmountInCents / 100;
+
+const originalTotalNOK = pricedProducts.reduce(
+    (total, product) => total + product.originalAmountNOK,
+    0,
+)
 }
