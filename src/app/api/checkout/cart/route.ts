@@ -168,6 +168,7 @@ if (currency !== "NOK") {
         }
 
         exchangeRate = rate;
-    }
+        exchangeRateDate = exchangeRates.date;
+    } 
 }
 }
