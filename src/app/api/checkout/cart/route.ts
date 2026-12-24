@@ -20,7 +20,7 @@ type CheckoutProduct = {
     title: string;
     slug: string;
     status: string;
-    product_pricces: {
+    product_prices: {
         currency: string;
         amount: number;
         createad_at: string;
@@ -128,4 +128,8 @@ export async function POST(request: Request) {
     }
 
     const products = data as CheckoutProduct[];
+
+    const pricedProducts = products.map((product) => {
+        const price = product.product_prices
+    })
 }
