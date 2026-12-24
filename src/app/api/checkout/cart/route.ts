@@ -70,4 +70,6 @@ export async function POST(request: Request) {
             { status: 400 },
         );
     }
+
+    const { productIds, currency } = body;
 }
