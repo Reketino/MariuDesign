@@ -189,4 +189,12 @@ const lineItems = pricedProducts.map((product) => {
         unitAmount,
     };
 });
+
+if ( lineItems.some(
+    ({ unitAmount }) => 
+        !Number.isSafeInteger(unitAmount) || unitAmount <= 0,
+)
+) {
+    
+}
 }
