@@ -23,7 +23,7 @@ type CheckoutProduct = {
     product_prices: {
         currency: string;
         amount: number;
-        createad_at: string;
+        created_at: string;
     }[] | null;
 };
 
