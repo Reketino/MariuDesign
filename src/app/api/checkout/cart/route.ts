@@ -169,6 +169,8 @@ if (currency !== "NOK") {
 
         exchangeRate = rate;
         exchangeRateDate = exchangeRates.date;
-    } 
+    } catch (error) {
+        console.error("Failed to get exchange rate:", error);
+    }
 }
 }
