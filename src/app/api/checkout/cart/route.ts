@@ -25,3 +25,10 @@ type CheckoutProduct = {
         createad_at: string;
     }[] | null;
 };
+
+function isCurrency(value: unknown): value is Currency {
+    return (
+        typeof value === "string" &&
+        SUPPORTED_CURRENCIES.includes(value as Currency)
+    );
+}
