@@ -24,4 +24,4 @@ type CheckoutProduct = {
         amount: number;
         createad_at: string;
     }[] | null;
-}
+};
