@@ -200,4 +200,9 @@ if ( lineItems.some(
         { status: 400 },
     );
 }
+
+const totalAmountInCents = lineItems.reduce(
+    (total, item) => total + item.unitAmount,
+    0,
+);
 }
