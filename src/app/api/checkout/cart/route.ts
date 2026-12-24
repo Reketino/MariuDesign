@@ -164,7 +164,7 @@ if (currency !== "NOK") {
             !Number.isFinite(rate) ||
             rate <= 0
         ) {
-            
+            throw new Error(`Invalid exchange rate for ${currency}.`);
         }
     }
 }
