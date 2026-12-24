@@ -195,6 +195,9 @@ if ( lineItems.some(
         !Number.isSafeInteger(unitAmount) || unitAmount <= 0,
 )
 ) {
-    
+    return NextResponse.json(
+        { error: "Invalid converted product price." },
+        { status: 400 },
+    );
 }
 }
