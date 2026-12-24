@@ -48,5 +48,5 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
             (id) => typeof id === "string" && id.trim().length > 0,
         ) &&
         isCurrency(body.currency)
-    )
+    );
 }
