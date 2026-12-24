@@ -133,5 +133,10 @@ export async function POST(request: Request) {
         const price = product.product_prices?.find(
             (item) => item.currency.toUpperCase() === "NOK",
         );
-    })
+
+        return {
+            ...product,
+            originalAmountNOK: price ? Number(price.amount) : NaN,
+        };
+    });
 }
