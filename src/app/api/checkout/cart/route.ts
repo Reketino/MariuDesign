@@ -90,4 +90,26 @@ export async function POST(request: Request) {
             { status: 401 },
         );
     }
+
+    const { data, error: productError } = await supabase
+        .from("products")
+        .select(`
+            id,
+            title,
+            slug,
+            status,
+            product_prices (
+                currency,
+                amount,
+                created_at
+            )
+        `)
+        .order("created_at", {
+            referencedTable: "product_prices",
+            ascending: false,
+        })
+        .in("id", productIds)
+        .eq("status", "published");
+    
+    
 }
