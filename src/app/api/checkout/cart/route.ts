@@ -139,4 +139,13 @@ export async function POST(request: Request) {
             originalAmountNOK: price ? Number(price.amount) : NaN,
         };
     });
+
+    if (pricedProducts.some (
+        (product) =>
+            !Number.isFinite(product.originalAmountNOK) ||
+            product.originalAmountNOK <= 0,
+    )
+) {
+    
+}
 }
