@@ -119,4 +119,11 @@ export async function POST(request: Request) {
             { status: 500 },
         );
     }
+
+    if (!data || data.length !== productIds.length) {
+        return NextResponse.json(
+            { error: "One or more products are unavailable." },
+            { status: 400 },
+        );
+    }
 }
