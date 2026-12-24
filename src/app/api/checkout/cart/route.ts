@@ -19,5 +19,9 @@ type CheckoutProduct = {
     title: string;
     slug: string;
     status: string;
-    
+    product_pricces: {
+        currency: string;
+        amount: number;
+        createad_at: string;
+    }[] | null;
 }
