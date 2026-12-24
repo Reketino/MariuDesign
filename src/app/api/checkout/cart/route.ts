@@ -63,4 +63,11 @@ export async function POST(request: Request) {
             { status: 400 },
         );
     }
+
+    if (!isCheckoutRequest(body)) {
+        return NextResponse.json(
+            { error: "Invalid products or currency." },
+            { status: 400 },
+        );
+    }
 }
