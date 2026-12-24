@@ -151,4 +151,7 @@ export async function POST(request: Request) {
         { status: 400 },
     );
 }
+
+let exchangeRate = 1
+let exchangeRateDate: string | null = null;
 }
