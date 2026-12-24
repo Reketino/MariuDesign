@@ -50,3 +50,7 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
         isCurrency(body.currency)
     );
 }
+
+export async function POST(request: Request) {
+    let body: unknown;
+}
