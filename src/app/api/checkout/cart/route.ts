@@ -166,6 +166,8 @@ if (currency !== "NOK") {
         ) {
             throw new Error(`Invalid exchange rate for ${currency}.`);
         }
+
+        exchangeRate = rate;
     }
 }
 }
