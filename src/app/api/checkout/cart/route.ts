@@ -39,4 +39,8 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
     }
 
     const body = value as Record<string, unknown>;
+
+    return (
+        Array.isArray(body.productIds)
+    )
 }
