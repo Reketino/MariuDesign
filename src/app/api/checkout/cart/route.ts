@@ -72,4 +72,11 @@ export async function POST(request: Request) {
     }
 
     const { productIds, currency } = body;
+
+    if (new Set(productIds).size !== productIds.length) {
+        return NextResponse.json(
+            { error: "Duplicate products are not allowed" },
+            { status: 400 },
+        );
+    }
 }
