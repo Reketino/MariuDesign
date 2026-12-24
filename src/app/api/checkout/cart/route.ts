@@ -130,6 +130,8 @@ export async function POST(request: Request) {
     const products = data as CheckoutProduct[];
 
     const pricedProducts = products.map((product) => {
-        const price = product.product_prices
+        const price = product.product_prices?.find(
+            (item) => item.currency.toUpperCase() === "NOK",
+        );
     })
 }
