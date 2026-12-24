@@ -154,4 +154,13 @@ export async function POST(request: Request) {
 
 let exchangeRate = 1
 let exchangeRateDate: string | null = null;
+
+if (currency !== "NOK") {
+    try {
+        const exchangeRates = await getExchangeRates();
+        const rate = exchangeRates.rates[currency];
+
+        
+    }
+}
 }
