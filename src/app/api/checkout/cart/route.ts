@@ -111,5 +111,7 @@ export async function POST(request: Request) {
         .in("id", productIds)
         .eq("status", "published");
     
-    
+    if (productError) {
+        console.error("Failed to fetch checkout products:", productError);
+    }
 }
