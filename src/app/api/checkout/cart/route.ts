@@ -178,4 +178,15 @@ if (currency !== "NOK") {
         );
     }
 }
+
+const lineItems = pricedProducts.map((product) => {
+    const unitAmount = Math.round(
+        product.originalAmountNOK * exchangeRate * 100,
+    );
+
+    return {
+        product,
+        unitAmount,
+    };
+})
 }
