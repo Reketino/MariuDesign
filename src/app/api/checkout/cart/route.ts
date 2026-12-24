@@ -233,4 +233,8 @@ const { data: order, error: orderError } = await supabase
         })
         .select("id")
         .single();
+
+        if (orderError || !order) {
+            
+        }
 }
