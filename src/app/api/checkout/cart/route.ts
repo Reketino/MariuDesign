@@ -113,5 +113,10 @@ export async function POST(request: Request) {
     
     if (productError) {
         console.error("Failed to fetch checkout products:", productError);
+
+        return NextResponse.json(
+            { error: "Failed to retrieve products." },
+            { status: 500 },
+        )
     }
 }
