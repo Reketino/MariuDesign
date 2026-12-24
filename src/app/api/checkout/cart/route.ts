@@ -8,6 +8,7 @@ import {
 import { getExchangeRates } from "@/lib/currency/exchangeRates";
 import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
+import { error } from "console";
 
 type CheckoutRequest = {
     productIds: string[];
@@ -53,4 +54,13 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
 
 export async function POST(request: Request) {
     let body: unknown;
+
+    try {
+        body = await request.json();
+    } catch {
+        return NextResponse.json(
+            { error: "Invalid checkout request." },
+            { status: 400 },
+        );
+    }
 }
