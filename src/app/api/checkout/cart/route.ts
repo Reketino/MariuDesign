@@ -126,4 +126,6 @@ export async function POST(request: Request) {
             { status: 400 },
         );
     }
+
+    const products = data as CheckoutProduct[];
 }
