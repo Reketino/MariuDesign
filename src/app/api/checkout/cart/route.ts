@@ -146,6 +146,9 @@ export async function POST(request: Request) {
             product.originalAmountNOK <= 0,
     )
 ) {
-    
+    return NextResponse.json(
+        { error: "One or more products have an invalid price." },
+        { status: 400 },
+    );
 }
 }
