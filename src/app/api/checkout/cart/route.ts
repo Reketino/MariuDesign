@@ -219,4 +219,18 @@ const originalTotalNOK = pricedProducts.reduce(
     (total, product) => total + product.originalAmountNOK,
     0,
 );
+
+const { data: order, error: orderError } = await supabase
+        .from("orders")
+        .insert({
+            user_id: user.id,
+            status: "pending",
+            currency,
+            total_amount: totalAmount,
+            original_total_nok: originalTotalNOK,
+            exchange_rate: exchangeRate,
+            exchange_rate_date: exchangeRateDate,
+        })
+        .select("id")
+        .single();
 }
