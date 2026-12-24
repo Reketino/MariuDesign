@@ -171,6 +171,11 @@ if (currency !== "NOK") {
         exchangeRateDate = exchangeRates.date;
     } catch (error) {
         console.error("Failed to get exchange rate:", error);
+
+        return NextResponse.json(
+            { error: "Exchange rate is currently unavailable. Please try again." },
+            { status: 503 },
+        );
     }
 }
 }
