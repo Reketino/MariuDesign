@@ -160,7 +160,12 @@ if (currency !== "NOK") {
         const exchangeRates = await getExchangeRates();
         const rate = exchangeRates.rates[currency];
 
-        
+        if ( typeof rate !== "number" || 
+            !Number.isFinite(rate) ||
+            rate <= 0
+        ) {
+            
+        }
     }
 }
 }
