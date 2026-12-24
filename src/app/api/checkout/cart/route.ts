@@ -10,7 +10,7 @@ import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 
 type CheckoutRequest = {
-    productsIds: string[];
+    productIds: string[];
     currency: Currency;
 };
 
