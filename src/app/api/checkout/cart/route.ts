@@ -37,4 +37,6 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
     if (typeof value !== "object" || value === null) {
         return false;
     }
+
+    const body = value as Record<string, unknown>;
 }
