@@ -41,6 +41,12 @@ function isCheckoutRequest(value: unknown): value is CheckoutRequest {
     const body = value as Record<string, unknown>;
 
     return (
-        Array.isArray(body.productIds)
+        Array.isArray(body.productIds) &&
+        body.productIds.length > 0 &&
+        body.productIds.length <= 50 &&
+        body.productIds.every(
+            (id) => typeof id === "string" && id.trim().length > 0,
+        ) &&
+        isCurrency(body.currency)
     )
 }
