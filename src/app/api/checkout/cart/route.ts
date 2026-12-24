@@ -212,4 +212,6 @@ if (!Number.isSafeInteger(totalAmountInCents)) {
         { status: 400 },
     );
 }
+
+const totalAmount = totalAmountInCents / 100;
 }
