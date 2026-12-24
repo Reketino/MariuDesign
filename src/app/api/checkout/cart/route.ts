@@ -11,5 +11,5 @@ import { createClient } from "@/lib/supabase/server";
 
 type CheckoutRequest = {
     productsIds: string[];
-    
+    currency: Currency;
 }
