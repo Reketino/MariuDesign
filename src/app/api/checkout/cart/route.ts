@@ -13,3 +13,11 @@ type CheckoutRequest = {
     productsIds: string[];
     currency: Currency;
 };
+
+type CheckoutProduct = {
+    id: string;
+    title: string;
+    slug: string;
+    status: string;
+    
+}
