@@ -188,5 +188,5 @@ const lineItems = pricedProducts.map((product) => {
         product,
         unitAmount,
     };
-})
+});
 }
