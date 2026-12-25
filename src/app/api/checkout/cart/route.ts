@@ -244,4 +244,12 @@ const { data: order, error: orderError } = await supabase
         
         );
     }
+
+    const orderItems = lineItems.map(({ product, unitAmount}) => ({
+        order_id: order.id,
+        product_id: product.id,
+        price: unitAmount /100,
+        currency,
+        original_price_nok: product.originalAmountNOK,
+    }));
 }
