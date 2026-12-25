@@ -236,10 +236,12 @@ const { data: order, error: orderError } = await supabase
 
         if (orderError || !order) {
             console.error("Failed to create cart order:", orderError);
-        }
+        
 
         return NextResponse.json(
             { error: "Failed to create order" },
             { status: 500 },
+        
         );
+    }
 }
