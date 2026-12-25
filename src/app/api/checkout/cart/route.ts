@@ -340,5 +340,10 @@ const { data: order, error: orderError } = await supabase
             .from("orders")
             .delete()
             .eq("id", order.id);
+
+        return NextResponse.json(
+            { error: "Failed to create checkout session." },
+            { status: 500 },
+        )
     }
 }
