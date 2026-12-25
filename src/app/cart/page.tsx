@@ -24,6 +24,10 @@ export default function CartPage() {
     const [isCheckingOut, setIsCheckingOut] = useState(false);
     const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
+    async function handleCheckout(): Promise<void> {
+        
+    }
+
     if (!isHydrated) {
         return (
             <main className="min-h-screen bg-zinc-950 px-6 py-16 text-zinc-100">
