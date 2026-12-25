@@ -259,5 +259,10 @@ const { data: order, error: orderError } = await supabase
 
     if (orderItemsError) {
         console.error("Failed to create cart order items:", orderItemsError);
+
+        await supabase
+            .from("order_items")
+            .delete()
+            .eq("order_id", order.id);
     }
 }
