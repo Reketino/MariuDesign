@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useCart } from "@/lib/cart/CartProvider";
+import { useCurrency } from "@/lib/currency/CurrencyProvider";
 import FormattedPrice from "@/components/currency/FormattedPrice";
 
 export default function CartPage() {
