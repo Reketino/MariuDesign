@@ -256,4 +256,8 @@ const { data: order, error: orderError } = await supabase
     const { error: orderItemsError } = await supabase
         .from("order_itemds")
         .insert(orderItems);
+
+    if (orderItemsError) {
+        console.error("Failed to create cart order items:", orderItemsError);
+    }
 }
