@@ -252,7 +252,7 @@ export async function POST(request: Request) {
   }));
 
   const { error: orderItemsError } = await supabase
-    .from("order_itemds")
+    .from("order_items")
     .insert(orderItems);
 
   if (orderItemsError) {
