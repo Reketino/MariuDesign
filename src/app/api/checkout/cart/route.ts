@@ -264,5 +264,10 @@ const { data: order, error: orderError } = await supabase
             .from("order_items")
             .delete()
             .eq("order_id", order.id);
+
+        await supabase
+            .from("orders")
+            .delete()
+            .eq("id", order.id);
     }
 }
