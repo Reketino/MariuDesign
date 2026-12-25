@@ -301,7 +301,9 @@ const { data: order, error: orderError } = await supabase
                 cart_item_count: String(lineItems.length),
             },
 
-            
-        })
+            success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+
+            cancel_url: `${siteUrl}/cart`,
+        });
     }
 }
