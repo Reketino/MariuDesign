@@ -312,5 +312,9 @@ const { data: order, error: orderError } = await supabase
                 stripe_checkout_session_id: session.id,
             })
             .eq("id", order.id);
+        
+        if (updateError) {
+            console.error("Failed to save Stripe session:", updateError);
+        }
     }
 }
