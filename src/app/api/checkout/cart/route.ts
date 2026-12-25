@@ -252,4 +252,8 @@ const { data: order, error: orderError } = await supabase
         currency,
         original_price_nok: product.originalAmountNOK,
     }));
+
+    const { error: orderItemsError } = await supabase
+        .from("order_itemds")
+        .insert(orderItems);
 }
