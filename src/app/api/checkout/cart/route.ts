@@ -273,6 +273,6 @@ const { data: order, error: orderError } = await supabase
         return NextResponse.json(
             { error: "Failed to create order items." },
             { status: 500 },
-        )
+        );
     }
 }
