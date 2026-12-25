@@ -305,5 +305,12 @@ const { data: order, error: orderError } = await supabase
 
             cancel_url: `${siteUrl}/cart`,
         });
+
+        const { error: updateError } = await supabase
+            .from("orders")
+            .update({
+                stripe_checkout_session_id: session.id,
+            })
+            .eq("id", order.id);
     }
 }
