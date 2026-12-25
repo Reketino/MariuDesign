@@ -328,5 +328,7 @@ const { data: order, error: orderError } = await supabase
         return NextResponse.json({
             url: session.url,
         });
+    } catch (error) {
+        console.error("Failed to create cart checkout:", error);
     }
 }
