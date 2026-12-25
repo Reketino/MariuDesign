@@ -19,6 +19,10 @@ export default function CartPage() {
         clearCart,
     } = useCart();
 
+    const { currency } = useCurrency();
+
+    
+
     if (!isHydrated) {
         return (
             <main className="min-h-screen bg-zinc-950 px-6 py-16 text-zinc-100">
