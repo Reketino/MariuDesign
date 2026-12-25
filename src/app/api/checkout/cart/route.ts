@@ -281,6 +281,27 @@ const { data: order, error: orderError } = await supabase
             process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
         ).replace(/\/$/, "");
 
-        
+        const session = await stripe.checkout.sessions.create({
+            mode: "payment",
+
+            line_items: lineItems.map(({ product, unitAmount }) => ({
+                price_data: {
+                    currency: currency.toLowerCase(),
+                    product_data: {
+                        name: product.title,
+                    },
+                    unit_amount: unitAmount,
+                },
+                quantity: 1,
+            })),
+
+            metadata: {
+                order_id: order.id,
+                user_id: user.id,
+                cart_item_count: String(lineItems.length),
+            },
+
+            
+        })
     }
 }
