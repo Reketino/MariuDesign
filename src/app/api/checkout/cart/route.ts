@@ -275,4 +275,12 @@ const { data: order, error: orderError } = await supabase
             { status: 500 },
         );
     }
+
+    try {
+        const siteUrl = (
+            process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+        ).replace(/\/$/, "");
+
+        
+    }
 }
