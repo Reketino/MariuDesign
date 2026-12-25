@@ -330,5 +330,10 @@ const { data: order, error: orderError } = await supabase
         });
     } catch (error) {
         console.error("Failed to create cart checkout:", error);
+
+        await supabase
+            .from("order_items")
+            .delete()
+            .eq("order_id", order.id);
     }
 }
