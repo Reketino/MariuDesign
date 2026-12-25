@@ -21,7 +21,7 @@ export default function CartPage() {
 
     const { currency } = useCurrency();
 
-    
+    const [isCheckingOut, setIsCheckingOut] = useState(false);
 
     if (!isHydrated) {
         return (
