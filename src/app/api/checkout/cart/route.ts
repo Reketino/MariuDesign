@@ -315,6 +315,14 @@ const { data: order, error: orderError } = await supabase
         
         if (updateError) {
             console.error("Failed to save Stripe session:", updateError);
+
+            try {
+                await stripe.checkout.sessions.expire(session.id);
+            } catch (expireError) {
+            console.error("Failed to expire Stripe session:", expireError)
+        }
+
+        
         }
     }
 }
