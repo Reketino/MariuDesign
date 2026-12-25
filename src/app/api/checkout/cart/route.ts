@@ -235,6 +235,6 @@ const { data: order, error: orderError } = await supabase
         .single();
 
         if (orderError || !order) {
-            console.error("Failed to create cart order:", orderError)
+            console.error("Failed to create cart order:", orderError);
         }
 }
