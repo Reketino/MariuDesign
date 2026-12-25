@@ -322,7 +322,7 @@ const { data: order, error: orderError } = await supabase
             console.error("Failed to expire Stripe session:", expireError)
         }
 
-        
+        throw new Error("Failed to save checkout session.");
         }
     }
 }
