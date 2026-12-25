@@ -324,5 +324,9 @@ const { data: order, error: orderError } = await supabase
 
         throw new Error("Failed to save checkout session.");
         }
+
+        return NextResponse.json({
+            url: session.url,
+        });
     }
 }
