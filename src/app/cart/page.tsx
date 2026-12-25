@@ -25,7 +25,9 @@ export default function CartPage() {
     const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
     async function handleCheckout(): Promise<void> {
-        
+        if (items.length === 0 || isCheckingOut) {
+            
+        }
     }
 
     if (!isHydrated) {
