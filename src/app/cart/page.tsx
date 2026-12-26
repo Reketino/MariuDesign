@@ -60,6 +60,8 @@ export default function CartPage() {
             if (!data.url) {
                 throw new Error("Checkout URL was not returned.");
             }
+
+            window.location.assign(data.url);
         }
     }
 
