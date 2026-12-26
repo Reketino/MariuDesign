@@ -7,3 +7,9 @@ import { useCart } from "@/lib/cart/CartProvider";
 type ClearPurchasedCartItemsProps = {
     productIds: string[];
 };
+
+export default function ClearPurchasedCartItems({
+    productIds,
+}: ClearPurchasedCartItemsProps) {
+    
+}
