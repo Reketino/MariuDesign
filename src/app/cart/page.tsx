@@ -56,6 +56,10 @@ export default function CartPage() {
                     data.error ?? "Unable to start checkout. Please try again.",
                 );
             }
+
+            if (!data.url) {
+                throw new Error("Checkout URL was not returned.");
+            }
         }
     }
 
