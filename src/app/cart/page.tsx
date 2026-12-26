@@ -258,7 +258,7 @@ export default function CartPage() {
 
                         {checkoutError && (
                             <p role="alert"
-                               className="mt-4 text-sm text-red-400"
+                                className="mt-4 text-sm text-red-400"
                             >
                                 {checkoutError}
                             </p>
