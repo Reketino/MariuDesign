@@ -30,6 +30,7 @@ export default function CartPage() {
         }
 
         setIsCheckingOut(true);
+        setCheckoutError(null);
     }
 
     if (!isHydrated) {
