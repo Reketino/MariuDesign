@@ -28,6 +28,8 @@ export default function CartPage() {
         if (items.length === 0 || isCheckingOut) {
             return;
         }
+
+        setIsCheckingOut(true);
     }
 
     if (!isHydrated) {
