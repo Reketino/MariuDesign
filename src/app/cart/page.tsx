@@ -54,7 +54,7 @@ export default function CartPage() {
             if (!response.ok) {
                 throw new Error(
                     data.error ?? "Unable to start checkout. Please try again.",
-                )
+                );
             }
         }
     }
