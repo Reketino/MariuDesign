@@ -13,4 +13,10 @@ export default function ClearPurchasedCartItems({
 }: ClearPurchasedCartItemsProps) {
     const { isHydrated, removeItem } = useCart();
     const hasCleared = useRef(false);
+
+    useEffect(() => {
+        if (!isHydrated || hasCleared.current) {
+            return;
+        }
+    })
 }
