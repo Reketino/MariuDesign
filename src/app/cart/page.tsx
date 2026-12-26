@@ -275,7 +275,6 @@ export default function CartPage() {
                                 disabled:cursor-not-allowed
                                 disabled:opacity-50
                             "
-                            title="Checkout will be implemented next"
                         >
                             Checkout coming soon
                         </button>
