@@ -21,6 +21,6 @@ export default function ClearPurchasedCartItems({
 
         productIds.forEach((productId) => {
             removeItem(productId);
-        })
+        });
     })
 }
