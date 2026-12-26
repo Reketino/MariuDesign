@@ -64,6 +64,14 @@ export default function CartPage() {
             window.location.assign(data.url);
         } catch (error) {
             console.error("Cart checkout failed:", error);
+
+            setCheckoutError(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong. Please try again.",
+            );
+
+            setIsCheckingOut(false);
         }
     }
 
