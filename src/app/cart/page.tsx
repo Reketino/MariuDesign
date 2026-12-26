@@ -9,6 +9,11 @@ import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 import FormattedPrice from "@/components/currency/FormattedPrice";
 
+type CheckoutResponse = {
+    url?: string;
+    error?: string;
+};
+
 export default function CartPage() {
     const {
         items,
