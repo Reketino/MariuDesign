@@ -256,6 +256,14 @@ export default function CartPage() {
                             available after successful payment.
                         </p>
 
+                        {checkoutError && (
+                            <p role="alert"
+                               className="mt-4 text-sm text-red-400"
+                            >
+                                {checkoutError}
+                            </p>
+                        )}
+
                         <button
                             type="button"
                             disabled
