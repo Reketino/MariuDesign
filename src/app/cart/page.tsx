@@ -269,10 +269,12 @@ export default function CartPage() {
                             onClick={handleCheckout}
                             disabled={isCheckingOut || items.length === 0}
                             className="
-                            mt-6 w-full rounded-lg bg-white px-6 py-3
-                            font-medium text-black opacity-50
-                            cursor-not-allowed
-                        "
+                                mt-6 w-full rounded-lg bg-white px-6 py-3
+                                font-medium text-black hover:bg-zinc-200 
+                                transition
+                                disabled:cursor-not-allowed
+                                disabled:opacity-50
+                            "
                             title="Checkout will be implemented next"
                         >
                             Checkout coming soon
