@@ -26,7 +26,7 @@ export default function CartPage() {
 
     async function handleCheckout(): Promise<void> {
         if (items.length === 0 || isCheckingOut) {
-            
+            return;
         }
     }
 
