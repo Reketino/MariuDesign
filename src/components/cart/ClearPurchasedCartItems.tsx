@@ -11,5 +11,5 @@ type ClearPurchasedCartItemsProps = {
 export default function ClearPurchasedCartItems({
     productIds,
 }: ClearPurchasedCartItemsProps) {
-    
+    const { isHydrated, removeItem } = useCart();
 }
