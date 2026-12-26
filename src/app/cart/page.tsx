@@ -266,6 +266,7 @@ export default function CartPage() {
 
                         <button
                             type="button"
+                            onClick={handleCheckout}
                             disabled
                             className="
                             mt-6 w-full rounded-lg bg-white px-6 py-3
