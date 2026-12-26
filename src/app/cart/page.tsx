@@ -62,6 +62,8 @@ export default function CartPage() {
             }
 
             window.location.assign(data.url);
+        } catch (error) {
+            console.error("Cart checkout failed:", error);
         }
     }
 
