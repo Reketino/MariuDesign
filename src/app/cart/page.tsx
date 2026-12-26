@@ -276,7 +276,10 @@ export default function CartPage() {
                                 disabled:opacity-50
                             "
                         >
-                            Checkout coming soon
+                            {isCheckingOut
+                                ? "Redirecting to checkout..."
+                                : "Proceed to checkout"
+                            }
                         </button>
                     </aside>
                 </div>
