@@ -203,6 +203,8 @@ export default function CartPage() {
                                         className="
                                             mt-3 w-fit text-sm text-zinc-500
                                             transition hover:text-red-400
+                                            disabled:cursor-not-allowed
+                                            disabled:opacity-50
                                         "
                                         aria-label={`Remove ${item.title} from cart`}
                                     >
