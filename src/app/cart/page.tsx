@@ -152,7 +152,7 @@ export default function CartPage() {
                                 key={item.productId}
                                 className="
                                     flex gap-5 rounded-xl border
-                                    border-zinc-800 bg-zinc-900/50 p-4
+                                    p-4 bg-zinc-900/50 border-zinc-800
                                 "
                             >
                                 <Link
