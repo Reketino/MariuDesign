@@ -132,7 +132,11 @@ export default function CartPage() {
                         type="button"
                         onClick={clearCart}
                         disabled={isCheckingOut}
-                        className="text-sm text-zinc-500 transition hover:text-red-400"
+                        className="
+                            text-sm text-zinc-500 transition
+                            disabled:cursor-not-allowed hover:text-red-400
+                            disabled:opacity-50
+                        "
                     >
                         Clear cart
                     </button>
