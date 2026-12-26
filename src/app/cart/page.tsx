@@ -45,6 +45,12 @@ export default function CartPage() {
             });
 
             const data: CheckoutResponse = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error ?? "Unable to start checkout. Please try again.",
+                )
+            }
         }
     }
 
