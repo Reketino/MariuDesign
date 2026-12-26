@@ -31,6 +31,21 @@ export default function CartPage() {
 
         setIsCheckingOut(true);
         setCheckoutError(null);
+
+        try {
+            const response = await fetch("/api/checkout/cart", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    productIds: items.map((item) => item.productId),
+                    currency,
+                }),
+            });
+
+            
+        }
     }
 
     if (!isHydrated) {
