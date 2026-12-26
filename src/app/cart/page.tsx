@@ -173,10 +173,11 @@ export default function CartPage() {
                                         />
                                     ) : (
                                         <div className="
-                                            flex h-full items-center
-                                            justify-center text-xs
-                                            text-zinc-500
-                                        ">
+                                                flex h-full items-center
+                                                justify-center text-xs
+                                              text-zinc-500
+                                            "
+                                        >
                                             No image
                                         </div>
                                     )}
