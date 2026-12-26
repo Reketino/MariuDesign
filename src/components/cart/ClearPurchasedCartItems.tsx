@@ -22,5 +22,7 @@ export default function ClearPurchasedCartItems({
         productIds.forEach((productId) => {
             removeItem(productId);
         });
-    })
+
+        hasCleared.current = true;
+    }, [isHydrated, productIds, removeItem]);
 }
