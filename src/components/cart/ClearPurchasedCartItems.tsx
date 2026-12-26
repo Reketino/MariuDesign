@@ -25,4 +25,6 @@ export default function ClearPurchasedCartItems({
 
         hasCleared.current = true;
     }, [isHydrated, productIds, removeItem]);
+
+    return null;
 }
