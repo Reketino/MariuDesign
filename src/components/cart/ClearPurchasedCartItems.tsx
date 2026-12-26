@@ -6,4 +6,4 @@ import { useCart } from "@/lib/cart/CartProvider";
 
 type ClearPurchasedCartItemsProps = {
     productIds: string[];
-}
+};
