@@ -44,7 +44,7 @@ export default function CartPage() {
                 }),
             });
 
-            
+            const data: CheckoutResponse = await response.json();
         }
     }
 
