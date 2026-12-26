@@ -199,6 +199,7 @@ export default function CartPage() {
                                     <button
                                         type="button"
                                         onClick={() => removeItem(item.productId)}
+                                        disabled={isCheckingOut}
                                         className="
                                             mt-3 w-fit text-sm text-zinc-500
                                             transition hover:text-red-400
