@@ -9,6 +9,11 @@ import { useCurrency } from "@/lib/currency/CurrencyProvider";
 
 import FormattedPrice from "@/components/currency/FormattedPrice";
 
+type CheckoutResponse = {
+    url?: string;
+    error?: string;
+};
+
 export default function CartPage() {
     const {
         items,
@@ -26,7 +31,47 @@ export default function CartPage() {
 
     async function handleCheckout(): Promise<void> {
         if (items.length === 0 || isCheckingOut) {
-            
+            return;
+        }
+
+        setIsCheckingOut(true);
+        setCheckoutError(null);
+
+        try {
+            const response = await fetch("/api/checkout/cart", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    productIds: items.map((item) => item.productId),
+                    currency,
+                }),
+            });
+
+            const data: CheckoutResponse = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error ?? "Unable to start checkout. Please try again.",
+                );
+            }
+
+            if (!data.url) {
+                throw new Error("Checkout URL was not returned.");
+            }
+
+            window.location.assign(data.url);
+        } catch (error) {
+            console.error("Cart checkout failed:", error);
+
+            setCheckoutError(
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong. Please try again.",
+            );
+
+            setIsCheckingOut(false);
         }
     }
 
@@ -86,7 +131,12 @@ export default function CartPage() {
                     <button
                         type="button"
                         onClick={clearCart}
-                        className="text-sm text-zinc-500 transition hover:text-red-400"
+                        disabled={isCheckingOut}
+                        className="
+                            text-sm text-zinc-500 transition
+                            disabled:cursor-not-allowed hover:text-red-400
+                            disabled:opacity-50
+                        "
                     >
                         Clear cart
                     </button>
@@ -102,7 +152,7 @@ export default function CartPage() {
                                 key={item.productId}
                                 className="
                                     flex gap-5 rounded-xl border
-                                    border-zinc-800 bg-zinc-900/50 p-4
+                                    p-4 bg-zinc-900/50 border-zinc-800
                                 "
                             >
                                 <Link
@@ -123,10 +173,11 @@ export default function CartPage() {
                                         />
                                     ) : (
                                         <div className="
-                                            flex h-full items-center
-                                            justify-center text-xs
-                                            text-zinc-500
-                                        ">
+                                                flex h-full items-center
+                                                justify-center text-xs
+                                              text-zinc-500
+                                            "
+                                        >
                                             No image
                                         </div>
                                     )}
@@ -148,9 +199,12 @@ export default function CartPage() {
                                     <button
                                         type="button"
                                         onClick={() => removeItem(item.productId)}
+                                        disabled={isCheckingOut}
                                         className="
                                             mt-3 w-fit text-sm text-zinc-500
                                             transition hover:text-red-400
+                                            disabled:cursor-not-allowed
+                                            disabled:opacity-50
                                         "
                                         aria-label={`Remove ${item.title} from cart`}
                                     >
@@ -187,7 +241,7 @@ export default function CartPage() {
                             </span>
                         </div>
 
-                        <div className="mt-4 border-t border-zinc-800 pt-4 flex items-center justify-between">
+                        <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-4">
                             <span className="font-medium">
                                 Total
                             </span>
@@ -202,17 +256,30 @@ export default function CartPage() {
                             available after successful payment.
                         </p>
 
+                        {checkoutError && (
+                            <p role="alert"
+                                className="mt-4 text-sm text-red-400"
+                            >
+                                {checkoutError}
+                            </p>
+                        )}
+
                         <button
                             type="button"
-                            disabled
+                            onClick={handleCheckout}
+                            disabled={isCheckingOut || items.length === 0}
                             className="
-                            mt-6 w-full rounded-lg bg-white px-6 py-3
-                            font-medium text-black opacity-50
-                            cursor-not-allowed
-                        "
-                            title="Checkout will be implemented next"
+                                mt-6 w-full rounded-lg bg-white px-6 py-3
+                                font-medium text-black hover:bg-zinc-200 
+                                transition
+                                disabled:cursor-not-allowed
+                                disabled:opacity-50
+                            "
                         >
-                            Checkout coming soon
+                            {isCheckingOut
+                                ? "Redirecting to checkout..."
+                                : "Proceed to checkout"
+                            }
                         </button>
                     </aside>
                 </div>
