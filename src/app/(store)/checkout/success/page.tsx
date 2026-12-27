@@ -13,6 +13,18 @@ type SuccessPageProps = {
     }>;
 };
 
+function CheckoutMessage({
+    label,
+    title,
+    description,
+}: {
+    label: string;
+    title: string;
+    description: string;
+}) {
+
+}
+
 export default async function CheckoutSuccessPage({
     searchParams,
 }: SuccessPageProps) {
