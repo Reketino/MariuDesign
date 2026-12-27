@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 import DownloadProductButton from "@/components/products/DownloadProductButton";
+import ClearPurchasedCartItems from "@/components/cart/ClearPurchasedCartItems";
 
 type SuccessPageProps = {
     searchParams: Promise<{
