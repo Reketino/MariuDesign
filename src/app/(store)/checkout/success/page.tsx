@@ -342,7 +342,12 @@ if (products.length === 0) {
                     </p>
 
                     <div className="mt-8 text-center">
-                        
+                        <Link
+                            href="/shop"
+                            className="inline-flex text-sm text-zinc-500 transition hover:text-white"
+                        >
+                            
+                        </Link>
                     </div>
                 </div>
             </section>
