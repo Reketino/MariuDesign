@@ -28,6 +28,10 @@ return (
             <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
                 {label}
             </p>
+
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
+                {title}
+            </h1>
         </section>
     </main>
 )
