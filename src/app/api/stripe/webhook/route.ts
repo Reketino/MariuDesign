@@ -39,9 +39,7 @@ async function markOrderAsPaid(
   }
 
   if (session.payment_status !== "paid") {
-    console.log(
-      `Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`,
-    );
+    console.log(`Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`);
     return;
   }
 
