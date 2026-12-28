@@ -30,9 +30,7 @@ async function markOrderAsPaid(
   }
 
   if (order.status !== "pending") {
-    console.warn(
-      `Order ${orderId} cannot be marked as paid. Current status: ${order.status}`,
-    );
+    console.warn(`Order ${orderId} cannot be marked as paid. Current status: ${order.status}`);
     return;
   }
 
