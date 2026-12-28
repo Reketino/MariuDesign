@@ -324,6 +324,10 @@ if (products.length === 0) {
                         </article>
                     ))}
                 </div>
+
+                <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+                
+                </div>
             </section>
         </main>
     );
