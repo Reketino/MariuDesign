@@ -61,9 +61,7 @@ async function markOrderAsPaid(
     stripeAmount === null ||
     stripeAmount !== expectedAmount
   ) {
-    throw new Error(
-      `Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`,
-    );
+    throw new Error(`Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`);
   }
 
   const { error: updateError } = await supabaseAdmin
