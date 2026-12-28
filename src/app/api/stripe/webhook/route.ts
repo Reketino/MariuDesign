@@ -75,9 +75,7 @@ async function markOrderAsPaid(
     throw new Error(`Failed to mark order ${orderId} as paid: ${updateError.message}`);
   }
 
-  console.log(
-    `Order ${orderId} marked as paid (${stripeAmount / 100} ${stripeCurrency}).`,
-  );
+  console.log(`Order ${orderId} marked as paid (${stripeAmount / 100} ${stripeCurrency}).`);
 }
 
 async function markOrderAsFailed(
