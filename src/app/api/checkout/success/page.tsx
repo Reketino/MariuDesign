@@ -251,9 +251,10 @@ export default async function CheckoutSuccessPage({
                     <Link
                         href={`/products/${product.slug}`}
                         className="
-                        mt-8 inline-flex rounded-lg bg-white px-5 py-3 
-                        text-sm font-medium text-zinc-950 transition 
-                        hover:bg-zinc-200"
+                            mt-8 inline-flex rounded-lg bg-white px-5 py-3 
+                            text-sm font-medium text-zinc-950 hover:bg-zinc-200 
+                            transition 
+                        "
                     >
                         View product
                     </Link>
