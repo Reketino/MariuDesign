@@ -288,7 +288,7 @@ if (products.length === 0) {
                 productIds={products.map((product) => product.productId)}
             />
 
-            <section className="mx-auto max-w-2xl px-6 py-24 text-center">
+            <section className="mx-auto max-w-3xl px-6 py-24">
                 <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
                     Order complete
                 </p>
