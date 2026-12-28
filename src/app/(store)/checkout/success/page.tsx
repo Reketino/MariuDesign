@@ -255,8 +255,6 @@ export default async function CheckoutSuccessPage({
         );
     }
 
-    const orderItem = order.order_items?.[0];
-
     const product = Array.isArray(orderItem?.products)
         ? orderItem.products[0]
         : orderItem?.products;
