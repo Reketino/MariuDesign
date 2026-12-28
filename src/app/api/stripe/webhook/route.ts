@@ -83,8 +83,7 @@ async function markOrderAsFailed(
 ): Promise<void> {
   const orderId = session.metadata?.order_id;
 
-  if (!orderId) {
-    console.warn("Failed Stripe session is missing order_id metadata.");
+  if (!orderId) {console.warn("Failed Stripe session is missing order_id metadata.");
     return;
   }
 
