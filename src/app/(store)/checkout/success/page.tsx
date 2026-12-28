@@ -211,7 +211,11 @@ export default async function CheckoutSuccessPage({
 
     if (!order) {
         return (
-            
+            <CheckoutMessage
+                label="Payment received"
+                title="Thank you for your purchase"
+                description="Your payment was successful, but we could not find your order yet. Please try again shortly."
+            />
         );
     }
 
