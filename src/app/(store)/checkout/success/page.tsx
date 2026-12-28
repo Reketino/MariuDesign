@@ -219,7 +219,7 @@ export default async function CheckoutSuccessPage({
         );
     }
 
-        if (order.status !== "paid") {
+    if (order.status !== "paid") {
         return (
             <main className="min-h-screen bg-zinc-950 text-zinc-100">
                 <section className="mx-auto max-w-2xl px-6 py-24 text-center">
@@ -259,28 +259,28 @@ export default async function CheckoutSuccessPage({
         const product = Array.isArray(item.products)
             ? item.products[0]
             : item.products
-    
 
-    if (!product) {
-        return[];
+
+        if (!product) {
+            return [];
+        }
+
+        return [{
+            productId: item.product_id,
+            title: product.title,
+            slug: product.slug,
+        }];
+    });
+
+    if (products.length === 0) {
+        return (
+            <CheckoutMessage
+                label="Payment received"
+                title="Purchase complete"
+                description="Your payment was successful, but we could not find the purchased products."
+            />
+        );
     }
-
-    return[{
-        productId: item.product_id,
-        title: product.title,
-        slug: product.slug,
-    }];
-});
-
-if (products.length === 0) {
-    return (
-        <CheckoutMessage
-            label="Payment received"
-            title="Purchase complete"
-            description="Your payment was successful, but we could not find the purchased products."
-        />
-    );
-}
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -290,18 +290,18 @@ if (products.length === 0) {
 
             <section className="mx-auto max-w-3xl px-6 py-24">
                 <header className="text-center">
-                <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                    Order complete
-                </p>
+                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
+                        Order complete
+                    </p>
 
-                <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                    Thank you for your purchase.
-                </h1>
+                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
+                        Thank you for your purchase.
+                    </h1>
 
-                <p className="mt-5 text-lg leading-8 text-zinc-400">
-                    Your payment was successful. Your digital product is ready
-                    to download.
-                </p>
+                    <p className="mt-5 text-lg leading-8 text-zinc-400">
+                        Your payment was successful. Your digital product is ready
+                        to download.
+                    </p>
                 </header>
 
                 <div className="mt-10 space-y-6">
@@ -327,7 +327,7 @@ if (products.length === 0) {
 
                 <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
                     <div className="flex items-center justify-between">
-                        <span  className="text-sm text-zinc-400">
+                        <span className="text-sm text-zinc-400">
                             Total
                         </span>
 
