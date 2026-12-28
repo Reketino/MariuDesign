@@ -279,7 +279,7 @@ if (products.length === 0) {
             title="Purchase complete"
             description="Your payment was successful, but we could not find the purchased products."
         />
-    )
+    );
 }
 
     return (
