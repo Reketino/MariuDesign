@@ -262,39 +262,8 @@ export default async function CheckoutSuccessPage({
     })
 
     if (!product) {
-        return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Payment received
-                    </p>
-
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Purchase complete
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        Your payment was successful, but we could not find the
-                        purchased product.
-                    </p>
-
-                    <Link
-                        href="/shop"
-                        className="
-                        mt-8 inline-flex 
-                        rounded-lg bg-white 
-                        px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        Back to store
-                    </Link>
-                </section>
-            </main>
-        );
+        return[];
     }
-
-
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
