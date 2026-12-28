@@ -49,7 +49,7 @@ return (
             </Link>
         </section>
     </main>
-)
+);
 }
 
 export default async function CheckoutSuccessPage({
