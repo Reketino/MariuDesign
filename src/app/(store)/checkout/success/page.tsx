@@ -22,7 +22,34 @@ function CheckoutMessage({
     title: string;
     description: string;
 }) {
+    return (
+        <main className="min-h-screen bg-zinc-950 text-zinc-100">
+            <section className="mx-auto max-w-2xl px-6 py-24 text-center">
+                <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
+                    {label}
+                </p>
 
+                <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
+                    {title}
+                </h1>
+
+                <p className="mt-5 text-lg leading-8 text-zinc-400">
+                    {description}
+                </p>
+
+                <Link
+                    href="/shop"
+                    className="
+                    mt-8 inline-flex rounded-lg bg-white px-5 py-3
+                    text-sm font-medium text-zinc-950
+                    transition hover:bg-zinc-200
+                "
+                >
+                    Back to store
+                </Link>
+            </section>
+        </main>
+    );
 }
 
 export default async function CheckoutSuccessPage({
@@ -32,41 +59,17 @@ export default async function CheckoutSuccessPage({
 
     if (!sessionId) {
         return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-              
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Checkout
-                    </p>
-
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Invalid checkout session
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        We could not find a valid Stripe checkout session.
-                    </p>
-
-                    <Link
-                        href="/shop"
-                        className="
-                        mt-8 inline-flex rounded-lg 
-                        bg-white px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        Back to store
-                    </Link>
-                </section>
-            </main>
+            <CheckoutMessage
+                label="Checkout"
+                title="Invalid checkout session"
+                description="We could not find a valid Stripe checkout session."
+            />
         );
     }
 
     const supabase = await createClient();
 
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
+    const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
         return (
@@ -198,103 +201,21 @@ export default async function CheckoutSuccessPage({
         console.error("Failed to fetch order:", orderError);
 
         return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Checkout
-                    </p>
-
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Something went wrong
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        We could not retrieve your order. Please try again.
-                    </p>
-
-                    <Link
-                        href="/shop"
-                        className="
-                        mt-8 inline-flex rounded-lg 
-                        bg-white px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        Back to store
-                    </Link>
-                </section>
-            </main>
+            <CheckoutMessage
+                label="Checkout"
+                title="Something went wrong"
+                description="We could not retrieve your order. Please try again."
+            />
         );
     }
 
     if (!order) {
         return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Payment received
-                    </p>
-
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Thank you for your purchase.
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        Your payment was successful, but we could not find
-                        your order yet.
-                    </p>
-
-                    <Link
-                        href="/shop"
-                        className="
-                        mt-8 inline-flex rounded-lg 
-                        bg-white px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        Back to store
-                    </Link>
-                </section>
-            </main>
-        );
-    }
-
-    const orderItem = order.order_items?.[0];
-
-    const product = Array.isArray(orderItem?.products)
-        ? orderItem.products[0]
-        : orderItem?.products;
-
-    if (!product) {
-        return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Payment received
-                    </p>
-
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Purchase complete
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        Your payment was successful, but we could not find the
-                        purchased product.
-                    </p>
-
-                    <Link
-                        href="/shop"
-                        className="
-                        mt-8 inline-flex 
-                        rounded-lg bg-white 
-                        px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        Back to store
-                    </Link>
-                </section>
-            </main>
+            <CheckoutMessage
+                label="Payment received"
+                title="Thank you for your purchase"
+                description="Your payment was successful, but we could not find your order yet. Please try again shortly."
+            />
         );
     }
 
@@ -320,72 +241,115 @@ export default async function CheckoutSuccessPage({
                     </p>
 
                     <Link
-                        href={`/products/${product.slug}`}
+                        href="/shop"
                         className="
                         mt-8 inline-flex rounded-lg 
                         bg-white px-5 py-3 text-sm 
                         font-medium text-zinc-950 
                         transition hover:bg-zinc-200"
                     >
-                        View product
+                        Back to store
                     </Link>
                 </section>
             </main>
         );
     }
 
+    const products = order.order_items.flatMap((item) => {
+        const product = Array.isArray(item.products)
+            ? item.products[0]
+            : item.products
+
+
+        if (!product) {
+            return [];
+        }
+
+        return [{
+            productId: item.product_id,
+            title: product.title,
+            slug: product.slug,
+        }];
+    });
+
+    if (products.length === 0) {
+        return (
+            <CheckoutMessage
+                label="Payment received"
+                title="Purchase complete"
+                description="Your payment was successful, but we could not find the purchased products."
+            />
+        );
+    }
+
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
+            <ClearPurchasedCartItems
+                productIds={products.map((product) => product.productId)}
+            />
 
-            <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                    Order complete
-                </p>
-
-                <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                    Thank you for your purchase.
-                </h1>
-
-                <p className="mt-5 text-lg leading-8 text-zinc-400">
-                    Your payment was successful. Your digital product is ready
-                    to download.
-                </p>
-
-                <div className="mt-8 rounded-lg border border-zinc-800 bg-zinc-950/60 p-5 text-left">
-                    <p className="text-xs uppercase tracking-widest text-zinc-500">
-                        Product
+            <section className="mx-auto max-w-3xl px-6 py-24">
+                <header className="text-center">
+                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
+                        Order complete
                     </p>
 
-                    <p className="mt-2 font-medium text-white">
-                        {product.title}
-                    </p>
+                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
+                        Thank you for your purchase.
+                    </h1>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-4">
-                        <span className="text-sm text-zinc-500">
+                    <p className="mt-5 text-lg leading-8 text-zinc-400">
+                        Your payment was successful. Your digital product is ready
+                        to download.
+                    </p>
+                </header>
+
+                <div className="mt-10 space-y-6">
+                    {products.map((product) => (
+                        <article
+                            key={product.productId}
+                            className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-5"
+                        >
+                            <p className="text-xs uppercase tracking-widest text-zinc-500">
+                                Product
+                            </p>
+
+                            <h2 className="mt-2 font-medium text-white">
+                                {product.title}
+                            </h2>
+
+                            <div className="mt-5 border-t border-zinc-800 pt-5">
+                                <DownloadProductButton slug={product.slug} />
+                            </div>
+                        </article>
+                    ))}
+                </div>
+
+                <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+                    <div className="flex items-center justify-between">
+                        <span className="text-sm text-zinc-400">
                             Total
                         </span>
 
-                        <span className="text-sm font-medium text-white">
+                        <span className="text-lg font-semibold text-white">
                             {Number(order.total_amount).toFixed(2)}{" "}
                             {order.currency}
                         </span>
                     </div>
+
+                    <p className="mt-4 text-xs text-zinc-600">
+                        Order: {order.id}
+                    </p>
+
+                    <div className="mt-8 text-center">
+                        <Link
+                            href="/shop"
+                            className="inline-flex text-sm text-zinc-500 transition hover:text-white"
+                        >
+                            Back to store
+                        </Link>
+                    </div>
                 </div>
-
-                <div className="mt-8">
-                    <DownloadProductButton slug={product.slug} />
-                </div>
-
-                <Link
-                    href="/shop"
-                    className="mt-4 inline-flex text-sm text-zinc-500 transition hover:text-white"
-                >
-                    Back to store
-                </Link>
-
-                <p className="mt-6 text-xs text-zinc-600">
-                    Order: {order.id}
-                </p>
             </section>
         </main>
     );
