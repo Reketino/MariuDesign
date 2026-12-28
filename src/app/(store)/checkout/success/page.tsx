@@ -330,7 +330,13 @@ if (products.length === 0) {
                         <span  className="text-sm text-zinc-400">
                             Total
                         </span>
+
+                        <span className="text-lg font-semibold text-white">
+                            {Number(order.total_amount).toFixed(2)}{" "}
+                            {order.currency}
+                        </span>
                     </div>
+                    
                 </div>
             </section>
         </main>
