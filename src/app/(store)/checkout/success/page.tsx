@@ -219,6 +219,42 @@ export default async function CheckoutSuccessPage({
         );
     }
 
+        if (order.status !== "paid") {
+        return (
+            <main className="min-h-screen bg-zinc-950 text-zinc-100">
+                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
+                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
+                        Payment received
+                    </p>
+
+                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
+                        Payment received
+                    </h1>
+
+                    <p className="mt-5 text-lg leading-8 text-zinc-400">
+                        Your payment was successful. We are just waiting for
+                        the order confirmation to finish processing.
+                    </p>
+
+                    <p className="mt-4 text-xs text-zinc-600">
+                        Order: {order.id}
+                    </p>
+
+                    <Link
+                        href="/shop"
+                        className="
+                        mt-8 inline-flex rounded-lg 
+                        bg-white px-5 py-3 text-sm 
+                        font-medium text-zinc-950 
+                        transition hover:bg-zinc-200"
+                    >
+                        View product
+                    </Link>
+                </section>
+            </main>
+        );
+    }
+
     const orderItem = order.order_items?.[0];
 
     const product = Array.isArray(orderItem?.products)
@@ -258,41 +294,7 @@ export default async function CheckoutSuccessPage({
         );
     }
 
-    if (order.status !== "paid") {
-        return (
-            <main className="min-h-screen bg-zinc-950 text-zinc-100">
-                <section className="mx-auto max-w-2xl px-6 py-24 text-center">
-                    <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
-                        Payment received
-                    </p>
 
-                    <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white">
-                        Payment received
-                    </h1>
-
-                    <p className="mt-5 text-lg leading-8 text-zinc-400">
-                        Your payment was successful. We are just waiting for
-                        the order confirmation to finish processing.
-                    </p>
-
-                    <p className="mt-4 text-xs text-zinc-600">
-                        Order: {order.id}
-                    </p>
-
-                    <Link
-                        href={`/products/${product.slug}`}
-                        className="
-                        mt-8 inline-flex rounded-lg 
-                        bg-white px-5 py-3 text-sm 
-                        font-medium text-zinc-950 
-                        transition hover:bg-zinc-200"
-                    >
-                        View product
-                    </Link>
-                </section>
-            </main>
-        );
-    }
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
