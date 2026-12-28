@@ -289,6 +289,7 @@ if (products.length === 0) {
             />
 
             <section className="mx-auto max-w-3xl px-6 py-24">
+                <header className="text-center">
                 <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
                     Order complete
                 </p>
@@ -301,6 +302,7 @@ if (products.length === 0) {
                     Your payment was successful. Your digital product is ready
                     to download.
                 </p>
+                </header>
 
                 <div className="mt-8 rounded-lg border border-zinc-800 bg-zinc-950/60 p-5 text-left">
                     <p className="text-xs uppercase tracking-widest text-zinc-500">
