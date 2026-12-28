@@ -284,6 +284,9 @@ if (products.length === 0) {
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
+            <ClearPurchasedCartItems
+                productIds={products.map((product) => product.productId)}
+            />
 
             <section className="mx-auto max-w-2xl px-6 py-24 text-center">
                 <p className="text-sm font-medium uppercase tracking-widest text-zinc-500">
