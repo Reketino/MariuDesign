@@ -248,7 +248,7 @@ export default async function CheckoutSuccessPage({
                         font-medium text-zinc-950 
                         transition hover:bg-zinc-200"
                     >
-                        View product
+                        Back to store
                     </Link>
                 </section>
             </main>
