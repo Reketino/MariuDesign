@@ -72,9 +72,7 @@ async function markOrderAsPaid(
     .eq("stripe_checkout_session_id", session.id);
 
   if (updateError) {
-    throw new Error(
-      `Failed to mark order ${orderId} as paid: ${updateError.message}`,
-    );
+    throw new Error(`Failed to mark order ${orderId} as paid: ${updateError.message}`);
   }
 
   console.log(
