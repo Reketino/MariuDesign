@@ -313,6 +313,10 @@ if (products.length === 0) {
                             <p className="text-xs uppercase tracking-widest text-zinc-500">
                                 Product
                             </p>
+
+                            <h2 className="mt-2 font-medium text-white">
+                                {product.title}
+                            </h2>
                         </article>
                     ))}
                 </div>
