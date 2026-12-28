@@ -259,11 +259,18 @@ export default async function CheckoutSuccessPage({
         const product = Array.isArray(item.products)
             ? item.products[0]
             : item.products
-    })
+    
 
     if (!product) {
         return[];
     }
+
+    return[{
+        productId: item.product_id,
+        title: product.title,
+        slug: product.slug,
+    }];
+});
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
