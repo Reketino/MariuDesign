@@ -346,7 +346,7 @@ if (products.length === 0) {
                             href="/shop"
                             className="inline-flex text-sm text-zinc-500 transition hover:text-white"
                         >
-                            
+                            Back to store
                         </Link>
                     </div>
                 </div>
