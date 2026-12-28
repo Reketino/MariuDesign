@@ -304,41 +304,16 @@ if (products.length === 0) {
                 </p>
                 </header>
 
-                <div className="mt-8 rounded-lg border border-zinc-800 bg-zinc-950/60 p-5 text-left">
-                    <p className="text-xs uppercase tracking-widest text-zinc-500">
-                        Product
-                    </p>
-
-                    <p className="mt-2 font-medium text-white">
-                        {product.title}
-                    </p>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-4">
-                        <span className="text-sm text-zinc-500">
-                            Total
-                        </span>
-
-                        <span className="text-sm font-medium text-white">
-                            {Number(order.total_amount).toFixed(2)}{" "}
-                            {order.currency}
-                        </span>
-                    </div>
+                <div className="mt-10 space-y-6">
+                    {products.map((product) => (
+                        <article
+                            key={product.productId}
+                            className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-5"
+                        >
+                            
+                        </article>
+                    ))}
                 </div>
-
-                <div className="mt-8">
-                    <DownloadProductButton slug={product.slug} />
-                </div>
-
-                <Link
-                    href="/shop"
-                    className="mt-4 inline-flex text-sm text-zinc-500 transition hover:text-white"
-                >
-                    Back to store
-                </Link>
-
-                <p className="mt-6 text-xs text-zinc-600">
-                    Order: {order.id}
-                </p>
             </section>
         </main>
     );
