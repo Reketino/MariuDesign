@@ -272,6 +272,16 @@ export default async function CheckoutSuccessPage({
     }];
 });
 
+if (products.length === 0) {
+    return (
+        <CheckoutMessage
+            label="Payment received"
+            title="Purchase complete"
+            description="Your payment was successful, but we could not find the purchased products."
+        />
+    )
+}
+
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
 
