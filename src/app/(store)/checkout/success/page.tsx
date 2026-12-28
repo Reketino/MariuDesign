@@ -326,7 +326,11 @@ if (products.length === 0) {
                 </div>
 
                 <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-                
+                    <div className="flex items-center justify-between">
+                        <span  className="text-sm text-zinc-400">
+                            Total
+                        </span>
+                    </div>
                 </div>
             </section>
         </main>
