@@ -255,9 +255,11 @@ export default async function CheckoutSuccessPage({
         );
     }
 
-    const product = Array.isArray(orderItem?.products)
-        ? orderItem.products[0]
-        : orderItem?.products;
+    const products = order.order_items.flatMap((item) => {
+        const product = Array.isArray(item.products)
+            ? item.products[0]
+            : item.products
+    })
 
     if (!product) {
         return (
