@@ -62,10 +62,7 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     console.error("Failed to delete document record:", deleteError);
 
     return NextResponse.json(
-      {
-        error:
-          "The file may have been removed, but the document record could not be deleted. Please check the admin documents page.",
-      },
+      {error:"The file may have been removed, but the document record could not be deleted. Please check the admin documents page."},
       { status: 500 },
     );
   }
