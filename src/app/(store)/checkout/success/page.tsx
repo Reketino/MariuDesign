@@ -22,7 +22,11 @@ function CheckoutMessage({
     title: string;
     description: string;
 }) {
-
+return (
+    <main className="">
+        
+    </main>
+)
 }
 
 export default async function CheckoutSuccessPage({
