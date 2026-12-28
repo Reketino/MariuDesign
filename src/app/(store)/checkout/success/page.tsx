@@ -317,6 +317,10 @@ if (products.length === 0) {
                             <h2 className="mt-2 font-medium text-white">
                                 {product.title}
                             </h2>
+
+                            <div className="mt-5 border-t border-zinc-800 pt-5">
+                                <DownloadProductButton slug={product.slug} />
+                            </div>
                         </article>
                     ))}
                 </div>
