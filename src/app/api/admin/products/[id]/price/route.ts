@@ -72,9 +72,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 
     if (!/^\d+(\.\d{1,2})?$/.test(amountString)) {
       return NextResponse.json(
-        {
-          error: "Price must be a valid number with no more than two decimals.",
-        },
+        { error: "Price must be a valid number with no more than two decimals." },
         { status: 400 },
       );
     }
