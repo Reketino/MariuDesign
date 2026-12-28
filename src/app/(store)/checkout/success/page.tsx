@@ -23,8 +23,8 @@ function CheckoutMessage({
     description: string;
 }) {
 return (
-    <main className="">
-        
+    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+
     </main>
 )
 }
