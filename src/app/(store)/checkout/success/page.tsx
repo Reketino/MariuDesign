@@ -336,7 +336,10 @@ if (products.length === 0) {
                             {order.currency}
                         </span>
                     </div>
-                    
+
+                    <p className="mt-4 text-xs text-zinc-600">
+                        Order: {order.id}
+                    </p>
                 </div>
             </section>
         </main>
