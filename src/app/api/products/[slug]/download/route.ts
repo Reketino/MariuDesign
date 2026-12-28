@@ -99,8 +99,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
       .createSignedUrl(file.storage_path, SIGNED_URL_EXPIRY);
 
     if (error || !data?.signedUrl) {
-      console.error(
-        `Failed to create download link for ${file.file_name}:`,
+      console.error(`Failed to create download link for ${file.file_name}:`,
         error,
       );
 

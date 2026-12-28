@@ -30,9 +30,7 @@ async function markOrderAsPaid(
   }
 
   if (order.status !== "pending") {
-    console.warn(
-      `Order ${orderId} cannot be marked as paid. Current status: ${order.status}`,
-    );
+    console.warn(`Order ${orderId} cannot be marked as paid. Current status: ${order.status}`);
     return;
   }
 
@@ -41,9 +39,7 @@ async function markOrderAsPaid(
   }
 
   if (session.payment_status !== "paid") {
-    console.log(
-      `Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`,
-    );
+    console.log(`Order ${orderId} is not paid yet. Payment status: ${session.payment_status}`);
     return;
   }
 
@@ -65,9 +61,7 @@ async function markOrderAsPaid(
     stripeAmount === null ||
     stripeAmount !== expectedAmount
   ) {
-    throw new Error(
-      `Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`,
-    );
+    throw new Error(`Payment amount mismatch for order ${orderId}. Expected ${expectedAmount}, received ${stripeAmount}.`);
   }
 
   const { error: updateError } = await supabaseAdmin
@@ -78,14 +72,10 @@ async function markOrderAsPaid(
     .eq("stripe_checkout_session_id", session.id);
 
   if (updateError) {
-    throw new Error(
-      `Failed to mark order ${orderId} as paid: ${updateError.message}`,
-    );
+    throw new Error(`Failed to mark order ${orderId} as paid: ${updateError.message}`);
   }
 
-  console.log(
-    `Order ${orderId} marked as paid (${stripeAmount / 100} ${stripeCurrency}).`,
-  );
+  console.log(`Order ${orderId} marked as paid (${stripeAmount / 100} ${stripeCurrency}).`);
 }
 
 async function markOrderAsFailed(
@@ -93,8 +83,7 @@ async function markOrderAsFailed(
 ): Promise<void> {
   const orderId = session.metadata?.order_id;
 
-  if (!orderId) {
-    console.warn("Failed Stripe session is missing order_id metadata.");
+  if (!orderId) {console.warn("Failed Stripe session is missing order_id metadata.");
     return;
   }
 
