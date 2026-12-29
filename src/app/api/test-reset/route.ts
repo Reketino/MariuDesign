@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { error } from "console";
+
 
 export async function POST() {
   if (process.env.NODE_ENV === "production") {
