@@ -11,4 +11,6 @@ export async function POST() {
             { status: 400 },
         );
     }
+
+    const testUserId = process.env.MARIUDESIGN_TEST_USER_ID;
 }
