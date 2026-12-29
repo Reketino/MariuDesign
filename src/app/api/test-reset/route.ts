@@ -106,5 +106,5 @@ export async function POST() {
         deleteOrders: deleteOrders?.length ?? 0,
         deleteOrderItems: deleteItems?.length ?? 0,
         message: "Test orders successfully reset.",
-    })
+    });
 }
