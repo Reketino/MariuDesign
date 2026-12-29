@@ -64,6 +64,6 @@ export async function POST() {
             deleteOrders: 0,
             deleteOrderItems: 0,
             message: "No test orders found.",
-        })
+        });
     }
 }
