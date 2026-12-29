@@ -29,4 +29,6 @@ export async function POST() {
             { status: 403 },
         );
     }
+
+    const supabase = await createClient();
 }
