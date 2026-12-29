@@ -22,4 +22,11 @@ export async function POST() {
             { status: 500 },
         );
     }
+
+    if (!stripeSecretKey.startsWith("sk_test_")) {
+        return NextResponse.json(
+            { error: "Stripe test mode is required" },
+            { status: 403 },
+        );
+    }
 }
