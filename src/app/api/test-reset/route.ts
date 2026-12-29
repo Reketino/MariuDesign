@@ -77,5 +77,10 @@ export async function POST() {
 
     if (itemsError) {
         console.error("Failed to delete test order items:", itemsError);
+
+        return NextResponse.json(
+            { error: "Could not delete test order items." },
+            { status: 500 },
+        );
     }
 }
