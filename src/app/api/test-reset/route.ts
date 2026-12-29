@@ -66,4 +66,6 @@ export async function POST() {
             message: "No test orders found.",
         });
     }
+
+    const orderIds = orders.map((order) => order.id);
 }
