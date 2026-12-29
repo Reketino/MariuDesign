@@ -41,6 +41,6 @@ export async function POST() {
         return NextResponse.json(
             { error: "Unauthorized" },
             { status: 403 },
-        )
+        );
     }
 }
