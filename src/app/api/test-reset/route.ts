@@ -83,4 +83,12 @@ export async function POST() {
             { status: 500 },
         );
     }
+
+    const { data: deleteOrders, error: deleteOrdersError } =
+        await supabaseAdmin
+            .from("orders")
+            .delete()
+            .eq("user_id", testUserId)
+            .in("id", orderIds)
+            .select("id");
 }
