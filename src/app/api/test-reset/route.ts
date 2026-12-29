@@ -48,4 +48,8 @@ export async function POST() {
         .from ("orders")
         .select("id")
         .eq("user_id", testUserId);
+
+    if (ordersError) {
+        console.error("Failed to fetch test orders:", ordersError);
+    }
 }
