@@ -51,5 +51,10 @@ export async function POST() {
 
     if (ordersError) {
         console.error("Failed to fetch test orders:", ordersError);
+
+        return NextResponse.json(
+            { error: "Could not fetch test orders." },
+            { status: 500 },
+        )
     }
 }
