@@ -91,4 +91,13 @@ export async function POST() {
             .eq("user_id", testUserId)
             .in("id", orderIds)
             .select("id");
+    
+    if (deleteOrdersError) {
+        console.error("Failed to delete test orders:", deleteOrdersError)
+
+        return NextResponse.json(
+            { error: "Could not delete test orders." },
+            { status: 500 },
+        );
+    }
 }
