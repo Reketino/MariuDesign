@@ -13,4 +13,5 @@ export async function POST() {
     }
 
     const testUserId = process.env.MARIUDESIGN_TEST_USER_ID;
+    const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 }
