@@ -74,4 +74,8 @@ export async function POST() {
         .delete()
         .in("order_id", orderIds)
         .select("id");
+
+    if (itemsError) {
+        console.error("Failed to delete test order items:", itemsError);
+    }
 }
