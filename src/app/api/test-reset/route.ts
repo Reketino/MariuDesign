@@ -32,7 +32,7 @@ export async function POST() {
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (!authError || !user || user.id !== testUserId) {
+  if (authError || !user || user.id !== testUserId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
   }
 
