@@ -100,4 +100,11 @@ export async function POST() {
             { status: 500 },
         );
     }
+
+    return NextResponse.json({
+        success: true,
+        deleteOrders: deleteOrders?.length ?? 0,
+        deleteOrderItems: deleteItems?.length ?? 0,
+        message: "Test orders successfully reset.",
+    })
 }
