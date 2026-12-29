@@ -57,4 +57,13 @@ export async function POST() {
             { status: 500 },
         );
     }
+
+    if (!orders || orders.length === 0) {
+        return NextResponse.json({
+            success: true,
+            deleteOrders: 0,
+            deleteOrderItems: 0,
+            message: "No test orders found.",
+        })
+    }
 }
