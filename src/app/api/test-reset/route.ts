@@ -68,4 +68,10 @@ export async function POST() {
     }
 
     const orderIds = orders.map((order) => order.id);
+
+    const { data: deleteItems, error: itemsError } = await supabaseAdmin
+        .from("order_items")
+        .delete()
+        .in("order_id", orderIds)
+        .select("id");
 }
