@@ -43,4 +43,9 @@ export async function POST() {
             { status: 403 },
         );
     }
+
+    const { data: orders, error: ordersError } = await supabaseAdmin
+        .from ("orders")
+        .select("id")
+        .eq("user_id", testUserId);
 }
