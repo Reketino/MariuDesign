@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { error } from "console";
 
 export async function POST() {
     if (process.env.NODE_ENV === "production") {
@@ -14,4 +15,11 @@ export async function POST() {
 
     const testUserId = process.env.MARIUDESIGN_TEST_USER_ID;
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+
+    if (!testUserId || !stripeSecretKey) {
+        return NextResponse.json(
+            { error: "Test configuration is missing." },
+            { status: 500 },
+        );
+    }
 }
