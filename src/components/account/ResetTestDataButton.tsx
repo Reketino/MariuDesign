@@ -66,6 +66,7 @@ export default function ResetTestDataButton() {
 
             <button
                 type="button"
+                onClick={handleReset}
                 disabled={isLoading}
                 className="
                     mt-4 inline-flex items-center justify-center
