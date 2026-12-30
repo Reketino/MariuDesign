@@ -81,8 +81,12 @@ export default function ResetTestDataButton() {
             </button>
 
             {message && (
-                
-            )}
+                <p role="status"
+                   className="mt-3 text-sm text-emerald-400"
+                >
+                    
+                </p>    
+                )}
         </section>
     )
 }
