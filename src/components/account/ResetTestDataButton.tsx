@@ -33,6 +33,12 @@ export default function ResetTestDataButton() {
                     result.error ?? "Could not reset test data."
                 );
             }
+
+            setMessage(
+                `Successfully deleted ${result.deletedOrders ?? result.deleteOrders ?? 0} orders and ${
+                    result.deletedOrderItems ?? result.deleteOrderItems ?? 0
+                } order items.`,
+            )
         }
     }
 }
