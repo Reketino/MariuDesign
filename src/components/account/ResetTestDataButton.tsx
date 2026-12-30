@@ -55,7 +55,14 @@ export default function ResetTestDataButton() {
     return (
         <section className="mt-6 rounded-lg border border-red-500/20 bg-red-500/5 p-4">
             <div>
-                
+                <p className="text-sm font-semibold text-red-300">
+                    Test environment
+                </p>
+
+                <p className="mt-1 text-xs leading-5 text-zinc-400">
+                    Reset all purchases belonging to this test account.
+                    Your account and products will not be deleted.
+                </p>
             </div>
         </section>
     )
