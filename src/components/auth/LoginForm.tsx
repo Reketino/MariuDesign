@@ -210,8 +210,8 @@ export default function LoginForm() {
                                 onChange={(event) => setPassword(event.target.value)}
                                 required
                                 className="
-                                w-full rounded-xl border border-zinc-700 
-                                bg-zinc-950 px-4 py-3 text-sm text-white 
+                                    w-full rounded-xl border border-zinc-700 
+                                    px-4 py-3 text-sm text-white bg-zinc-950 
                                 outline-none transition placeholder:text-zinc-600 
                                 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-700
                                 "
