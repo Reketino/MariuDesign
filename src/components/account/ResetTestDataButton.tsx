@@ -19,5 +19,6 @@ export default function ResetTestDataButton() {
 
         setIsLoading(true);
         setMessage(null);
+        setError(null);
     }
 }
