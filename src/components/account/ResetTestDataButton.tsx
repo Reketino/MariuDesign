@@ -16,5 +16,7 @@ export default function ResetTestDataButton() {
         );
 
         if (!confirmed) return;
+
+        setIsLoading(true);
     }
 }
