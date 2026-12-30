@@ -235,10 +235,10 @@ export default function LoginForm() {
                             type="submit"
                             disabled={loading || googleLoading}
                             className="
-                            w-full rounded-xl bg-white px-4 py-3 
-                            text-sm font-semibold text-zinc-950 
-                            transition hover:bg-zinc-200 
-                            disabled:cursor-not-allowed disabled:opacity-60
+                                w-full rounded-xl bg-white px-4 py-3 
+                                text-sm font-semibold text-zinc-950 
+                                transition hover:bg-zinc-200 
+                                disabled:cursor-not-allowed disabled:opacity-60
                             "
                         >
                             {loading ? "Signing in..." : "Sign in"}
