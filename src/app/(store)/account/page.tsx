@@ -123,7 +123,7 @@ export default async function AccountPage() {
 
                         {process.env.NODE_ENV !== "production" &&
                             user.id === process.env.MARIUDESIGN_TEST_USER_ID && (
-
+                                <ResetTestDataButton />
                         )}
                     </section>
 
