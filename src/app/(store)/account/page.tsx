@@ -124,7 +124,7 @@ export default async function AccountPage() {
                         {process.env.NODE_ENV !== "production" &&
                             user.id === process.env.MARIUDESIGN_TEST_USER_ID && (
                                 <ResetTestDataButton />
-                        )}
+                            )}
                     </section>
 
                     <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
