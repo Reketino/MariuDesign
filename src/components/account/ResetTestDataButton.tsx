@@ -47,6 +47,8 @@ export default function ResetTestDataButton() {
                 ? err.message
                 : "Something went wrong.",            
             );
+        } finally {
+            
         }
     }
 }
