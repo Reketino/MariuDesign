@@ -77,8 +77,10 @@ export default function ResetTestDataButton() {
                     disabled:cursor-not-allowed disabled:opacity-50
                 "
             >
-
+                {isLoading ? "Resetting..." : "Reset test data"}
             </button>
+
+            
         </section>
     )
 }
