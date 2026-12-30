@@ -7,4 +7,5 @@ export default function ResetTestDataButton() {
     const router = useRouter();
 
     const [isLoading, setIsLoading] = useState(false);
+    const [message, setMessage] = useState<string | null>(null);
 }
