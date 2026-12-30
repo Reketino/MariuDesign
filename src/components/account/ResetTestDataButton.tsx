@@ -39,6 +39,8 @@ export default function ResetTestDataButton() {
                     result.deletedOrderItems ?? result.deleteOrderItems ?? 0
                 } order items.`,
             );
+
+            router.refresh();
         }
     }
 }
