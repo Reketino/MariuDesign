@@ -48,7 +48,7 @@ export default function ResetTestDataButton() {
                 : "Something went wrong.",            
             );
         } finally {
-            
+            setIsLoading(false);
         }
     }
 }
