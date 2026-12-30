@@ -175,10 +175,10 @@ export default function LoginForm() {
                                 onChange={(event) => setEmail(event.target.value)}
                                 required
                                 className="
-                                w-full rounded-xl border border-zinc-700 
-                                bg-zinc-950 px-4 py-3 text-sm text-white 
-                                outline-none transition placeholder:text-zinc-600 
-                                focus:border-zinc-400 focus:ring-2 focus:ring-zinc-700
+                                    w-full rounded-xl border border-zinc-700 
+                                    px-4 py-3  text-sm text-white bg-zinc-950
+                                    outline-none transition placeholder:text-zinc-600 
+                                    focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
                                 "
                             />
                         </div>
@@ -210,10 +210,10 @@ export default function LoginForm() {
                                 onChange={(event) => setPassword(event.target.value)}
                                 required
                                 className="
-                                w-full rounded-xl border border-zinc-700 
-                                bg-zinc-950 px-4 py-3 text-sm text-white 
-                                outline-none transition placeholder:text-zinc-600 
-                                focus:border-zinc-400 focus:ring-2 focus:ring-zinc-700
+                                    w-full rounded-xl border border-zinc-700 
+                                    px-4 py-3 text-sm text-white bg-zinc-950 
+                                    outline-none transition placeholder:text-zinc-600 
+                                    focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
                                 "
                             />
                         </div>
@@ -235,10 +235,10 @@ export default function LoginForm() {
                             type="submit"
                             disabled={loading || googleLoading}
                             className="
-                            w-full rounded-xl bg-white px-4 py-3 
-                            text-sm font-semibold text-zinc-950 
-                            transition hover:bg-zinc-200 
-                            disabled:cursor-not-allowed disabled:opacity-60
+                                w-full rounded-xl bg-white px-4 py-3 
+                                text-sm font-semibold text-zinc-950 
+                                transition hover:bg-zinc-200 
+                                disabled:cursor-not-allowed disabled:opacity-60
                             "
                         >
                             {loading ? "Signing in..." : "Sign in"}
