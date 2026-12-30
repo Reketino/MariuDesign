@@ -27,6 +27,12 @@ export default function ResetTestDataButton() {
             });
 
             const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.error ?? "Could not reset test data."
+                )
+            }
         }
     }
 }
