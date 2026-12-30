@@ -120,6 +120,11 @@ export default async function AccountPage() {
                         <div className="mt-6">
                             <LogoutButton />
                         </div>
+
+                        {process.env.NODE_ENV !== "production" &&
+                            user.id === process.env.MARIUDESIGN_TEST_USER_ID && (
+
+                        )}
                     </section>
 
                     <section className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
