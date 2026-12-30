@@ -31,7 +31,7 @@ export default function ResetTestDataButton() {
             if (!response.ok || !result.success) {
                 throw new Error(
                     result.error ?? "Could not reset test data."
-                )
+                );
             }
         }
     }
