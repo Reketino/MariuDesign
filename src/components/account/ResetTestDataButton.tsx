@@ -35,8 +35,7 @@ export default function ResetTestDataButton() {
             }
 
             setMessage(
-                `Successfully deleted ${result.deletedOrders ?? result.deleteOrders ?? 0} orders and ${
-                    result.deletedOrderItems ?? result.deleteOrderItems ?? 0
+                `Successfully deleted ${result.deletedOrders ?? result.deleteOrders ?? 0} orders and ${result.deletedOrderItems ?? result.deleteOrderItems ?? 0
                 } order items.`,
             );
 
@@ -44,8 +43,8 @@ export default function ResetTestDataButton() {
         } catch (err) {
             setError(
                 err instanceof Error
-                ? err.message
-                : "Something went wrong.",            
+                    ? err.message
+                    : "Something went wrong.",
             );
         } finally {
             setIsLoading(false);
@@ -82,19 +81,19 @@ export default function ResetTestDataButton() {
 
             {message && (
                 <p role="status"
-                   className="mt-3 text-sm text-emerald-400"
+                    className="mt-3 text-sm text-emerald-400"
                 >
                     {message}
-                </p>    
-                )}
+                </p>
+            )}
 
-                {error && (
-                    <p role="alert"
-                        className="mt-3 text-sm text-red-400"
-                    >
-                        {error}
-                    </p>
-                )}
+            {error && (
+                <p role="alert"
+                    className="mt-3 text-sm text-red-400"
+                >
+                    {error}
+                </p>
+            )}
         </section>
     );
 }
