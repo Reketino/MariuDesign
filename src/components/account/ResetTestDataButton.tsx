@@ -22,7 +22,9 @@ export default function ResetTestDataButton() {
         setError(null);
 
         try {
-            
+            const response = await fetch("/api/admin/test-reset", {
+                method: "POST",
+            })
         }
     }
 }
