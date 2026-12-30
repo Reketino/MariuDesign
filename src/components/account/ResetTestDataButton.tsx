@@ -80,7 +80,9 @@ export default function ResetTestDataButton() {
                 {isLoading ? "Resetting..." : "Reset test data"}
             </button>
 
-            
+            {message && (
+                
+            )}
         </section>
     )
 }
