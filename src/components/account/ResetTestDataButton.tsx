@@ -14,5 +14,7 @@ export default function ResetTestDataButton() {
         const confirmed = window.confirm(
             "Are you sure you want to reset all test purchases? This action cannot be undone.",
         );
+
+        if (!confirmed) return;
     }
 }
