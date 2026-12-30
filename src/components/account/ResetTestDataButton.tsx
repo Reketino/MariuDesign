@@ -41,6 +41,8 @@ export default function ResetTestDataButton() {
             );
 
             router.refresh();
+        } catch (err) {
+            
         }
     }
 }
