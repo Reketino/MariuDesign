@@ -38,7 +38,7 @@ export default function ResetTestDataButton() {
                 `Successfully deleted ${result.deletedOrders ?? result.deleteOrders ?? 0} orders and ${
                     result.deletedOrderItems ?? result.deleteOrderItems ?? 0
                 } order items.`,
-            )
+            );
         }
     }
 }
