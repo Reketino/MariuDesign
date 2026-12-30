@@ -9,4 +9,10 @@ export default function ResetTestDataButton() {
     const [isLoading, setIsLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    async function handleReset() {
+        const confirmed = window.confirm(
+            "Are you sure you want to reset all test purchases? This action cannot be undone.",
+        );
+    }
 }
