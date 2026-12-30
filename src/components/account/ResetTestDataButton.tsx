@@ -8,4 +8,5 @@ export default function ResetTestDataButton() {
 
     const [isLoading, setIsLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
 }
