@@ -50,7 +50,7 @@ export default function ForgotPasswordForm() {
                 </Link>
 
                 <p className="mt-3 text-sm text-zinc-400">
-                    Recover access to your account.
+                    Secure your account with a new password
                 </p>
             </section>
         </main>
