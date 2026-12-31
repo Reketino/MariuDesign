@@ -25,6 +25,11 @@ export default function ForgotPasswordForm() {
                 email.trim(),
                 { redirectTo: `${window.location.origin}/auth/callback?next=/reset-password` },
             );
+
+            if (error) {
+                setError("Unable to send the recovery email. Please try again.");
+                return;
+            }
         }
     }
 }
