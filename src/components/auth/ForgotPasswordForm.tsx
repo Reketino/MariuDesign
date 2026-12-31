@@ -30,6 +30,8 @@ export default function ForgotPasswordForm() {
                 setError("Unable to send the recovery email. Please try again.");
                 return;
             }
+
+            setSuccess("If an account exists with this email address, you will receive a password reset link shortly.")
         }
     }
 }
