@@ -93,11 +93,11 @@ export default function LoginForm() {
                         onClick={handleGoogleSignIn}
                         disabled={googleLoading || loading}
                         className="
-                        flex w-full items-center justify-center 
-                        gap-3 rounded-xl border border-zinc-700 
-                         px-4 py-3 bg-zinc-950 text-sm font-medium transition 
-                        hover:border-zinc-500 hover:bg-zinc-800 
-                        disabled:cursor-not-allowed disabled:opacity-60
+                            flex w-full items-center justify-center 
+                            gap-3 rounded-xl border border-zinc-700 
+                            px-4 py-3 bg-zinc-950 text-sm font-medium transition 
+                            hover:border-zinc-500 hover:bg-zinc-800 
+                            disabled:cursor-not-allowed disabled:opacity-60
                         "
                     >
                         <svg
