@@ -273,9 +273,11 @@ export default async function AdminPage() {
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <span className="
-                                flex size-10 items-center justify-center 
-                                rounded-lg border border-white/[0.07] 
-                                bg-white/3 text-zinc-300">
+                                        flex size-10 items-center justify-center 
+                                        rounded-lg border border-white/[0.07] 
+                                        bg-white/3 text-zinc-300
+                                    "
+                                >
                                     <StatIcon icon="guides" />
                                 </span>
 
