@@ -95,7 +95,7 @@ export default function ForgotPasswordForm() {
                             "
                             />
                             </div>
-                            
+
                             {error && (
                                 <p 
                                     role="alert"
@@ -127,6 +127,10 @@ export default function ForgotPasswordForm() {
                                     {loading ? "Sending email..." : "Send reset link"}
                                 </button>
                 </form>
+
+                <p className="mt-6 text-center text-sm text-zinc-400">
+                    Remember your password?{" "}
+                </p>
                 </section>
             </section>
         </main>
