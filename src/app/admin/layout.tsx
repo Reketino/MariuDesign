@@ -38,9 +38,10 @@ export default async function AdminLayout({
                                 "
                             >
                                 <span className="
-                            flex size-8 items-center justify-center 
-                            rounded-lg border border-white/10 
-                            bg-white/5 text-sm font-semibold text-white"
+                                        flex size-8 items-center justify-center 
+                                        rounded-lg border border-white/10 
+                                        text-sm bg-white/5 font-semibold text-white
+                                    "
                                 >
                                     M
                                 </span>
