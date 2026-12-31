@@ -32,10 +32,10 @@ export default async function AdminLayout({
                             <Link
                                 href="/"
                                 className="
-                        rounded-lg border border-zinc-700 px-3 py-2 
-                        text-sm text-zinc-300 hover:text-white
-                        transition hover:border-zinc-500 
-                        "
+                                    rounded-lg border border-zinc-700 px-3 py-2 
+                                    text-sm text-zinc-300 hover:text-white
+                                    transition hover:border-zinc-500 
+                                "
                             >
                                 <span className="
                             flex size-8 items-center justify-center 
