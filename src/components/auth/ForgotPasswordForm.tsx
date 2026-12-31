@@ -94,7 +94,8 @@ export default function ForgotPasswordForm() {
                                 focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
                             "
                             />
-
+                            </div>
+                            
                             {error && (
                                 <p 
                                     role="alert"
@@ -125,7 +126,6 @@ export default function ForgotPasswordForm() {
                                 >
                                     {loading ? "Sending email..." : "Send reset link"}
                                 </button>
-                    </div>
                 </form>
                 </section>
             </section>
