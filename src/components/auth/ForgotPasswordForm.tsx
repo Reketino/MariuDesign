@@ -60,6 +60,11 @@ export default function ForgotPasswordForm() {
                     <h1 className="text-2xl font-semibold tracking-tight">
                         Forgot password?
                     </h1>
+
+                    <p className="mt-2 text-sm leading-6 text-zinc-400">
+                        Enter your email address and we will send you a
+                        link to reset your password.
+                    </p>
                 </header>
                 </section>
             </section>
