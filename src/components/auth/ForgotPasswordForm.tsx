@@ -13,5 +13,7 @@ export default function ForgotPasswordForm() {
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
+        setError("");
     }
 }
