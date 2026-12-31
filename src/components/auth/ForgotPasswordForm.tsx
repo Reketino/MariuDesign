@@ -38,4 +38,17 @@ export default function ForgotPasswordForm() {
             setLoading(false);
         }
     }
+
+    return (
+        <main className="flex min-h-screen items-center justify-center bg-zinc-950 px-4 py-12 text-white">
+            <section className="w-full max-w-md">
+                <Link
+                    href="/"
+                    className="text-2xl font-semibold tracking-tight"
+                >
+                    Mariudesign
+                </Link>
+            </section>
+        </main>
+    )
 }
