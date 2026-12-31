@@ -75,6 +75,25 @@ export default function ForgotPasswordForm() {
                         >
                             Email address
                         </label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            placeholder="you@example.com"
+                            value={email}
+                            onChange={(event) => 
+                                setEmail(event.target.value)
+                            }
+                            required
+                            className="
+                                w-full rounded-xl border border-zinc-700 
+                                px-4 py-3 bg-zinc-950 text-sm text-white    
+                                outline-none transition placeholder:text-zinc-600 
+                                focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
+                            "
+                            />
                     </div>
                 </form>
                 </section>
