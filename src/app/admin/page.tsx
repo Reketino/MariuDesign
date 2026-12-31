@@ -348,9 +348,9 @@ export default async function AdminPage() {
                             key={item.href}
                             href={item.href}
                             className="
-                            group flex items-center justify-between rounded-xl 
-                            border border-white/[0.07] bg-[#111111] p-4 
-                            transition hover:border-white/16 hover:bg-[#161616]
+                                group flex items-center justify-between rounded-xl 
+                                border border-white/[0.07] bg-[#111111] p-4 
+                                transition hover:border-white/16 hover:bg-[#161616]
                             "
                         >
                             <div>
