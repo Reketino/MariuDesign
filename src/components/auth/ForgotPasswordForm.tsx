@@ -140,5 +140,5 @@ export default function ForgotPasswordForm() {
                 </section>
             </section>
         </main>
-    )
+    );
 }
