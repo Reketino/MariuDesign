@@ -16,5 +16,6 @@ export default function ForgotPasswordForm() {
 
         setError("");
         setSuccess("");
+        setLoading(true);
     }
 }
