@@ -94,6 +94,15 @@ export default function ForgotPasswordForm() {
                                 focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
                             "
                             />
+
+                            {error && (
+                                <p 
+                                    role="alert"
+                                    className="rounded-xl border border-red-900/70 bg-red-950/40 px-4 py-3 text-sm text-red-300"
+                                >
+                                    {error}
+                                </p>
+                            )}
                     </div>
                 </form>
                 </section>
