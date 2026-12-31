@@ -32,15 +32,16 @@ export default async function AdminLayout({
                             <Link
                                 href="/"
                                 className="
-                        rounded-lg border border-zinc-700 px-3 py-2 
-                        text-sm text-zinc-300 hover:text-white
-                        transition hover:border-zinc-500 
-                        "
+                                    rounded-lg border border-zinc-700 px-3 py-2 
+                                    text-sm text-zinc-300 hover:text-white
+                                    transition hover:border-zinc-500 
+                                "
                             >
                                 <span className="
-                            flex size-8 items-center justify-center 
-                            rounded-lg border border-white/10 
-                            bg-white/5 text-sm font-semibold text-white"
+                                        flex size-8 items-center justify-center 
+                                        rounded-lg border border-white/10 
+                                        text-sm bg-white/5 font-semibold text-white
+                                    "
                                 >
                                     M
                                 </span>
@@ -50,10 +51,10 @@ export default async function AdminLayout({
                                 </span>
 
                                 <span className="
-                            hidden rounded-md border border-white/8 
-                            px-2 py-1 text-[9px] font-medium uppercase 
-                            tracking-wider text-zinc-500 sm:block
-                            "
+                                        hidden rounded-md border border-white/8 
+                                        px-2 py-1 text-[9px] font-medium uppercase 
+                                        tracking-wider text-zinc-500 sm:block
+                                    "
                                 >
                                     Admin
                                 </span>
@@ -74,10 +75,10 @@ export default async function AdminLayout({
                             <div
                                 aria-hidden="true"
                                 className="
-                        flex size-8 items-center justify-center rounded-full 
-                        border border-white/10 bg-white/5 
-                        text-xs font-medium text-zinc-300
-                        "
+                                    flex size-8 items-center justify-center rounded-full 
+                                    border border-white/10 bg-white/5 
+                                    text-xs font-medium text-zinc-300
+                                "
                             >
                                 {user.email?.charAt(0).toUpperCase() ?? "A"}
                             </div>
@@ -87,12 +88,12 @@ export default async function AdminLayout({
                             <Link
                                 href="/admin"
                                 className="
-                        inline-flex items-center gap-2 rounded-lg border 
-                        border-white/8 bg-white/3 px-3 py-2 
-                        text-xs font-medium text-zinc-400 transition 
-                        hover:border-white/20 hover:bg-white/[0.07] 
-                        hover:text-white
-                        "
+                                    inline-flex items-center gap-2 rounded-lg border 
+                                    px-3 py-2 border-white/8 bg-white/3 
+                                    text-xs font-medium text-zinc-400 transition 
+                                    hover:border-white/20 hover:bg-white/[0.07] 
+                                    hover:text-white
+                                "
                             >
                                 View store
 

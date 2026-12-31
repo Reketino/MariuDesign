@@ -93,11 +93,11 @@ export default function LoginForm() {
                         onClick={handleGoogleSignIn}
                         disabled={googleLoading || loading}
                         className="
-                        flex w-full items-center justify-center 
-                        gap-3 rounded-xl border border-zinc-700 
-                         px-4 py-3 bg-zinc-950 text-sm font-medium transition 
-                        hover:border-zinc-500 hover:bg-zinc-800 
-                        disabled:cursor-not-allowed disabled:opacity-60
+                            flex w-full items-center justify-center 
+                            gap-3 rounded-xl border border-zinc-700 
+                            px-4 py-3 bg-zinc-950 text-sm font-medium transition 
+                            hover:border-zinc-500 hover:bg-zinc-800 
+                            disabled:cursor-not-allowed disabled:opacity-60
                         "
                     >
                         <svg
@@ -222,9 +222,9 @@ export default function LoginForm() {
                             <p
                                 role="alert"
                                 className="
-                                rounded-xl border border-red-900/70 
-                                bg-red-950/40 px-4 py-3 
-                                text-sm text-red-300
+                                    rounded-xl border border-red-900/70 
+                                    px-4 py-3 bg-red-950/40 
+                                    text-sm text-red-300
                                 "
                             >
                                 {error}
