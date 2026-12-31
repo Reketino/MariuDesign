@@ -15,5 +15,6 @@ export default function ForgotPasswordForm() {
         event.preventDefault();
 
         setError("");
+        setSuccess("");
     }
 }
