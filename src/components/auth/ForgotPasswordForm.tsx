@@ -54,6 +54,14 @@ export default function ForgotPasswordForm() {
                     Recover access to your account.
                 </p>
                 </header>
+
+                <section className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
+                <header className="mb-6">
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        Forgot password?
+                    </h1>
+                </header>
+                </section>
             </section>
         </main>
     )
