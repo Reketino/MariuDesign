@@ -93,11 +93,11 @@ function StatCard({
                 </p>
 
                 <span className="
-                flex size-9 items-center justify-center 
-                rounded-lg border border-white/[0.07] 
-                bg-white/3 text-zinc-400 transition-colors 
-                group-hover:text-white
-                "
+                        flex size-9 items-center justify-center 
+                        rounded-lg border border-white/[0.07] 
+                        transition-colors bg-white/3 text-zinc-400 
+                      group-hover:text-white
+                    "
                 >
                     <StatIcon icon={icon} />
                 </span>
