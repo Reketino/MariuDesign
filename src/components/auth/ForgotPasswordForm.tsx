@@ -48,6 +48,10 @@ export default function ForgotPasswordForm() {
                 >
                     Mariudesign
                 </Link>
+
+                <p className="mt-3 text-sm text-zinc-400">
+                    Recover access to your account.
+                </p>
             </section>
         </main>
     )
