@@ -130,6 +130,12 @@ export default function ForgotPasswordForm() {
 
                 <p className="mt-6 text-center text-sm text-zinc-400">
                     Remember your password?{" "}
+                    <Link
+                        href="/login"
+                        className="font-medium text-white underline-offset-4 hover:underline"
+                    >
+                        Sign in
+                    </Link>
                 </p>
                 </section>
             </section>
