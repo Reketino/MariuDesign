@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/client";
 
 export default function ForgotPasswordForm() {
     const [email, setEmail] = useState("");
