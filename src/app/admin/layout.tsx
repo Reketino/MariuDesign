@@ -51,10 +51,10 @@ export default async function AdminLayout({
                                 </span>
 
                                 <span className="
-                            hidden rounded-md border border-white/8 
-                            px-2 py-1 text-[9px] font-medium uppercase 
-                            tracking-wider text-zinc-500 sm:block
-                            "
+                                        hidden rounded-md border border-white/8 
+                                        px-2 py-1 text-[9px] font-medium uppercase 
+                                        tracking-wider text-zinc-500 sm:block
+                                    "
                                 >
                                     Admin
                                 </span>
