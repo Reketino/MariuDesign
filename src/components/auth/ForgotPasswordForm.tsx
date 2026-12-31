@@ -9,4 +9,5 @@ export default function ForgotPasswordForm() {
     const [email, setEmail] = useState("");
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    const [loading, setLoading] = useState("");
 }
