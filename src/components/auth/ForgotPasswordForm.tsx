@@ -31,7 +31,9 @@ export default function ForgotPasswordForm() {
                 return;
             }
 
-            setSuccess("If an account exists with this email address, you will receive a password reset link shortly.")
+            setSuccess("If an account exists with this email address, you will receive a password reset link shortly.");
+        } catch {
+            setError("Something went wrong. Please try again.");
         }
     }
 }
