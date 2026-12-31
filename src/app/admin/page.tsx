@@ -256,9 +256,9 @@ export default async function AdminPage() {
                                         : "/admin/products"
                                 }
                                 className="
-                                inline-flex items-center gap-2 rounded-lg 
-                                bg-white px-4 py-2.5 text-sm font-medium 
-                                text-zinc-950 transition hover:bg-zinc-200
+                                    inline-flex items-center gap-2 rounded-lg 
+                                    px-4 py-2.5 bg-white text-sm font-medium 
+                                    transition text-zinc-950 hover:bg-zinc-200
                                 "
                             >
                                 {stats.products === 0
