@@ -9,7 +9,7 @@ export default function ForgotPasswordForm() {
     const [email, setEmail] = useState("");
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
-    const [loading, setLoading] = useState("");
+    const [loading, setLoading] = useState(false);
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -17,5 +17,14 @@ export default function ForgotPasswordForm() {
         setError("");
         setSuccess("");
         setLoading(true);
+
+        try {
+            const supabase = createClient();
+
+            const { error } = await supabase.auth.resetPasswordForEmail(
+                email.trim(),
+                { redirectTo: `${window.location.origin}/auth/callback?next=/reset-password` },
+            );
+        }
     }
 }
