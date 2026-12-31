@@ -93,11 +93,11 @@ function StatCard({
                 </p>
 
                 <span className="
-                flex size-9 items-center justify-center 
-                rounded-lg border border-white/[0.07] 
-                bg-white/3 text-zinc-400 transition-colors 
-                group-hover:text-white
-                "
+                        flex size-9 items-center justify-center 
+                        rounded-lg border border-white/[0.07] 
+                        transition-colors bg-white/3 text-zinc-400 
+                      group-hover:text-white
+                    "
                 >
                     <StatIcon icon={icon} />
                 </span>
@@ -170,10 +170,10 @@ export default async function AdminPage() {
                 <Link
                     href="/"
                     className="
-                    inline-flex w-fit items-center gap-2 rounded-lg 
-                    border border-white/10 bg-white/4 px-4 py-2.5 
-                    text-sm font-medium text-zinc-300 transition 
-                    hover:border-white/20 hover:bg-white/8 hover:text-white
+                        inline-flex w-fit items-center gap-2 rounded-lg 
+                        border border-white/10 bg-white/4 px-4 py-2.5 
+                        text-sm font-medium text-zinc-300 transition 
+                      hover:border-white/20 hover:bg-white/8 hover:text-white
                     "
                 >
                     View store
@@ -221,9 +221,9 @@ export default async function AdminPage() {
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <span className="
-                                flex size-10 items-center justify-center rounded-lg 
-                                border border-white/[0.07] bg-white/3 text-zinc-300
-                                "
+                                        flex size-10 items-center justify-center rounded-lg 
+                                        border border-white/[0.07] bg-white/3 text-zinc-300
+                                    "
                                 >
                                     <StatIcon icon="products" />
                                 </span>
@@ -256,9 +256,9 @@ export default async function AdminPage() {
                                         : "/admin/products"
                                 }
                                 className="
-                                inline-flex items-center gap-2 rounded-lg 
-                                bg-white px-4 py-2.5 text-sm font-medium 
-                                text-zinc-950 transition hover:bg-zinc-200
+                                    inline-flex items-center gap-2 rounded-lg 
+                                    px-4 py-2.5 bg-white text-sm font-medium 
+                                    transition text-zinc-950 hover:bg-zinc-200
                                 "
                             >
                                 {stats.products === 0
@@ -273,9 +273,11 @@ export default async function AdminPage() {
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <span className="
-                                flex size-10 items-center justify-center 
-                                rounded-lg border border-white/[0.07] 
-                                bg-white/3 text-zinc-300">
+                                        flex size-10 items-center justify-center 
+                                        rounded-lg border border-white/[0.07] 
+                                        bg-white/3 text-zinc-300
+                                    "
+                                >
                                     <StatIcon icon="guides" />
                                 </span>
 
@@ -301,9 +303,9 @@ export default async function AdminPage() {
                             <Link
                                 href="/admin/documents"
                                 className="
-                                inline-flex items-center gap-2 rounded-lg 
-                                bg-white px-4 py-2.5 text-sm font-medium 
-                                text-zinc-950 transition hover:bg-zinc-200
+                                    inline-flex items-center gap-2 rounded-lg 
+                                    px-4 py-2.5 bg-white  text-sm font-medium 
+                                    transition text-zinc-950  hover:bg-zinc-200
                                 "
                             >
                                 Manage documents
@@ -346,9 +348,9 @@ export default async function AdminPage() {
                             key={item.href}
                             href={item.href}
                             className="
-                            group flex items-center justify-between rounded-xl 
-                            border border-white/[0.07] bg-[#111111] p-4 
-                            transition hover:border-white/16 hover:bg-[#161616]
+                                group flex items-center justify-between rounded-xl 
+                                border border-white/[0.07] bg-[#111111] p-4 
+                                transition hover:border-white/16 hover:bg-[#161616]
                             "
                         >
                             <div>
