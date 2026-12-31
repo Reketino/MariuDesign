@@ -103,6 +103,15 @@ export default function ForgotPasswordForm() {
                                     {error}
                                 </p>
                             )}
+
+                            {success && (
+                                <p 
+                                    role="status"
+                                    className="rounded-xl border border-emerald-900/70 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-300"
+                                >
+                                    {success}
+                                </p>
+                            )}
                     </div>
                 </form>
                 </section>
