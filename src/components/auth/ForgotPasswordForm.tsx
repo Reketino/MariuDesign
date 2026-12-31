@@ -112,6 +112,19 @@ export default function ForgotPasswordForm() {
                                     {success}
                                 </p>
                             )}
+
+                            <button 
+                                type="submit"
+                                disabled={loading}
+                                className="
+                                    w-full rounded-xl bg-white 
+                                    px-4 py-3 text-sm font-semibold 
+                                    transition text-zinc-950 hover:bg-zinc-200 
+                                    disabled:cursor-not-allowed disabled:opacity-60
+                                "
+                                >
+                                    {loading ? "Sending email..." : "Send reset link"}
+                                </button>
                     </div>
                 </form>
                 </section>
