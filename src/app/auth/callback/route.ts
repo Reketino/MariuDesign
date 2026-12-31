@@ -7,10 +7,10 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const requestedNext = searchParams.get("next") ?? "/account";
 
-  const next = requestedNext.startsWith("/") &&
-  !requestedNext.startsWith("//")
-  ? requestedNext
-  : "/account";
+  const next =
+    requestedNext.startsWith("/") && !requestedNext.startsWith("//")
+      ? requestedNext
+      : "/account";
 
   if (code) {
     const supabase = await createClient();
