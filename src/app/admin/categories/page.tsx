@@ -125,9 +125,10 @@ export default async function CategoriesPage() {
                         <Link
                             href="/admin/categories/new"
                             className="
-                            mt-6 inline-flex rounded-lg bg-white 
-                            px-4 py-2.5 text-sm font-medium 
-                            text-zinc-950 transition hover:bg-zinc-200"
+                                mt-6 inline-flex rounded-lg bg-white 
+                                px-4 py-2.5 text-sm font-medium 
+                                transition text-zinc-950 hover:bg-zinc-200
+                            "
                         >
                             Add your first category
                         </Link>
