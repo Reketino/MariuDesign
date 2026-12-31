@@ -66,6 +66,17 @@ export default function ForgotPasswordForm() {
                         link to reset your password.
                     </p>
                 </header>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div>
+                        <label
+                            htmlFor="email"
+                            className="mb-2 block text-sm font-medium text-zinc-200"
+                        >
+                            Email address
+                        </label>
+                    </div>
+                </form>
                 </section>
             </section>
         </main>
