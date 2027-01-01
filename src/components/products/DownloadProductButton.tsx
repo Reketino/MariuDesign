@@ -188,7 +188,7 @@ export default function DownloadProductButton({
                             text-xs font-medium text-zinc-200 
                             transition hover:border-zinc-500 hover:bg-zinc-900 
                             disabled:cursor-not-allowed disabled:opacity-50
-                    "
+                        "
                     >
                         {downloadingFileId === file.id
                             ? "Preparing..."
