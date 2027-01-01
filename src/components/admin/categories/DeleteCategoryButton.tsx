@@ -57,7 +57,8 @@ export default function DeleteCategoryButton({
                     text-sm font-medium text-red-400 
                     transition hover:text-red-300 
                     disabled:cursor-not-allowed 
-                    disabled:opacity-50"
+                    disabled:opacity-50
+                "
             >
                 {loading ? "Deleting..." : "Delete"}
             </button>
