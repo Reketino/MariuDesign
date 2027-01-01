@@ -116,7 +116,7 @@ export default async function ShopPage() {
                                 inline-flex rounded-lg bg-white
                                 px-5 py-3 text-sm font-medium text-zinc-950
                                 transition hover:bg-zinc-200
-                        "
+                            "
                         >
                             Create product
                         </Link>
