@@ -385,10 +385,10 @@ export default function FeaturedProductsManager({
                                             onClick={() => void removeProduct(product.id)}
                                             disabled={busy}
                                             className="
-                                            rounded-lg border border-red-900 px-3 py-2 
-                                            text-sm text-red-300 transition 
-                                          hover:bg-red-950/50 disabled:cursor-not-allowed 
-                                            disabled:opacity-50
+                                                rounded-lg border border-red-900 px-3 py-2 
+                                                text-sm text-red-300 transition 
+                                                disabled:cursor-not-allowed 
+                                                disabled:opacity-50 hover:bg-red-950/50 
                                             "
                                         >
                                             {loadingProductId === product.id ? "Removing..." : "Remove"}
