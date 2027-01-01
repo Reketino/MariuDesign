@@ -29,9 +29,9 @@ function AdminBadge({ role }: { role: UserRole }) {
     return (
         <span
             className="
-            rounded-md border border-amber-500/30
-            bg-amber-500/10 px-2 py-1
-            text-xs font-semibold text-amber-400
+                rounded-md border border-amber-500/30
+              bg-amber-500/10 px-2 py-1
+                text-xs font-semibold text-amber-400
             "
         >
             Admin

@@ -54,11 +54,11 @@ export default async function HomePage() {
                         <Link
                             href="/forum"
                             className="
-                    inline-flex items-center gap-2 rounded-lg 
-                    border border-zinc-700 bg-white px-5 
-                    py-3 text-sm font-medium text-zinc-950 
-                    transition hover:bg-zinc-200
-                    "
+                                inline-flex items-center gap-2 rounded-lg 
+                                border border-zinc-700 bg-white px-5 
+                                py-3 text-sm font-medium text-zinc-950 
+                                transition hover:bg-zinc-200
+                            "
                         >
                             Explore the Forum
                             <span aria-hidden="true">→</span>

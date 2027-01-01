@@ -98,14 +98,14 @@ function NavigationIcon({
             <>
                 <circle cx="12" cy="12" r="3" />
                 <path d="
-                m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 
-                1.7 0 0 0-2.9 1.2v.4a1.7 1.7 0 1 1-3.4 0v-.2a1.7 
-                1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 
-                1.7 0 0 0-1.2-2.9h-.4a1.7 1.7 0 1 1 0-3.4h.2a1.7 
-                1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 
-                1.7 0 0 0 2.9-1.2v-.4a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 
-                0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 
-                0 0 0 1.2 2.9h.4a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z
+                    m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 
+                    1.7 0 0 0-2.9 1.2v.4a1.7 1.7 0 1 1-3.4 0v-.2a1.7 
+                    1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 
+                    1.7 0 0 0-1.2-2.9h-.4a1.7 1.7 0 1 1 0-3.4h.2a1.7 
+                    1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 
+                    1.7 0 0 0 2.9-1.2v-.4a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 
+                    0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 
+                    0 0 0 1.2 2.9h.4a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z
                 "
                 />
 
@@ -165,14 +165,14 @@ export default function AdminNavigation() {
                                                 href={item.href}
                                                 aria-current={active ? "page" : undefined}
                                                 className={`
-                                    group relative flex items-center gap-3
-                                    rounded-lg px-3 py-2.5 text-sm
-                                    transition-colors
-                                ${active
+                                                    group relative flex items-center gap-3
+                                                    rounded-lg px-3 py-2.5 text-sm
+                                                    transition-colors
+                                                    ${active
                                                         ? "bg-white/8 font-medium text-white"
                                                         : "text-zinc-500 hover:bg-white/4 hover:text-zinc-200"
                                                     }
-                            `}
+                                                `}
                                             >
                                                 {active && (
                                                     <span className="absolute bottom-2 left-0 top-2 w-0.5 rounded-full bg-white" />
@@ -219,13 +219,13 @@ export default function AdminNavigation() {
                                         href={item.href}
                                         aria-current={active ? "page" : undefined}
                                         className={`
-                                    flex items-center gap-2 rounded-lg
-                                     px-3 py-2 text-xs transition-colors
-                                     ${active
+                                            flex items-center gap-2 rounded-lg
+                                            px-3 py-2 text-xs transition-colors
+                                            ${active
                                                 ? "bg-white/10 text-white"
                                                 : "text-zinc-500 hover:bg-white/5 hover:text-white"
                                             }
-                                    `}
+                                        `}
                                     >
                                         <NavigationIcon name={item.icon} />
                                         {item.label}

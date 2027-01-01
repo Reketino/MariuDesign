@@ -73,9 +73,10 @@ export default async function PartListsPage() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="
-                                        inline-flex rounded-lg bg-white px-4 py-2 
-                                        text-sm font-medium text-zinc-950 transition 
-                                        hover:bg-zinc-200"
+                                            inline-flex rounded-lg bg-white px-4 py-2 
+                                            text-sm font-medium text-zinc-950 transition 
+                                           hover:bg-zinc-200
+                                        "
                                     >
                                         Open part list
                                     </Link>
@@ -83,9 +84,10 @@ export default async function PartListsPage() {
                                     <Link
                                         href={`/products/${product.slug}`}
                                         className="
-                                        inline-flex rounded-lg border border-zinc-700 
-                                        px-4 py-2 text-sm font-medium text-white transition 
-                                        hover:bg-zinc-800"
+                                            inline-flex rounded-lg border border-zinc-700 
+                                            px-4 py-2 text-sm font-medium text-white transition 
+                                          hover:bg-zinc-800
+                                        "
                                     >
                                         View product
                                     </Link>
