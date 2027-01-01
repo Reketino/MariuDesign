@@ -241,11 +241,12 @@ export default function DocumentForm({ products }: {
                                 setFile(event.target.files?.[0] ?? null)
                             }
                             className="
-                            block w-full text-sm text-zinc-300 
-                            file:mr-4 file:rounded-lg file:border-0 
-                            file:bg-zinc-800 file:px-4 file:py-2 
-                            file:text-sm file:text-white 
-                            hover:file:bg-zinc-700"
+                                block w-full text-sm text-zinc-300 
+                                file:mr-4 file:rounded-lg file:border-0 
+                                file:px-4 file:py-2 file:bg-zinc-800 
+                                file:text-sm file:text-white 
+                                hover:file:bg-zinc-700
+                            "
                         />
                     </label>
                 ) : (
