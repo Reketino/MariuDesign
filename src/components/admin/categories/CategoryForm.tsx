@@ -200,10 +200,10 @@ export default function CategoryForm({
                     type="submit"
                     disabled={loading}
                     className="
-                    rounded-lg bg-white px-5 py-2.5 
-                    text-sm font-medium text-zinc-950 
-                    transition hover:bg-zinc-200 
-                    disabled:cursor-not-allowed disabled:opacity-50
+                        rounded-lg bg-white px-5 py-2.5 
+                        text-sm font-medium text-zinc-950 
+                        transition hover:bg-zinc-200 
+                        disabled:cursor-not-allowed disabled:opacity-50
                     "
                 >
                     {loading
