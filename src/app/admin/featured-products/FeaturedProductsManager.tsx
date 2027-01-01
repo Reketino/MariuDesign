@@ -308,14 +308,14 @@ export default function FeaturedProductsManager({
                                 <article
                                     key={product.id}
                                     className="
-                                    flex flex-col gap-4 rounded-xl border border-zinc-800 
-                                    bg-zinc-900/60 p-4 sm:flex-row sm:items-center
+                                        flex flex-col gap-4 rounded-xl border border-zinc-800 
+                                        p-4 bg-zinc-900/60  sm:flex-row sm:items-center
                                     "
                                 >
                                     <div className="
-                                    relative aspect-square w-full shrink-0 
-                                    overflow-hidden rounded-lg 
-                                    bg-zinc-800 sm:w-24
+                                        relative aspect-square w-full shrink-0 
+                                        overflow-hidden rounded-lg 
+                                        sm:w-24 bg-zinc-800 
                                     "
                                     >
                                         {image ? (
@@ -356,9 +356,9 @@ export default function FeaturedProductsManager({
                                             disabled={index === 0 || busy}
                                             aria-label={`Move ${product.title} up`}
                                             className="
-                                            rounded-lg border border-zinc-700 px-3 py-2 
-                                            text-sm transition hover:bg-zinc-800 
-                                            disabled:cursor-not-allowed disabled:opacity-30
+                                                rounded-lg border border-zinc-700 px-3 py-2 
+                                                text-sm transition hover:bg-zinc-800 
+                                                disabled:cursor-not-allowed disabled:opacity-30
                                             "
                                         >
                                             ↑
@@ -372,9 +372,9 @@ export default function FeaturedProductsManager({
                                             }
                                             aria-label={`Move ${product.title} down`}
                                             className="
-                                            rounded-lg border border-zinc-700 px-3 py-2 
-                                            text-sm transition hover:bg-zinc-800 
-                                            disabled:cursor-not-allowed disabled:opacity-30
+                                                rounded-lg border border-zinc-700 px-3 py-2 
+                                                text-sm transition hover:bg-zinc-800 
+                                                disabled:cursor-not-allowed disabled:opacity-30
                                             "
                                         >
                                             ↓
@@ -385,10 +385,10 @@ export default function FeaturedProductsManager({
                                             onClick={() => void removeProduct(product.id)}
                                             disabled={busy}
                                             className="
-                                            rounded-lg border border-red-900 px-3 py-2 
-                                            text-sm text-red-300 transition 
-                                          hover:bg-red-950/50 disabled:cursor-not-allowed 
-                                            disabled:opacity-50
+                                                rounded-lg border border-red-900 px-3 py-2 
+                                                text-sm text-red-300 transition 
+                                                disabled:cursor-not-allowed 
+                                                disabled:opacity-50 hover:bg-red-950/50 
                                             "
                                         >
                                             {loadingProductId === product.id ? "Removing..." : "Remove"}
@@ -455,11 +455,11 @@ export default function FeaturedProductsManager({
                                             onClick={() => void addProduct(product.id)}
                                             disabled={busy}
                                             className="
-                                            w-full rounded-lg bg-white px-4 py-2.5 
-                                            text-sm font-medium text-zinc-950 
-                                            transition hover:bg-zinc-200 
-                                            disabled:cursor-not-allowed 
-                                            disabled:opacity-50
+                                                w-full rounded-lg bg-white px-4 py-2.5 
+                                                text-sm font-medium text-zinc-950 
+                                                transition hover:bg-zinc-200 
+                                                disabled:cursor-not-allowed 
+                                                disabled:opacity-50
                                             "
                                         >
                                             {loadingProductId === product.id

@@ -55,13 +55,13 @@ export default function AdminActions({
                         toggleTopicPinAction(topicId),
                     )}
                     className="
-                    rounded-lg border border-neutral-700
-                    px-4 py-2 text-sm font-medium
-                    text-neutral-300 transition-colors
-                    hover:bg-neutral-800
-                    disabled:cursor-not-allowed
-                    disabled:opacity-50
-                "
+                        rounded-lg border border-neutral-700
+                        px-4 py-2 text-sm font-medium
+                        text-neutral-300 transition-colors
+                        hover:bg-neutral-800
+                        disabled:cursor-not-allowed
+                        disabled:opacity-50
+                    "
                 >
                     {isPinned ? "Unpin topic" : "Pin topic"}
                 </button>
@@ -73,12 +73,12 @@ export default function AdminActions({
                         toggleTopicLockAction(topicId)
                     )}
                     className="
-                    rounded-lg border border-neutral-700
-                    px-4 py-2 text-sm font-medium
-                    text-neutral-300 transition-colors
-                    hover:bg-neutral-800
-                    disabled:cursor-not-allowed
-                    disabled:opacity-50
+                        rounded-lg border border-neutral-700
+                        px-4 py-2 text-sm font-medium
+                        text-neutral-300 transition-colors
+                        hover:bg-neutral-800
+                        disabled:cursor-not-allowed
+                        disabled:opacity-50
                 "
                 >
                     {isLocked ? "Unlock topic" : "Lock topic"}
@@ -91,12 +91,12 @@ export default function AdminActions({
                         toggleTopicVisibilityAction(topicId)
                     )}
                     className="
-                    rounded-lg border border-red-500/30 
-                    px-4 py-2 text-sm font-medium 
-                    text-red-400 transition-colors 
-                    hover:bg-red-500/10 
-                    disabled:cursor-not-allowed 
-                    disabled:opacity-50
+                        rounded-lg border border-red-500/30 
+                        px-4 py-2 text-sm font-medium 
+                        text-red-400 transition-colors 
+                        hover:bg-red-500/10 
+                        disabled:cursor-not-allowed 
+                        disabled:opacity-50
                     "
                 >
                     {isHidden ? "Unhide topic" : "Hide topic"}

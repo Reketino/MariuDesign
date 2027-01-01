@@ -71,10 +71,11 @@ export default function BuyProductButton({
                 onClick={handleCheckout}
                 disabled={isLoading}
                 className="
-                w-full rounded-lg bg-white px-5 py-3.5 
-                text-sm font-medium text-zinc-950 transition 
-                hover:bg-zinc-200 disabled:cursor-not-allowed 
-                disabled:opacity-50"
+                    w-full rounded-lg bg-white px-5 py-3.5 
+                    text-sm font-medium text-zinc-950 transition 
+                    disabled:cursor-not-allowed hover:bg-zinc-200 
+                    disabled:opacity-50
+                "
             >
                 {isLoading
                     ? "Opening checkout..."

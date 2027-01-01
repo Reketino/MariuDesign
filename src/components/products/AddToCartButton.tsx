@@ -48,13 +48,13 @@ export default function AddToCartButton({
             disabled={!isHydrated || alreadyInCart}
             aria-live="polite"
             className="
-        w-full rounded-lg px-6 py-3
-        font-medium transition-colors
-      bg-black text-white
-        hover:bg-neutral-800
-        disabled:cursor-not-allowed
-        disabled:opacity-60
-    "
+                w-full rounded-lg px-6 py-3
+                font-medium transition-colors
+              bg-black text-white
+                hover:bg-neutral-800
+                disabled:cursor-not-allowed
+                disabled:opacity-60
+            "
         >
             {buttonLabel}
         </button>

@@ -113,10 +113,10 @@ export default async function ShopPage() {
                         <Link
                             href="/admin/products/new"
                             className="
-                        inline-flex rounded-lg bg-white
-                        px-5 py-3 text-sm font-medium text-zinc-950
-                        transition hover:bg-zinc-200
-                        "
+                                inline-flex rounded-lg bg-white
+                                px-5 py-3 text-sm font-medium text-zinc-950
+                                transition hover:bg-zinc-200
+                            "
                         >
                             Create product
                         </Link>
@@ -151,9 +151,9 @@ export default async function ShopPage() {
                                 <article
                                     key={product.id}
                                     className="
-                                    group overflow-hidden rounded-xl 
-                                    border border-zinc-800 bg-zinc-900/40 
-                                    transition hover:border-zinc-700 hover:bg-zinc-900/70
+                                        group overflow-hidden rounded-xl 
+                                        border border-zinc-800 bg-zinc-900/40 
+                                        transition hover:border-zinc-700 hover:bg-zinc-900/70
                                     "
                                 >
                                     <Link
@@ -219,11 +219,11 @@ export default async function ShopPage() {
                                             <Link
                                                 href={`/admin/products/${product.id}`}
                                                 className="
-                                            flex w-full items-center justify-center
-                                            rounded-lg border border-zinc-700 px-4
-                                            py-2.5 text-sm font-medium text-white
-                                            transition hover:border-zinc-500 hover:bg-zinc-800
-                                            "
+                                                    flex w-full items-center justify-center
+                                                    rounded-lg border border-zinc-700 px-4
+                                                    py-2.5 text-sm font-medium text-white
+                                                    transition hover:border-zinc-500 hover:bg-zinc-800
+                                                "
                                             >
                                                 Edit product
                                             </Link>

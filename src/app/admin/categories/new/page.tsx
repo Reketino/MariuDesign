@@ -25,7 +25,6 @@ export default function NewCategoryPage() {
                     Create a category for organizing your 3D models.
                 </p>
             </header>
-
             <CategoryForm />
         </section>
     );

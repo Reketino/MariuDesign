@@ -118,10 +118,11 @@ export default function DocumentForm({ products }: {
                         onChange={(event) => setProductId(event.target.value)}
                         required
                         className="
-                    w-full rounded-lg 
-                    border border-zinc-700 
-                    bg-zinc-950 px-3 py-2.5 
-                    text-sm text-white"
+                            w-full rounded-lg 
+                            border border-zinc-700 
+                            px-3 bg-zinc-950  py-2.5 
+                            text-sm text-white
+                        "
                     >
                         <option value="" disabled>
                             Select a product
@@ -148,10 +149,11 @@ export default function DocumentForm({ products }: {
                             )
                         }
                         className="
-                        w-full rounded-lg 
-                        border border-zinc-700 
-                        bg-zinc-950 px-3 py-2.5 
-                        text-sm text-white"
+                            w-full rounded-lg 
+                            border border-zinc-700 
+                            px-3 bg-zinc-950  py-2.5 
+                            text-sm text-white
+                        "
                     >
                         <option value="build_guide">Build Guide</option>
                         <option value="part_list">Part List</option>
@@ -169,11 +171,12 @@ export default function DocumentForm({ products }: {
                         maxLength={150}
                         placeholder="e.g. Assembly Guide"
                         className="
-                        w-full rounded-lg 
-                        border border-zinc-700 
-                        bg-zinc-950 px-3 py-2.5 
-                        text-sm text-white 
-                        placeholder:text-zinc-600"
+                            w-full rounded-lg 
+                            border border-zinc-700 
+                            px-3 bg-zinc-950  py-2.5 
+                            text-sm text-white 
+                          placeholder:text-zinc-600
+                        "
                     />
                 </label>
 
@@ -189,11 +192,12 @@ export default function DocumentForm({ products }: {
                         rows={3}
                         placeholder="Describe what this document contains."
                         className="
-                        w-full rounded-lg 
-                        border border-zinc-700 
-                        bg-zinc-950 px-3 py-2.5 
-                        text-sm text-white 
-                        placeholder:text-zinc-600"
+                            w-full rounded-lg 
+                            border border-zinc-700 
+                            px-3 py-2.5 bg-zinc-950 
+                            text-sm text-white 
+                          placeholder:text-zinc-600
+                        "
                     />
                 </label>
 
@@ -237,11 +241,12 @@ export default function DocumentForm({ products }: {
                                 setFile(event.target.files?.[0] ?? null)
                             }
                             className="
-                            block w-full text-sm text-zinc-300 
-                            file:mr-4 file:rounded-lg file:border-0 
-                            file:bg-zinc-800 file:px-4 file:py-2 
-                            file:text-sm file:text-white 
-                            hover:file:bg-zinc-700"
+                                block w-full text-sm text-zinc-300 
+                                file:mr-4 file:rounded-lg file:border-0 
+                                file:px-4 file:py-2 file:bg-zinc-800 
+                                file:text-sm file:text-white 
+                                hover:file:bg-zinc-700
+                            "
                         />
                     </label>
                 ) : (
@@ -256,10 +261,11 @@ export default function DocumentForm({ products }: {
                             required
                             placeholder="https://docs.google.com/document/d/..."
                             className="
-                            w-full rounded-lg border border-zinc-700 
-                            bg-zinc-950 px-3 py-2.5 
-                            text-sm text-white 
-                            placeholder:text-zinc-600"
+                                w-full rounded-lg border border-zinc-700 
+                                px-3 py-2.5 bg-zinc-950  
+                                text-sm text-white 
+                              placeholder:text-zinc-600
+                            "
                         />
                     </label>
                 )}
@@ -274,9 +280,10 @@ export default function DocumentForm({ products }: {
                     type="submit"
                     disabled={isSubmitting || products.length === 0}
                     className="
-                    inline-flex items-center justify-center rounded-lg 
-                    bg-white px-4 py-2.5 text-sm font-medium text-zinc-950 
-                    transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                        inline-flex items-center justify-center rounded-lg 
+                        px-4 py-2.5 bg-white  text-sm font-medium text-zinc-950 
+                        transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50
+                    "
                 >
                     {isSubmitting ? "Saving..." : "Save document"}
                 </button>

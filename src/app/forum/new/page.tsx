@@ -12,7 +12,13 @@ export default async function NewForumTopicPage() {
             <header className="mb-10">
                 <Link
                     href="/forum"
-                    className="mb-8 inline-flex items-center gap-2 rounded-lg border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900"
+                    className="
+                        mb-8 inline-flex items-center 
+                        gap-2 rounded-lg border border-neutral-700 
+                        px-4 py-2 text-sm font-medium text-neutral-200 
+                        transition-colors 
+                        hover:border-neutral-500 hover:bg-neutral-900
+                    "
                 >
                     <span aria-hidden="true">←</span>
                     Back to Forum

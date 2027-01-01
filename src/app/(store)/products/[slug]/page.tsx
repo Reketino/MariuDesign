@@ -278,11 +278,11 @@ export default async function ProductPage({
                                     <Link
                                         href={`/admin/products/${productData.id}`}
                                         className="
-                                    inline-flex flex-1 items-center justify-center
-                                    rounded-lg border border-zinc-700 px-4 py-3
-                                    text-sm font-medium text-white transition
-                                    hover:border-zinc-500 hover:bg-zinc-900
-                                    "
+                                            inline-flex flex-1 items-center justify-center
+                                            rounded-lg border border-zinc-700 px-4 py-3
+                                            text-sm font-medium text-white transition
+                                          hover:border-zinc-500 hover:bg-zinc-900
+                                        "
                                     >
                                         Edit product
                                     </Link>
