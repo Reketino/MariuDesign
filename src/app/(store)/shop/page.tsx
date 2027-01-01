@@ -151,9 +151,9 @@ export default async function ShopPage() {
                                 <article
                                     key={product.id}
                                     className="
-                                    group overflow-hidden rounded-xl 
-                                    border border-zinc-800 bg-zinc-900/40 
-                                    transition hover:border-zinc-700 hover:bg-zinc-900/70
+                                        group overflow-hidden rounded-xl 
+                                        border border-zinc-800 bg-zinc-900/40 
+                                        transition hover:border-zinc-700 hover:bg-zinc-900/70
                                     "
                                 >
                                     <Link
