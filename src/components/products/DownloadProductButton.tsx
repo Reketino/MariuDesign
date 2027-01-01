@@ -183,11 +183,11 @@ export default function DownloadProductButton({
                         onClick={() => handleDownload(file)}
                         disabled={downloadingFileId !== null}
                         className="
-                        inline-flex shrink-0 items-center gap-2 rounded-lg 
-                        border border-zinc-700 px-3 py-2 
-                        text-xs font-medium text-zinc-200 
-                        transition hover:border-zinc-500 hover:bg-zinc-900 
-                        disabled:cursor-not-allowed disabled:opacity-50
+                            inline-flex shrink-0 items-center gap-2 rounded-lg 
+                            border border-zinc-700 px-3 py-2 
+                            text-xs font-medium text-zinc-200 
+                            transition hover:border-zinc-500 hover:bg-zinc-900 
+                            disabled:cursor-not-allowed disabled:opacity-50
                     "
                     >
                         {downloadingFileId === file.id
