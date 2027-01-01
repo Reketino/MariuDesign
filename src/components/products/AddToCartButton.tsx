@@ -54,7 +54,7 @@ export default function AddToCartButton({
                 hover:bg-neutral-800
                 disabled:cursor-not-allowed
                 disabled:opacity-60
-    "
+            "
         >
             {buttonLabel}
         </button>
