@@ -455,11 +455,11 @@ export default function FeaturedProductsManager({
                                             onClick={() => void addProduct(product.id)}
                                             disabled={busy}
                                             className="
-                                            w-full rounded-lg bg-white px-4 py-2.5 
-                                            text-sm font-medium text-zinc-950 
-                                            transition hover:bg-zinc-200 
-                                            disabled:cursor-not-allowed 
-                                            disabled:opacity-50
+                                                w-full rounded-lg bg-white px-4 py-2.5 
+                                                text-sm font-medium text-zinc-950 
+                                                transition hover:bg-zinc-200 
+                                                disabled:cursor-not-allowed 
+                                                disabled:opacity-50
                                             "
                                         >
                                             {loadingProductId === product.id
