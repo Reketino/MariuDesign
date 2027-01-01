@@ -219,10 +219,10 @@ export default async function ShopPage() {
                                             <Link
                                                 href={`/admin/products/${product.id}`}
                                                 className="
-                                            flex w-full items-center justify-center
-                                            rounded-lg border border-zinc-700 px-4
-                                            py-2.5 text-sm font-medium text-white
-                                            transition hover:border-zinc-500 hover:bg-zinc-800
+                                                    flex w-full items-center justify-center
+                                                    rounded-lg border border-zinc-700 px-4
+                                                    py-2.5 text-sm font-medium text-white
+                                                    transition hover:border-zinc-500 hover:bg-zinc-800
                                             "
                                             >
                                                 Edit product
