@@ -356,9 +356,9 @@ export default function FeaturedProductsManager({
                                             disabled={index === 0 || busy}
                                             aria-label={`Move ${product.title} up`}
                                             className="
-                                            rounded-lg border border-zinc-700 px-3 py-2 
-                                            text-sm transition hover:bg-zinc-800 
-                                            disabled:cursor-not-allowed disabled:opacity-30
+                                                rounded-lg border border-zinc-700 px-3 py-2 
+                                                text-sm transition hover:bg-zinc-800 
+                                                disabled:cursor-not-allowed disabled:opacity-30
                                             "
                                         >
                                             ↑
