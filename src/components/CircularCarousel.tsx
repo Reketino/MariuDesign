@@ -1072,9 +1072,9 @@ const CircularCarousel = ({
               <img
                 key={`leaving-${leaving.id}`}
                 className="
-                pointer-events-none absolute block max-w-none 
-                select-none object-cover [-webkit-user-drag:none] 
-                animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]
+                    pointer-events-none absolute block max-w-none 
+                    select-none object-cover [-webkit-user-drag:none] 
+                    animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]
               "
                 src={gone.src}
                 alt=""
