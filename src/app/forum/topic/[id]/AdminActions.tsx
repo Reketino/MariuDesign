@@ -73,12 +73,12 @@ export default function AdminActions({
                         toggleTopicLockAction(topicId)
                     )}
                     className="
-                    rounded-lg border border-neutral-700
-                    px-4 py-2 text-sm font-medium
-                    text-neutral-300 transition-colors
-                    hover:bg-neutral-800
-                    disabled:cursor-not-allowed
-                    disabled:opacity-50
+                        rounded-lg border border-neutral-700
+                        px-4 py-2 text-sm font-medium
+                        text-neutral-300 transition-colors
+                        hover:bg-neutral-800
+                        disabled:cursor-not-allowed
+                        disabled:opacity-50
                 "
                 >
                     {isLocked ? "Unlock topic" : "Lock topic"}
