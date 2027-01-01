@@ -282,7 +282,8 @@ export default function DocumentForm({ products }: {
                     className="
                         inline-flex items-center justify-center rounded-lg 
                         px-4 py-2.5 bg-white  text-sm font-medium text-zinc-950 
-                        transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+                        transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50
+                    "
                 >
                     {isSubmitting ? "Saving..." : "Save document"}
                 </button>
