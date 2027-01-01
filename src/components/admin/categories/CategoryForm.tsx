@@ -134,7 +134,8 @@ export default function CategoryForm({
                                 px-4 py-3 text-sm text-white 
                                 outline-none transition 
                               placeholder:text-zinc-600 
-                              focus:border-zinc-500"
+                              focus:border-zinc-500
+                            "
                         />
                     </div>
 
