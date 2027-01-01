@@ -308,8 +308,8 @@ export default function FeaturedProductsManager({
                                 <article
                                     key={product.id}
                                     className="
-                                    flex flex-col gap-4 rounded-xl border border-zinc-800 
-                                    bg-zinc-900/60 p-4 sm:flex-row sm:items-center
+                                        flex flex-col gap-4 rounded-xl border border-zinc-800 
+                                        p-4 bg-zinc-900/60  sm:flex-row sm:items-center
                                     "
                                 >
                                     <div className="
