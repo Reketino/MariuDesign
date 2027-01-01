@@ -88,10 +88,10 @@ export default function ForgotPasswordForm() {
                                 }
                                 required
                                 className="
-                                w-full rounded-xl border border-zinc-700 
-                                px-4 py-3 bg-zinc-950 text-sm text-white    
-                                outline-none transition placeholder:text-zinc-600 
-                                focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
+                                    w-full rounded-xl border border-zinc-700 
+                                    px-4 py-3 bg-zinc-950 text-sm text-white    
+                                    outline-none transition placeholder:text-zinc-600 
+                                    focus:ring-2 focus:border-zinc-400 focus:ring-zinc-700
                             "
                             />
                         </div>
