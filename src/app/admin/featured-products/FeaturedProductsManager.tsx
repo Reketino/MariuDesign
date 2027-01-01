@@ -313,9 +313,9 @@ export default function FeaturedProductsManager({
                                     "
                                 >
                                     <div className="
-                                    relative aspect-square w-full shrink-0 
-                                    overflow-hidden rounded-lg 
-                                    bg-zinc-800 sm:w-24
+                                        relative aspect-square w-full shrink-0 
+                                        overflow-hidden rounded-lg 
+                                        sm:w-24 bg-zinc-800 
                                     "
                                     >
                                         {image ? (
