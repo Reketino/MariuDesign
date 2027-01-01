@@ -165,14 +165,14 @@ export default function AdminNavigation() {
                                                 href={item.href}
                                                 aria-current={active ? "page" : undefined}
                                                 className={`
-                                    group relative flex items-center gap-3
-                                    rounded-lg px-3 py-2.5 text-sm
-                                    transition-colors
-                                ${active
+                                                    group relative flex items-center gap-3
+                                                    rounded-lg px-3 py-2.5 text-sm
+                                                    transition-colors
+                                                    ${active
                                                         ? "bg-white/8 font-medium text-white"
                                                         : "text-zinc-500 hover:bg-white/4 hover:text-zinc-200"
                                                     }
-                            `}
+                                                `}
                                             >
                                                 {active && (
                                                     <span className="absolute bottom-2 left-0 top-2 w-0.5 rounded-full bg-white" />
