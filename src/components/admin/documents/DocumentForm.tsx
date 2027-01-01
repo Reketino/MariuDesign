@@ -261,10 +261,11 @@ export default function DocumentForm({ products }: {
                             required
                             placeholder="https://docs.google.com/document/d/..."
                             className="
-                            w-full rounded-lg border border-zinc-700 
-                            bg-zinc-950 px-3 py-2.5 
-                            text-sm text-white 
-                            placeholder:text-zinc-600"
+                                w-full rounded-lg border border-zinc-700 
+                                px-3 py-2.5 bg-zinc-950  
+                                text-sm text-white 
+                              placeholder:text-zinc-600
+                            "
                         />
                     </label>
                 )}
