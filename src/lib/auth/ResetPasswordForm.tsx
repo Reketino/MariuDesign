@@ -28,6 +28,9 @@ export default function ResetPasswordForm() {
         }
 
         setLoading(true);
+
+        try {
+            const supabase = createClient();
+        }
     }
-    
 }
