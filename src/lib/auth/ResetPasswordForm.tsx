@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 import { createClient } from "../supabase/client";
 
@@ -63,7 +63,7 @@ export default function ResetPasswordForm() {
 
     return (
         <main className="flex min-h-screen items-center justify-center bg-zinc-950 px-4 py-12 text-white">
-            
+
         </main>
     )
 }
