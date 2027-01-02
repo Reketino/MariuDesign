@@ -16,6 +16,11 @@ export default function ResetPasswordForm() {
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
+        if (password.length < 8) {
+            setError("Your password must be at least 8 characters long.");
+            return;
+        }
     }
     
 }
