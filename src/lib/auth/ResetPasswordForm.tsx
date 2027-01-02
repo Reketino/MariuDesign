@@ -109,6 +109,7 @@ export default function ResetPasswordForm() {
                                 onChange={(event) => 
                                     setPassword(event.target.value)
                                 }
+                                minLength={8}
                         </div>
                     </form>
                 </section>
