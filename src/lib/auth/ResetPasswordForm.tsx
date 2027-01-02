@@ -110,6 +110,8 @@ export default function ResetPasswordForm() {
                                     setPassword(event.target.value)
                                 }
                                 minLength={8}
+                                required
+                                
                         </div>
                     </form>
                 </section>
