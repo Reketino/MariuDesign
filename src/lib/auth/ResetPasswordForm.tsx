@@ -15,7 +15,7 @@ export default function ResetPasswordForm() {
     const [loading, setLoading] = useState(false);
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-        
+        event.preventDefault();
     }
     
 }
