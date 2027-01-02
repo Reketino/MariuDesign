@@ -80,7 +80,11 @@ export default function ResetPasswordForm() {
                 </header>
 
                 <section className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
-                    
+                    <header className="mb-6">
+                        <h1 className="text-2xl font-semibold tracking-tight">
+                            Reset password
+                        </h1>
+                    </header>
                 </section>
             </section>
         </main>
