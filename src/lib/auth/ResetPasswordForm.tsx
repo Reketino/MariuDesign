@@ -104,6 +104,7 @@ export default function ResetPasswordForm() {
                                 name="password"
                                 type="password"
                                 autoComplete="new-password"
+                                placeholder="Enter new password"
                         </div>
                     </form>
                 </section>
