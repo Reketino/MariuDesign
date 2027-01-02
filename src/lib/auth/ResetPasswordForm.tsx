@@ -92,7 +92,12 @@ export default function ResetPasswordForm() {
 
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
-                            
+                            <label
+                                htmlFor="password"
+                                className="mb-2 block text-sm font-medium text-zinc-200"
+                            >
+                                New password
+                            </label>
                         </div>
                     </form>
                 </section>
