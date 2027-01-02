@@ -66,6 +66,7 @@ export default function ResetPasswordForm() {
     return (
         <main className="flex min-h-screen items-center justify-center bg-zinc-950 px-4 py-12 text-white">
             <section className="w-full max-w-md">
+                <header className="mb-8 text-center">
                 <Link 
                     href="/"
                     className="text-2xl font-semibold tracking-tight"
@@ -76,6 +77,7 @@ export default function ResetPasswordForm() {
                 <p className="mt-3 text-sm text-zinc-400">
                     Secure your account with a new password.
                 </p>
+                </header>
             </section>
         </main>
     )
