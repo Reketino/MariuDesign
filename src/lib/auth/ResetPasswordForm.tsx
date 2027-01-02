@@ -41,6 +41,11 @@ export default function ResetPasswordForm() {
                 setError("Your password reset session has expired. Please request a new link.");
                 return;
             }
+
+            const { error: updateError} =
+                await supabase.auth.updateUser({
+                    password,
+                });
         }
     }
 }
