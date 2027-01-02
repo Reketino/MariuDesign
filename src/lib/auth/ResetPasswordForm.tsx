@@ -21,6 +21,11 @@ export default function ResetPasswordForm() {
             setError("Your password must be at least 8 characters long.");
             return;
         }
+
+        if (password !== confirmPassword) {
+            setError("Your passwords do not match");
+            return;
+        }
     }
     
 }
