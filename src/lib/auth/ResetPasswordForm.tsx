@@ -84,6 +84,10 @@ export default function ResetPasswordForm() {
                         <h1 className="text-2xl font-semibold tracking-tight">
                             Reset password
                         </h1>
+
+                        <p className="mt-2 text-sm text-zinc-400">
+                            Choose a new password for your account.
+                        </p>
                     </header>
                 </section>
             </section>
