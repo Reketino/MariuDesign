@@ -98,6 +98,9 @@ export default function ResetPasswordForm() {
                             >
                                 New password
                             </label>
+
+                            <input
+                                id="password"
                         </div>
                     </form>
                 </section>
