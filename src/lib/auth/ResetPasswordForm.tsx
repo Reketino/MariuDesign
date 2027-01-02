@@ -78,6 +78,10 @@ export default function ResetPasswordForm() {
                     Secure your account with a new password.
                 </p>
                 </header>
+
+                <section className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-2xl sm:p-8">
+                    
+                </section>
             </section>
         </main>
     )
