@@ -39,6 +39,7 @@ export default function ResetPasswordForm() {
 
             if (useError || !user) {
                 setError("Your password reset session has expired. Please request a new link.");
+                return;
             }
         }
     }
