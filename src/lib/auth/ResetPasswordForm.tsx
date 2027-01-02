@@ -46,6 +46,11 @@ export default function ResetPasswordForm() {
                 await supabase.auth.updateUser({
                     password,
                 });
+
+            if (updateError) {
+                setError(updateError.message);
+                return;
+            }
         }
     }
 }
