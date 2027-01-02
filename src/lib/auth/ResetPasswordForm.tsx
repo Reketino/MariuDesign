@@ -26,6 +26,8 @@ export default function ResetPasswordForm() {
             setError("Your passwords do not match");
             return;
         }
+
+        setLoading(true);
     }
     
 }
