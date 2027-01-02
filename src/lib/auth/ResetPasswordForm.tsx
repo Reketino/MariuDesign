@@ -31,6 +31,11 @@ export default function ResetPasswordForm() {
 
         try {
             const supabase = createClient();
+
+            const {
+                data: { user },
+                error: useError,
+            } = await supabase.auth.getUser();
         }
     }
 }
