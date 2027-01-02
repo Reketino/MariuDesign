@@ -53,6 +53,7 @@ export default function ResetPasswordForm() {
             }
 
             router.push("/login?password=updated");
-        }
+            router.refresh();
+        } 
     }
 }
