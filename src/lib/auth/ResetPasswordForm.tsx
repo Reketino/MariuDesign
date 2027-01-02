@@ -51,6 +51,8 @@ export default function ResetPasswordForm() {
                 setError(updateError.message);
                 return;
             }
+
+            router.push("/login?password=updated");
         }
     }
 }
