@@ -102,6 +102,8 @@ export default function ResetPasswordForm() {
                             <input
                                 id="password"
                                 name="password"
+                                type="password"
+                                
                         </div>
                     </form>
                 </section>
