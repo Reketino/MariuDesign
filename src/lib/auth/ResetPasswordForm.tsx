@@ -89,6 +89,10 @@ export default function ResetPasswordForm() {
                             Choose a new password for your account.
                         </p>
                     </header>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        
+                    </form>
                 </section>
             </section>
         </main>
