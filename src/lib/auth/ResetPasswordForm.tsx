@@ -65,7 +65,9 @@ export default function ResetPasswordForm() {
 
     return (
         <main className="flex min-h-screen items-center justify-center bg-zinc-950 px-4 py-12 text-white">
-
+            <section className="w-full max-w-md">
+                
+            </section>
         </main>
     )
 }
