@@ -72,7 +72,10 @@ export default function ResetPasswordForm() {
                 >
                     Mariudesign
                 </Link>
-                
+
+                <p className="mt-3 text-sm text-zinc-400">
+                    Secure your account with a new password.
+                </p>
             </section>
         </main>
     )
