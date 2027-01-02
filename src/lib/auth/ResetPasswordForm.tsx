@@ -9,5 +9,5 @@ import { createClient } from "../supabase/client";
 export default function ResetPasswordForm() {
     const router = useRouter();
 
-    
+    const [password, setPassword] = useState("");
 }
