@@ -91,7 +91,9 @@ export default function ResetPasswordForm() {
                     </header>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
-                        
+                        <div>
+                            
+                        </div>
                     </form>
                 </section>
             </section>
